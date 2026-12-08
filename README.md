@@ -12,6 +12,18 @@ A Telegram bot and study pipeline for third-year (Semester 5) Clinical Pharm D s
 - **`humanizer_engine.py`**: Deterministic anti-AI-slop filter and prompt ruleset based on the 55-pattern Humanizer specification. Strips AI vocabulary, throat-clearing openers, em-dash prose clusters, and chatbot artifacts while preserving clinical terms, dosages, and HTML tags.
 - **`durable_cache.py`**: Content-addressed cache for extracted PDF manifests, summaries, and question sets.
 
+## Screenshots
+
+| Main Menu | Summary PDF Delivery | Olive Seed Sheet |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/01-navigation/01-main-menu.png" alt="Main Menu" width="240" /> | <img src="docs/screenshots/02-lecture-summaries-and-olive-seed/04-summary-pdf-delivery.png" alt="Summary PDF Delivery" width="240" /> | <img src="docs/screenshots/02-lecture-summaries-and-olive-seed/05-olive-seed-revision-sheet.png" alt="Olive Seed Sheet" width="240" /> |
+
+| AI Lecture Transcript PDF | Nearest Quiz & Schedule | Deadline Reminders |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/03-recordings-and-ai-transcription/03-ai-transcript-pdf-delivery.png" alt="AI Transcript Delivery" width="240" /> | <img src="docs/screenshots/04-schedule-reminders-and-tools/01-nearest-quiz-schedule.png" alt="Nearest Quiz Schedule" width="240" /> | <img src="docs/screenshots/04-schedule-reminders-and-tools/02-reminders-settings.png" alt="Deadline Reminders" width="240" /> |
+
+Browse all 15 organized feature captures in the [Screenshots Gallery](docs/screenshots/README.md).
+
 ## Environment Setup
 
 1. Copy `.env.example` to `.env`:
