@@ -529,7 +529,7 @@ NADA_SALLAM_SLIDES = {
     "antidepressants": [
         ("Pharmacology II (POC502): Antidepressant Medications", "Faculty of Pharmacy, Cairo University • Department of Pharmacology & Toxicology", [
             "• <b>Course Instructor:</b> Dr. Nada Sallam &lt;nada.sallam@pharma.cu.edu.eg&gt;",
-            "• <b>Academic Term:</b> Clinical Pharmacy Program Fall 2026 / 2027",
+            "• <b>Academic Term:</b> Clinical Pharm D Program (Third Year / Semester 5) Fall 2026 / 2027",
             "• <b>Core Modules Covered:</b> Monoamine Neurobiology, SSRIs, SNRIs, TCAs, MAOIs, Atypical Antidepressants, Hypertensive Crisis, and Serotonin Syndrome.",
             "• <b>Key Clinical Goal:</b> Master receptor affinities, therapeutic lag phase, fatal overdose syndromes, and emergency antidote pharmacology."
         ], "Course Syllabus Focus"),
@@ -648,7 +648,7 @@ NADA_SALLAM_SLIDES = {
     "antipsychotics": [
         ("Pharmacology II (POC502): Antipsychotic Medications", "Faculty of Pharmacy, Cairo University • Department of Pharmacology & Toxicology", [
             "• <b>Course Instructor:</b> Dr. Nada Sallam &lt;nada.sallam@pharma.cu.edu.eg&gt;",
-            "• <b>Academic Term:</b> Clinical Pharmacy Program Fall 2026 / 2027",
+            "• <b>Academic Term:</b> Clinical Pharm D Program (Third Year / Semester 5) Fall 2026 / 2027",
             "• <b>Core Modules Covered:</b> Dopamine Pathways, Typical vs Atypical Neuroleptics, EPS Spectrum, NMS Emergency, and Clozapine Monitoring.",
             "• <b>Clinical Objectives:</b> Master pathway pharmacology, motor toxicity timelines, metabolic liabilities, and black-box safety warnings."
         ], "Course Syllabus Focus"),
@@ -769,7 +769,7 @@ NADA_SALLAM_SLIDES = {
     "anxiolytics": [
         ("Pharmacology II (POC502): Sedative-Hypnotics & Anxiolytics", "Faculty of Pharmacy, Cairo University • Department of Pharmacology & Toxicology", [
             "• <b>Course Instructor:</b> Dr. Nada Sallam &lt;nada.sallam@pharma.cu.edu.eg&gt;",
-            "• <b>Academic Term:</b> Clinical Pharmacy Program Fall 2026 / 2027",
+            "• <b>Academic Term:</b> Clinical Pharm D Program (Third Year / Semester 5) Fall 2026 / 2027",
             "• <b>Core Modules Covered:</b> GABA-A Receptor Kinetics, Benzodiazepines vs Barbiturates, Z-Drugs, Flumazenil Antidote, and Sleep Hygiene.",
             "• <b>Clinical Objectives:</b> Master allosteric chloride channel modulation, withdrawal prevention, synergistic toxicity, and non-habit-forming anxiolytics."
         ], "Course Syllabus Focus"),
@@ -888,7 +888,7 @@ NADA_SALLAM_SLIDES = {
     "antiepileptics": [
         ("Pharmacology II (POC502): Antiepileptic Drugs (AEDs)", "Faculty of Pharmacy, Cairo University • Department of Pharmacology & Toxicology", [
             "• <b>Course Instructor:</b> Dr. Nada Sallam &lt;nada.sallam@pharma.cu.edu.eg&gt;",
-            "• <b>Academic Term:</b> Clinical Pharmacy Program Fall 2026 / 2027",
+            "• <b>Academic Term:</b> Clinical Pharm D Program (Third Year / Semester 5) Fall 2026 / 2027",
             "• <b>Core Modules Covered:</b> Seizure Neurobiology, ILAE Classification, Voltage-Gated Na+ Channel Blockers (Phenytoin, Carbamazepine), T-type Ca2+ Blockers (Ethosuximide), Broad-Spectrum & GABA Enhancers (Valproate, Phenobarbital, Vigabatrin, Tiagabine, Gabapentin), 2nd Generation AEDs (Lamotrigine, Topiramate, Levetiracetam), and Status Epilepticus Protocol.",
             "• <b>Clinical Objectives:</b> Master seizure classification, drug of choice selection, zero-order saturation kinetics, hallmark organ toxicities, teratogenicity, and emergency status epilepticus intervention."
         ], "Course Syllabus Focus"),

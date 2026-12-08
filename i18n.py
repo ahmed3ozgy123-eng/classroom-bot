@@ -316,8 +316,8 @@ STRINGS = {
             "🔗 <a href=\"{link}\">{name}</a>\n\n"
             "<i>Note: Opening the link depends on your Google Drive account access permissions.</i>"
         ),
-        "recording_audio_caption": "🎧 <b>{title}</b>\n📁 {fname} ({size_str})\nFaculty of Pharmacy • Semester 5",
-        "recording_doc_caption": "📁 <b>{title}</b>\n{fname} ({size_str})\nFaculty of Pharmacy • Semester 5",
+        "recording_audio_caption": "🎧 <b>{title}</b>\n📁 {fname} ({size_str})\nClinical Pharm D • Third Year (Semester 5)",
+        "recording_doc_caption": "📁 <b>{title}</b>\n{fname} ({size_str})\nClinical Pharm D • Third Year (Semester 5)",
 
         # Quizzes
         "looking_for_quiz": "Looking for your nearest quiz...",
@@ -522,8 +522,8 @@ STRINGS = {
             "🔗 <a href=\"{link}\">{name}</a>\n\n"
             "<i>ملحوظة: فتح اللينك بيعتمد على صلاحيات حساب جوجل درايف بتاعك.</i>"
         ),
-        "recording_audio_caption": "🎧 <b>{title}</b>\n📁 {fname} ({size_str})\nصيدلة القاهرة • سيمستر 5",
-        "recording_doc_caption": "📁 <b>{title}</b>\n{fname} ({size_str})\nصيدلة القاهرة • سيمستر 5",
+        "recording_audio_caption": "🎧 <b>{title}</b>\n📁 {fname} ({size_str})\nفارم دي كلينيكال • الفرقة الثالثة (سيمستر 5)",
+        "recording_doc_caption": "📁 <b>{title}</b>\n{fname} ({size_str})\nفارم دي كلينيكال • الفرقة الثالثة (سيمستر 5)",
 
         # Quizzes
         "looking_for_quiz": "ثواني بشوفلك أقرب كويز...",

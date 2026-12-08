@@ -1,6 +1,6 @@
 # Cairo University Pharmacy Classroom Bot
 
-A Telegram bot and study pipeline for fifth-year Clinical Pharmacy students at Cairo University. It monitors Google Classroom and course channels, tracks deadlines, and turns lecture slides into source-grounded English study guides, 30-question MCQ sets, and single-page Olive Seed revision sheets.
+A Telegram bot and study pipeline for third-year (Semester 5) Clinical Pharm D students at Cairo University. It monitors Google Classroom and course channels, tracks deadlines, and turns lecture slides into source-grounded English study guides, 30-question MCQ sets, and single-page Olive Seed revision sheets.
 
 ## Architecture
 

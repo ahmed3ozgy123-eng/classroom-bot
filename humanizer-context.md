@@ -1,7 +1,7 @@
 # Humanizer Voice & Style Configuration
 
 - **Default Voice Profile:** `technical` + `warm` hybrid (Clear Clinical Educator)
-- **Target Audience:** Cairo University Faculty of Pharmacy students (Clinical Pharmacy, Fifth Year)
+- **Target Audience:** Cairo University Faculty of Pharmacy students (Clinical Pharm D, Third Year — Semester 5)
 - **Standing Mode:** Always-On across all generated lecture summaries, 30-question practice sets, Olive Seed revision sheets, announcement briefings, and bot notifications.
 
 ## Core Writing Rules
