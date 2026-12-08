@@ -1,5 +1,61 @@
 {
   "enabled": true,
-  "subscribers": {},
-  "sent": {}
+  "subscribers": {
+    "1859351476": {
+      "enabled": true
+    }
+  },
+  "sent": {
+    "https://www.google.com/calendar/event?eid=bmoxZ2xwdWJhZnB1bTM3dWk0ZmJhMThxcmsgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+      "deadline": "2026-12-09T08:00:00+02:00",
+      "windows": [
+        "24h"
+      ],
+      "sent_to": {
+        "1859351476": [
+          "24h"
+        ]
+      }
+    },
+    "https://www.google.com/calendar/event?eid=dTdkaTJsOGs2Y3ZqaTU1YjZvMzFyMm5nbmsgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+      "deadline": "2026-12-10T08:00:00+02:00",
+      "windows": [],
+      "sent_to": {}
+    },
+    "https://www.google.com/calendar/event?eid=bWRoZXMycTJnaG1oajNsMmJsYmpyNjJyMzAgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+      "deadline": "2026-12-13T00:00:00+02:00",
+      "windows": [],
+      "sent_to": {}
+    },
+    "https://classroom.google.com/c/ODg3MzYzODAyNDkz/a/ODkwNDM3ODk0ODk0/details": {
+      "deadline": "2026-12-13T21:59:00+00:00",
+      "windows": [],
+      "sent_to": {}
+    },
+    "https://www.google.com/calendar/event?eid=aWJ0dGZjdmtybzIyb3E2dDJoa3JzY2xnZ28gYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+      "deadline": "2026-12-14T10:00:00+02:00",
+      "windows": [],
+      "sent_to": {}
+    },
+    "https://www.google.com/calendar/event?eid=MmN1MTNzb244aGYyMnNuaDdobHRmbWtrZGMgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+      "deadline": "2026-12-23T00:00:00+02:00",
+      "windows": [],
+      "sent_to": {}
+    },
+    "https://www.google.com/calendar/event?eid=ZGtoNDNxZjJjZmJxNHM3ZDQ0Z2RiZzFoamsgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+      "deadline": "2026-12-30T00:00:00+02:00",
+      "windows": [],
+      "sent_to": {}
+    },
+    "https://www.google.com/calendar/event?eid=cGlnYTQwOWc5ZzJhZ3Y1Nmx0cGRodG5zc2MgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+      "deadline": "2027-01-14T00:00:00+02:00",
+      "windows": [],
+      "sent_to": {}
+    },
+    "https://www.google.com/calendar/event?eid=b3NoNWl2MmNzMGQxY3NtdDM2MzEwYTZlZWsgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+      "deadline": "2027-01-21T00:00:00+02:00",
+      "windows": [],
+      "sent_to": {}
+    }
+  }
 }
