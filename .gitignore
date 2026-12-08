@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+token.json
+credentials.json
+*.key
+*.pem
+.venv/
+__pycache__/
+*.pyc
+bot.py
+*.db
+*.sqlite3
+feedback.json
+lecture_cache/
+.vercel

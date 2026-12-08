@@ -1,0 +1,9 @@
+google-api-python-client
+google-auth
+python-dotenv
+requests
+pypdf
+reportlab
+pillow
+arabic-reshaper
+python-bidi

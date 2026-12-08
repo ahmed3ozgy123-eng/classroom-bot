@@ -1,0 +1,125 @@
+name: Practice Questions Worker
+
+on:
+  workflow_dispatch:
+    inputs:
+      file_id:
+        description: "Google Drive File ID"
+        required: true
+        type: string
+      subj_key:
+        description: "Subject Key (e.g. pharma2, micro, para)"
+        required: true
+        type: string
+      chat_id:
+        description: "Telegram Chat ID"
+        required: true
+        type: string
+      user_id:
+        description: "User ID"
+        required: false
+        type: string
+      lang:
+        description: "Language (en or ar)"
+        required: false
+        default: "en"
+        type: string
+      target_questions:
+        description: "Number of Questions"
+        required: false
+        default: "30"
+        type: string
+      allow_broad:
+        description: "Allow broad revision mode (1 or 0)"
+        required: false
+        default: "0"
+        type: string
+      request_id:
+        description: "Tracing Request ID"
+        required: false
+        type: string
+
+concurrency:
+  group: questions-${{ inputs.file_id }}-${{ inputs.chat_id }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt imageio-ffmpeg
+
+      - name: Run questions worker
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ inputs.chat_id }}
+          GOOGLE_TOKEN_JSON: ${{ secrets.GOOGLE_TOKEN_JSON }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ secrets.GROQ_MODEL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          QWORKER_FILE_ID: ${{ inputs.file_id }}
+          QWORKER_SUBJ_KEY: ${{ inputs.subj_key }}
+          QWORKER_CHAT_ID: ${{ inputs.chat_id }}
+          QWORKER_USER_ID: ${{ inputs.user_id }}
+          QWORKER_LANG: ${{ inputs.lang }}
+          QWORKER_TARGET_QUESTIONS: ${{ inputs.target_questions }}
+          QWORKER_ALLOW_BROAD: ${{ inputs.allow_broad }}
+          QWORKER_REQUEST_ID: ${{ inputs.request_id }}
+        run: |
+          python run_questions_worker.py
+
+      - name: Commit and push cache
+        if: always()
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          cp -f lecture_cache.json /tmp/worker_lecture_cache.json 2>/dev/null || echo "{}" > /tmp/worker_lecture_cache.json
+          cp -f recordings_parts_index.json /tmp/worker_recordings_parts_index.json 2>/dev/null || echo "{}" > /tmp/worker_recordings_parts_index.json
+          cp -f transcripts_index.json /tmp/worker_transcripts_index.json 2>/dev/null || echo "{}" > /tmp/worker_transcripts_index.json
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python -c '
+          import json, os
+          for fname, tmp in [("lecture_cache.json", "/tmp/worker_lecture_cache.json"), ("recordings_parts_index.json", "/tmp/worker_recordings_parts_index.json"), ("transcripts_index.json", "/tmp/worker_transcripts_index.json")]:
+              base = {}
+              if os.path.exists(fname):
+                  try:
+                      base = json.load(open(fname, encoding="utf-8"))
+                  except Exception:
+                      base = {}
+              new_data = {}
+              if os.path.exists(tmp):
+                  try:
+                      new_data = json.load(open(tmp, encoding="utf-8"))
+                  except Exception:
+                      new_data = {}
+              if isinstance(base, dict) and isinstance(new_data, dict):
+                  base.update(new_data)
+                  with open(fname, "w", encoding="utf-8") as f:
+                      json.dump(base, f, ensure_ascii=False, indent=2)
+          '
+            git add lecture_cache.json recordings_parts_index.json transcripts_index.json
+            if git diff --cached --quiet; then
+              echo "No new cache changes to commit"
+              break
+            fi
+            git commit -m "Update lecture, recording parts, and transcripts cache [skip ci]"
+            if git push origin HEAD:main; then
+              echo "Cache pushed successfully on attempt $attempt"
+              break
+            fi
+            sleep 2
+          done

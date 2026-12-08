@@ -1,0 +1,54 @@
+{
+  "1AI2Cw4lr9Jnwarzlzg4HbgaiqdrZYsq_": {
+    "file_id": "1AI2Cw4lr9Jnwarzlzg4HbgaiqdrZYsq_",
+    "title": "Lecture 1",
+    "total_parts": 2,
+    "updated_at": 1794339325.0227864,
+    "parts": [
+      {
+        "part_num": "1",
+        "total_parts": 2,
+        "title": "Lecture 1 — Part 1 of 2",
+        "size_mb": 25.4,
+        "duration": 1643.34,
+        "tg_file_id": "CQACAgQAAxkDAAIE92rzcfexlUzo-su5CmN_FUstxjr-AAKFLQACLvuYU8DbvjW4YtHaPQQ",
+        "kind": "audio"
+      },
+      {
+        "part_num": "2",
+        "total_parts": 2,
+        "title": "Lecture 1 — Part 2 of 2",
+        "size_mb": 25.4,
+        "duration": 1643.32,
+        "tg_file_id": "CQACAgQAAxkDAAIE-GrzcfxYPgABSmGZIrZV0DrrmT963QAChi0AAi77mFOHVjJjqHEnFD0E",
+        "kind": "audio"
+      }
+    ]
+  },
+  "1fpX6eTtZPJXlesWsAABfBo1bkL48na37": {
+    "file_id": "1fpX6eTtZPJXlesWsAABfBo1bkL48na37",
+    "title": "Lecture 1",
+    "total_parts": 2,
+    "updated_at": 1794340049.187596,
+    "parts": [
+      {
+        "part_num": "1",
+        "total_parts": 2,
+        "title": "Lecture 1 — Part 1 of 2",
+        "size_mb": 39.3,
+        "duration": 2544.37,
+        "tg_file_id": "CQACAgQAAxkDAAIE_WrzdMorxrD_GuJ__h_MdBOevQ81AAKSLQACLvuYU8AXB5HvmdgiPQQ",
+        "kind": "audio"
+      },
+      {
+        "part_num": "2",
+        "total_parts": 2,
+        "title": "Lecture 1 — Part 2 of 2",
+        "size_mb": 39.3,
+        "duration": 2544.37,
+        "tg_file_id": "CQACAgQAAxkDAAIE_mrzdNEdJMYd9SQVXQqNZpLiY-iqAAKTLQACLvuYUyK2lMXE8PHzPQQ",
+        "kind": "audio"
+      }
+    ]
+  }
+}
