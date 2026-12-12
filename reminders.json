@@ -32,8 +32,14 @@
     },
     "https://www.google.com/calendar/event?eid=bWRoZXMycTJnaG1oajNsMmJsYmpyNjJyMzAgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
       "deadline": "2026-12-13T00:00:00+02:00",
-      "windows": [],
-      "sent_to": {}
+      "windows": [
+        "24h"
+      ],
+      "sent_to": {
+        "1859351476": [
+          "24h"
+        ]
+      }
     },
     "https://classroom.google.com/c/ODg3MzYzODAyNDkz/a/ODkwNDM3ODk0ODk0/details": {
       "deadline": "2026-12-13T21:59:00+00:00",
