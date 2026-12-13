@@ -54,8 +54,14 @@
     },
     "https://www.google.com/calendar/event?eid=aWJ0dGZjdmtybzIyb3E2dDJoa3JzY2xnZ28gYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
       "deadline": "2026-12-14T10:00:00+02:00",
-      "windows": [],
-      "sent_to": {}
+      "windows": [
+        "24h"
+      ],
+      "sent_to": {
+        "1859351476": [
+          "24h"
+        ]
+      }
     },
     "https://www.google.com/calendar/event?eid=MmN1MTNzb244aGYyMnNuaDdobHRmbWtrZGMgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
       "deadline": "2026-12-23T00:00:00+02:00",
