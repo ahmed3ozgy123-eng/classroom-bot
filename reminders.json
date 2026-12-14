@@ -93,6 +93,16 @@
           "24h"
         ]
       }
+    },
+    "https://www.google.com/calendar/event?eid=YTQyMmJiaDlla2hrdDQ0Y2lmZmg2dnJ2cG8gYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+      "deadline": "2027-01-04T09:00:00+02:00",
+      "windows": [],
+      "sent_to": {}
+    },
+    "https://www.google.com/calendar/event?eid=Z3BrbHVjOW5jb3BjNXQyMHBsZDFmM2ZyYmcgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+      "deadline": "2027-01-10T09:00:00+02:00",
+      "windows": [],
+      "sent_to": {}
     }
   }
 }
