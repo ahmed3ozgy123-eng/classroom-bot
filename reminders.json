@@ -6,7 +6,7 @@
     }
   },
   "sent": {
-    "https://www.google.com/calendar/event?eid=bmoxZ2xwdWJhZnB1bTM3dWk0ZmJhMThxcmsgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+    "cal:8a7ae92432e92190": {
       "deadline": "2026-12-09T08:00:00+02:00",
       "windows": [
         "24h"
@@ -17,7 +17,7 @@
         ]
       }
     },
-    "https://www.google.com/calendar/event?eid=dTdkaTJsOGs2Y3ZqaTU1YjZvMzFyMm5nbmsgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+    "cal:5b2e84a0b27bb710": {
       "deadline": "2026-12-10T08:00:00+02:00",
       "windows": [
         "24h",
@@ -30,7 +30,7 @@
         ]
       }
     },
-    "https://www.google.com/calendar/event?eid=bWRoZXMycTJnaG1oajNsMmJsYmpyNjJyMzAgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+    "cal:0c23348071dc9aac": {
       "deadline": "2026-12-13T00:00:00+02:00",
       "windows": [
         "24h"
@@ -52,7 +52,7 @@
         ]
       }
     },
-    "https://www.google.com/calendar/event?eid=aWJ0dGZjdmtybzIyb3E2dDJoa3JzY2xnZ28gYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+    "cal:e0a72da09840db84": {
       "deadline": "2026-12-14T10:00:00+02:00",
       "windows": [
         "24h"
@@ -63,22 +63,22 @@
         ]
       }
     },
-    "https://www.google.com/calendar/event?eid=MmN1MTNzb244aGYyMnNuaDdobHRmbWtrZGMgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+    "cal:039ccebca3e4b9b9": {
       "deadline": "2026-12-23T00:00:00+02:00",
       "windows": [],
       "sent_to": {}
     },
-    "https://www.google.com/calendar/event?eid=ZGtoNDNxZjJjZmJxNHM3ZDQ0Z2RiZzFoamsgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+    "cal:67b483fbf4a392c8": {
       "deadline": "2026-12-30T00:00:00+02:00",
       "windows": [],
       "sent_to": {}
     },
-    "https://www.google.com/calendar/event?eid=cGlnYTQwOWc5ZzJhZ3Y1Nmx0cGRodG5zc2MgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+    "cal:f69ff6314e42c139": {
       "deadline": "2027-01-14T00:00:00+02:00",
       "windows": [],
       "sent_to": {}
     },
-    "https://www.google.com/calendar/event?eid=b3NoNWl2MmNzMGQxY3NtdDM2MzEwYTZlZWsgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+    "cal:bcd8f98fc578e4db": {
       "deadline": "2027-01-21T00:00:00+02:00",
       "windows": [],
       "sent_to": {}
@@ -94,12 +94,12 @@
         ]
       }
     },
-    "https://www.google.com/calendar/event?eid=YTQyMmJiaDlla2hrdDQ0Y2lmZmg2dnJ2cG8gYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+    "cal:de75d32a3cd1e2d9": {
       "deadline": "2027-01-04T09:00:00+02:00",
       "windows": [],
       "sent_to": {}
     },
-    "https://www.google.com/calendar/event?eid=Z3BrbHVjOW5jb3BjNXQyMHBsZDFmM2ZyYmcgYWhtZWQubWFoLmVzYW1Ac3RkLnBoYXJtYS5jdS5lZHUuZWc": {
+    "cal:68ef7574e2e79dd0": {
       "deadline": "2027-01-10T09:00:00+02:00",
       "windows": [],
       "sent_to": {}

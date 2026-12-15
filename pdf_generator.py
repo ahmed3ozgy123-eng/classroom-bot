@@ -4,7 +4,7 @@ import re
 import html
 import unicodedata
 
-PDF_RENDERER_VERSION = "v2_unicode_glyph_safe"
+PDF_RENDERER_VERSION = "v3_simplistic_clean"
 _SUPPORTED_GLYPH_CODES = set()
 _CANONICAL_TOUNICODE_INSTALLED = False
 
@@ -1098,31 +1098,36 @@ def build_lecture_pdf(output_path, meta, content, lang=None):
                     else:
                         story.append(Paragraph(f"&bull; {format_pdf_text(str(kt), lang=lang)}", bullet_style))
 
-            # Mechanism Flow
+            # Mechanism / Key Points Flow (clean single numbering, zero nested <b><b> tags)
             mech = top.get("how_it_works") or top.get("mechanism")
+            has_core_points = bool(key_terms) or bool(mech)
             if mech:
-                mech_lbl = format_arabic_bidi("آلية العمل والتأثير:") if is_ar else "<b>How it works:</b>"
+                mech_lbl = format_arabic_bidi("النقاط الأساسية وآلية العمل:") if is_ar else "Key Points &amp; Mechanism:"
                 story.append(Paragraph(f"<b>{mech_lbl}</b>", callout_header))
                 if isinstance(mech, list):
                     for step_idx, step in enumerate(mech, 1):
-                        clean_step = format_pdf_text(step, lang=lang)
-                        story.append(Paragraph(f"<b>[{step_idx}]</b> {clean_step}", mech_step_style))
+                        raw_step = re.sub(r"^\s*(?:\[\d+\]|\d+[\.\)])\s*", "", str(step or "").strip())
+                        clean_step = format_pdf_text(raw_step, lang=lang)
+                        if clean_step:
+                            story.append(Paragraph(f"<b>{step_idx}.</b> {clean_step}", mech_step_style))
                 else:
                     story.append(Paragraph(format_pdf_text(str(mech), lang=lang), body_style))
 
-            # Polymorphic Content Blocks (if present)
+            # Polymorphic Content Blocks (only render non-duplicate blocks; skip redundant text when key_terms/how_it_works exist)
             blocks = top.get("blocks")
             if blocks and isinstance(blocks, list):
                 for blk in blocks:
                     if not isinstance(blk, dict):
                         continue
                     b_type = str(blk.get("type") or "explanation").lower()
+                    if has_core_points and b_type not in ("caution", "comparison"):
+                        continue
                     b_lbl = format_pdf_text(blk.get("label") or "", lang=lang)
                     b_cnt = format_pdf_text(blk.get("content") or "", lang=lang)
                     if not b_cnt or NEGATIVE_FILLER_PAT.search(b_cnt):
                         continue
 
-                    if b_type == "caution":
+                    if b_type == "caution" and not (top.get("cautions") or top.get("warnings")):
                         c_hdr = format_arabic_bidi("⚠️ تحذيرات واحتياطات هامة") if is_ar else f"[!] {b_lbl.upper() or 'CAUTION &amp; WARNINGS'}"
                         c_table = Table(
                             [
@@ -1141,16 +1146,10 @@ def build_lecture_pdf(output_path, meta, content, lang=None):
                         ]))
                         story.append(c_table)
                         story.append(Spacer(1, 4))
-                    elif b_type in ("mechanism", "process", "sequence"):
-                        prefix = f"<b>{b_lbl}:</b> " if b_lbl else ""
-                        story.append(Paragraph(f"<b>&bull;</b> {prefix}{b_cnt}", mech_step_style))
-                    elif b_type == "identification":
-                        prefix = f"<b>{b_lbl}:</b> " if b_lbl else ""
-                        story.append(Paragraph(f"&bull; <b>[🔬 Lab/Diagnostic]</b> {prefix}{b_cnt}", bullet_style))
                     elif b_type == "comparison":
                         prefix = f"<b>{b_lbl}:</b> " if b_lbl else ""
-                        story.append(Paragraph(f"&bull; <b>[⚖️ Key Distinction]</b> {prefix}{b_cnt}", bullet_style))
-                    else:
+                        story.append(Paragraph(f"&bull; {prefix}{b_cnt}", bullet_style))
+                    elif not has_core_points:
                         prefix = f"<b>{b_lbl}:</b> " if b_lbl else ""
                         story.append(Paragraph(f"&bull; {prefix}{b_cnt}", bullet_style))
 
@@ -1206,13 +1205,21 @@ def build_lecture_pdf(output_path, meta, content, lang=None):
                 story.append(a_table)
                 story.append(Spacer(1, 4))
 
-            # Quick Recap
+            # Quick Recap (concise, non-repetitive max 2 bullets)
             quick_recap = top.get("quick_recap")
             if quick_recap:
                 recap_items = quick_recap if isinstance(quick_recap, list) else [str(quick_recap)]
                 t_lbl = format_arabic_bidi("الخلاصة:") if is_ar else "Takeaway:"
+                main_plain = re.sub(r"<[^>]+>", "", str(main_idea or "")).lower()
+                shown_recaps = 0
                 for r in recap_items:
+                    r_plain = re.sub(r"<[^>]+>", "", str(r or "")).strip()
+                    if not r_plain or r_plain.lower() in main_plain:
+                        continue
                     story.append(Paragraph(f"<b>&bull; {t_lbl}</b> {format_pdf_text(r, lang=lang)}", bullet_style))
+                    shown_recaps += 1
+                    if shown_recaps >= 2:
+                        break
 
             story.append(Spacer(1, 8))
 

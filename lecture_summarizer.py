@@ -355,8 +355,8 @@ def clean_display_title(title, filename=None):
     if not raw:
         return "Lecture"
 
-    # Remove extension
-    s = re.sub(r"\.(pdf|pptx?|docx?)$", "", raw, flags=re.I).strip()
+    # Remove stacked extensions (e.g. ".pptx.pdf", ".pdf", ".pptx")
+    s = re.sub(r"(?:\.(?:pdf|pptx?|docx?))+$", "", raw, flags=re.I).strip()
 
     # Remove leading "Original_" or "Original "
     s = re.sub(r"^Original[_\s]+", "", s, flags=re.I).strip()
@@ -405,7 +405,7 @@ def clean_display_title(title, filename=None):
 
     # If cleanup resulted in empty or single characters, revert to safe basic underscore-cleaned base
     if not s or len(s) < 2:
-        base = re.sub(r"\.(pdf|pptx?|docx?)$", "", raw, flags=re.I)
+        base = re.sub(r"(?:\.(?:pdf|pptx?|docx?))+$", "", raw, flags=re.I)
         s = re.sub(r"[_\s]+", " ", base).strip()
 
     import privacy_filter
@@ -467,14 +467,20 @@ def build_lecture_menu(subj_key, candidates, ts=None, lang="en"):
             }
     save_selection_cache(sel_cache)
 
-    choose_text = "اختار المحاضرة اللي عايز تلخصها 👇" if lang == "ar" else "Choose a lecture to summarize 👇"
+    choose_text = "اختار المحاضرة 👇" if lang == "ar" else "Choose a lecture 👇"
     lines = [
         f"<b>{subj_disp}</b>",
         choose_text,
         ""
     ]
+    top_cands = candidates[:10]
+    title_counts = {}
+    for c in top_cands:
+        dt_clean = clean_display_title(c.get("title", ""), c.get("filename", "")).lower()
+        title_counts[dt_clean] = title_counts.get(dt_clean, 0) + 1
+
     keyboard = []
-    for idx, c in enumerate(candidates[:10]):
+    for idx, c in enumerate(top_cands):
         icon = NUM_ICONS[idx] if idx < len(NUM_ICONS) else f"[{idx+1}]"
         d_str = fmt_cairo_date(c.get("date", ""))
 
@@ -485,6 +491,9 @@ def build_lecture_menu(subj_key, candidates, ts=None, lang="en"):
         lines.append(f"{icon} {display_t} — {d_str}")
 
         btn_label = make_short_lecture_label(icon, fn, t)
+        if title_counts.get(display_t.lower(), 0) > 1 and d_str:
+            short_d = d_str.split(",")[0].strip()
+            btn_label = f"{btn_label} ({short_d})"
         cb_data = f"lec:{subj_key.lower()}:{c['file_id']}:{ts_hex}"
         keyboard.append([{"text": btn_label, "callback_data": cb_data}])
 
@@ -1395,13 +1404,13 @@ def find_candidate_lectures(classroom_service, course_id, subject_key=None, gmai
                 mats = item.get("materials", [])
                 pdf_count = sum(
                     1 for m in mats
-                    if (m.get("driveFile", {}).get("driveFile", {}).get("title", "") or "").lower().endswith(".pdf")
+                    if (m.get("driveFile", {}).get("driveFile", {}).get("title", "") or "").lower().endswith((".pdf", ".pptx"))
                 )
                 for m in mats:
                     df = m.get("driveFile", {}).get("driveFile", {})
                     fid = df.get("id")
                     fname = df.get("title", "")
-                    if fid and fname.lower().endswith(".pdf"):
+                    if fid and fname.lower().endswith((".pdf", ".pptx")):
                         check_str = re.sub(r"[_\-\.]", " ", f"{fname} {post_title}")
                         check_str = re.sub(r"([a-z])([A-Z])", r"\1 \2", check_str)
                         is_prelab = bool(LAB_PAT.search(check_str))
@@ -1436,7 +1445,7 @@ def find_candidate_lectures(classroom_service, course_id, subject_key=None, gmai
                     df = m.get("driveFile", {}).get("driveFile", {})
                     fid = df.get("id")
                     fname = df.get("title", "")
-                    if fid and fname.lower().endswith(".pdf"):
+                    if fid and fname.lower().endswith((".pdf", ".pptx")):
                         check_str = re.sub(r"[_\-\.]", " ", f"{fname} {post_text}")
                         check_str = re.sub(r"([a-z])([A-Z])", r"\1 \2", check_str)
                         is_prelab = bool(LAB_PAT.search(check_str))
@@ -1488,29 +1497,112 @@ def find_candidate_lectures(classroom_service, course_id, subject_key=None, gmai
     return result
 
 
+def convert_pptx_to_pdf(pptx_path: str, dest_pdf_path: str) -> str:
+    """
+    Converts a PowerPoint (.pptx) lecture file into a page-faithful multi-page PDF
+    using built-in zipfile + ElementTree + ReportLab (1 slide per PDF page, zero external binaries).
+    """
+    import zipfile
+    import html as _html
+    import xml.etree.ElementTree as ET
+    from reportlab.lib.pagesizes import landscape, A4
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak
+    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+    import pdf_generator
+
+    pdf_generator.ensure_arabic_font()
+    f_reg = "ArabicFont" if getattr(pdf_generator, "_arabic_font_registered", False) else "Helvetica"
+    f_bold = "ArabicFont-Bold" if getattr(pdf_generator, "_arabic_font_registered", False) else "Helvetica-Bold"
+    styles = getSampleStyleSheet()
+    h_style = ParagraphStyle("PptxSlideH", parent=styles["Normal"], fontName=f_bold, fontSize=15, leading=20, spaceAfter=10)
+    b_style = ParagraphStyle("PptxSlideB", parent=styles["Normal"], fontName=f_reg, fontSize=11, leading=16, spaceAfter=6)
+
+    slides_paragraphs = []
+    with zipfile.ZipFile(pptx_path, "r") as zf:
+        slide_files = sorted(
+            [n for n in zf.namelist() if n.startswith("ppt/slides/slide") and n.endswith(".xml")],
+            key=lambda s: int("".join(ch for ch in os.path.basename(s) if ch.isdigit()) or 0),
+        )
+        for sname in slide_files:
+            root = ET.fromstring(zf.read(sname))
+            p_lines = []
+            for p_el in root.iter():
+                if p_el.tag.endswith("}p"):
+                    runs = [t_el.text for t_el in p_el.iter() if t_el.tag.endswith("}t") and t_el.text]
+                    raw_joined = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\uf000-\uf8ff]+", " ", "".join(runs))
+                    joined = re.sub(r"\s+", " ", raw_joined).strip()
+                    if joined and any(ch.isalnum() for ch in joined):
+                        p_lines.append(joined)
+            slides_paragraphs.append(p_lines)
+
+    doc = SimpleDocTemplate(dest_pdf_path, pagesize=landscape(A4), leftMargin=36, rightMargin=36, topMargin=36, bottomMargin=36)
+    story = []
+    for s_idx, p_lines in enumerate(slides_paragraphs):
+        if s_idx > 0:
+            story.append(PageBreak())
+        if not p_lines:
+            story.append(Spacer(1, 12))
+            continue
+        story.append(Paragraph(pdf_generator.format_pdf_text(p_lines[0], lang="en"), h_style))
+        for ln in p_lines[1:]:
+            story.append(Paragraph(f"&bull; {pdf_generator.format_pdf_text(ln, lang='en')}", b_style))
+    if not story:
+        story.append(Paragraph("Empty Presentation", b_style))
+    doc.build(story)
+    return dest_pdf_path
+
+
 def download_drive_file(drive_service, file_id, dest_path, max_size_mb=25):
     """
-    Downloads file bytes securely from Google Drive API with size validation.
+    Downloads PDF/PPTX/Google Slides bytes securely from Google Drive API with size validation.
     """
     meta = drive_service.files().get(fileId=file_id, fields="id, name, size, mimeType").execute()
+    mime_type = str(meta.get("mimeType") or "")
+    orig_name = str(meta.get("name") or "lecture.pdf")
     size_bytes = int(meta.get("size", 0))
     if size_bytes > max_size_mb * 1024 * 1024:
         raise ValueError(f"File is too large ({size_bytes / (1024*1024):.1f} MB). Maximum supported size is {max_size_mb} MB.")
 
-    request = drive_service.files().get_media(fileId=file_id)
-    with open(dest_path, "wb") as f:
+    if mime_type == "application/vnd.google-apps.presentation":
+        request = drive_service.files().export_media(fileId=file_id, mimeType="application/pdf")
+    else:
+        request = drive_service.files().get_media(fileId=file_id)
+
+    tmp_dl_path = dest_path + ".dl_tmp"
+    with open(tmp_dl_path, "wb") as f:
         downloader = MediaIoBaseDownload(f, request, chunksize=1024*1024)
         done = False
         while not done:
             _, done = downloader.next_chunk()
 
-    # Validate PDF signature
-    with open(dest_path, "rb") as f:
+    with open(tmp_dl_path, "rb") as f:
         header = f.read(5)
-        if not header.startswith(b"%PDF"):
-            raise ValueError("Downloaded file is not a valid PDF document.")
 
-    return dest_path, meta.get("name", "lecture.pdf")
+    if header.startswith(b"%PDF"):
+        os.replace(tmp_dl_path, dest_path)
+        return dest_path, orig_name
+
+    # Native .pptx ZIP archive support
+    if header.startswith(b"PK\x03\x04") and (orig_name.lower().endswith(".pptx") or "presentation" in mime_type.lower()):
+        if dest_path.lower().endswith(".pptx"):
+            os.replace(tmp_dl_path, dest_path)
+            return dest_path, orig_name
+        try:
+            convert_pptx_to_pdf(tmp_dl_path, dest_path)
+        finally:
+            if os.path.exists(tmp_dl_path):
+                try:
+                    os.unlink(tmp_dl_path)
+                except Exception:
+                    pass
+        return dest_path, orig_name
+
+    if os.path.exists(tmp_dl_path):
+        try:
+            os.unlink(tmp_dl_path)
+        except Exception:
+            pass
+    raise ValueError("Downloaded file is not a valid PDF or PPTX presentation.")
 
 
 def extract_pdf_pages(pdf_path):

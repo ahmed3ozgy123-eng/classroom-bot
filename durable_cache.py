@@ -315,6 +315,8 @@ class DurableCacheManager:
         prompt_version: str = DEFAULT_PROMPT_VERSION,
         model_id: str = DEFAULT_MODEL_ID
     ):
+        import pdf_generator as _pg
+        curr_pdf_ver = getattr(_pg, "PDF_RENDERER_VERSION", "v2_unicode_glyph_safe")
         key = self.make_summary_key(file_id, mtime_or_hash, lang, prompt_version, model_id)
         with self._lock:
             self.summaries[key] = {
@@ -327,7 +329,7 @@ class DurableCacheManager:
                 "structured_content": structured_content,
                 "overview": overview,
                 "pdf_path": pdf_path,
-                "pdf_renderer_version": "v2_unicode_glyph_safe",
+                "pdf_renderer_version": curr_pdf_ver,
                 "orig_pdf_path": orig_pdf_path,
                 "cached_at": time.time()
             }

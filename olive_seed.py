@@ -1176,12 +1176,14 @@ def _clean_section_heading(raw_heading: str, lecture_title: str = "") -> str:
 def _is_bare_subheading_or_boilerplate(line: str, section_heading: str) -> bool:
     """
     Returns True if a line is administrative clutter, a bare slide subtitle/subheading,
-    or merely repeats the section heading without explaining anything.
+    a raw URL / visual-diagram placeholder, or merely repeats the section heading.
     """
     if not line or len(line.strip()) < 14:
         return True
     s = line.strip()
     if ADMIN_CLUTTER_PAT.search(s):
+        return True
+    if re.search(r"(?:https?://|www\.\S+|visual\s+diagram\s*(?:/|slide))", s, re.I):
         return True
     if s.endswith(":"):
         return True
@@ -1222,10 +1224,11 @@ def _condense_to_complete_explanation(raw_line: str, section_heading: str = "", 
     import html as _html
     s = _html.unescape(str(raw_line or "")).strip()
     s = re.sub(r"<[^>]+>", "", s)
-    s = re.sub(r"^[•\-\*\d\.\)\s]+", "", s).strip()
+    s = re.sub(r"https?://\S+|www\.\S+", "", s).strip()
+    s = re.sub(r"^[•\-\*\d\.\)\s&]+", "", s).strip()
     s = privacy_filter.sanitize_text(s)
     s = BANNED_CLAIMS_PAT.sub("", s).strip()
-    if not s or ADMIN_CLUTTER_PAT.search(s):
+    if not s or ADMIN_CLUTTER_PAT.search(s) or re.match(r"^visual\s+diagram\b", s, re.I):
         return ""
 
     # Strip redundant generic prefixes while keeping specific drug/concept labels!
@@ -1339,6 +1342,35 @@ def _score_explanation_point(pt: str) -> int:
     return score
 
 
+def _rejoin_wrapped_slide_lines(raw_lines: List[str]) -> List[str]:
+    """
+    Rejoins PDF soft line-wraps on a slide into complete logical bullets/sentences
+    while keeping the slide heading (line 0) and distinct bullet items separate.
+    """
+    if len(raw_lines) <= 2:
+        return raw_lines
+    new_item_pat = re.compile(
+        r"^(?:[•\-\*▪▸◦]|\d+[\.\)\-]|\(?[a-zA-Z]\)[\.\-\s]|[a-e][\-\)]|[IVX]+[\-\.\)]|[A-Z][A-Za-z\s]{2,28}:)",
+    )
+    out = [raw_lines[0]]
+    for ln in raw_lines[1:]:
+        s = ln.strip()
+        if not s:
+            continue
+        if len(out) == 1:
+            out.append(s)
+            continue
+        prev = out[-1]
+        prev_complete = prev.endswith((".", "!", "?", "؟", ":"))
+        starts_new = bool(new_item_pat.match(s))
+        # Join wrapped continuation lines (e.g. "using\nfungal spores..." or "& therefore...\nare included...")
+        if not starts_new and (not prev_complete or s[0].islower() or s.startswith(("&", "and ", "or ", "to ", "for ", "in ", "of ", "with "))):
+            out[-1] = f"{prev.rstrip(', ')} {s.lstrip('. ')}"
+        else:
+            out.append(s)
+    return out
+
+
 def _parse_lecture_source_sections(manifest: Dict[str, Any], clean_title: str = "") -> List[Dict[str, Any]]:
     """
     Parses the full readable lecture pages into substantive Academic Sections,
@@ -1363,7 +1395,9 @@ def _parse_lecture_source_sections(manifest: Dict[str, Any], clean_title: str = 
         else:
             continue
 
-        lines = [_html.unescape(ln).strip() for ln in p_text.splitlines() if ln.strip()]
+        raw_lines = [_html.unescape(ln).strip() for ln in p_text.splitlines() if ln.strip()]
+        raw_lines = [ln for ln in raw_lines if not re.match(r"^(?:https?://\S+|www\.\S+|thank\s*you!?|any\s+questions\??)$", ln, re.I)]
+        lines = _rejoin_wrapped_slide_lines(raw_lines)
         if not lines:
             continue
 
@@ -1373,6 +1407,26 @@ def _parse_lecture_source_sections(manifest: Dict[str, Any], clean_title: str = 
                 continue
             if "master high-yield exam review table" in joined_low or "master comparison of" in joined_low:
                 continue
+
+        raw_first = raw_lines[0] if raw_lines else ""
+        is_cont_slide = (
+            bool(raw_sections)
+            and (
+                bool(re.match(r"^[•\-\*▪▸◦.&]", raw_first))
+                or raw_first.lower().startswith(("item ", "conclusion"))
+            )
+        )
+        if is_cont_slide:
+            prev_sec = raw_sections[-1]
+            prev_sec["end_page"] = p_num
+            for ln in _rejoin_wrapped_slide_lines([prev_sec["title"]] + raw_lines)[1:]:
+                clean_ln = re.sub(r"<[^>]+>", "", ln).strip()
+                if not clean_ln or ADMIN_CLUTTER_PAT.search(clean_ln):
+                    continue
+                condensed = _condense_to_complete_explanation(ln, prev_sec["title"], max_chars=185)
+                if condensed and condensed not in prev_sec["explanations"] and len(prev_sec["explanations"]) < 8:
+                    prev_sec["explanations"].append(condensed)
+            continue
 
         raw_heading = re.sub(r"<[^>]+>", "", lines[0]).strip("•-* \t")
         sec_title = _clean_section_heading(raw_heading, clean_title)
@@ -1396,7 +1450,7 @@ def _parse_lecture_source_sections(manifest: Dict[str, Any], clean_title: str = 
             if ln_idx == 1 and not is_bulleted and ":" not in clean_ln and len(clean_ln.split()) <= 9:
                 continue
 
-            condensed = _condense_to_complete_explanation(ln, sec_title, max_chars=128)
+            condensed = _condense_to_complete_explanation(ln, sec_title, max_chars=185)
             if condensed and condensed not in explanations:
                 explanations.append(condensed)
 
@@ -1494,7 +1548,11 @@ def _parse_lecture_source_sections(manifest: Dict[str, Any], clean_title: str = 
                 t2 = re.split(r"[:–—\(]|\s+-\s+", chunk[-1]["title"])[0].strip()
                 t1 = re.sub(r"\bAntiepileptic Drugs\b", "AEDs", t1, flags=re.I)
                 t2 = re.sub(r"\bSecond-Generation\s+", "", t2, flags=re.I)
-                comb_title = f"{t1} & {t2}" if (t1.lower() != t2.lower() and len(t1) + len(t2) <= 48) else chunk[0]["title"]
+                if t1.lower().startswith("evaluation of ") and t2.lower().startswith("evaluation of "):
+                    t2 = t2[14:].strip()
+                    if t2:
+                        t2 = t2[0].upper() + t2[1:]
+                comb_title = f"{t1} & {t2}" if (t1.lower() != t2.lower() and len(t1) + len(t2) <= 56) else chunk[0]["title"]
                 pts: List[str] = []
                 for c_sec in chunk:
                     take_n = 3 if len(chunk) <= 3 else 2
@@ -1908,7 +1966,8 @@ def _clean_balanced_snippet(text: str, max_len: int = 80) -> str:
             s = s + ")"
     # Strip trailing dangling prepositions/conjunctions/incomplete words in English & Arabic
     dangling_tail = re.compile(
-        r"(?:\s+\b(?:in|of|to|for|with|by|from|at|on|into|and|or|vs|versus|the|a|an|that|which|can|will|may|is|are|causing|dividing|including|"
+        r"(?:\s+\b(?:in|of|to|for|with|by|from|at|on|into|and|or|vs|versus|the|a|an|that|which|can|will|may|is|are|"
+        r"using|causing|dividing|including|containing|achieving|reflects?|affect|distributed|resistant|between|through|without|"
         r"و|أو|في|من|إلى|على|عن|مع|زي|مثل|الـ|لـ|بـ|بيسبب|ويسبب|وتوقف|اللي|بتكسّر|وتعتمد|كفاءتها|ومش|مجرد|إفراز)\b)+[.،,;:\s]*$",
         re.I
     )
@@ -1958,11 +2017,11 @@ def _synthesize_card_takeaway_pill(title: str, points: List[str], pearl: str, la
             return "ابتلاع الأكياس الرباعية (Cyst) ← الطور النشط يسبب قرح دورقية"
         if "metronidazole" in blob and "paromomycin" in blob:
             return "Metronidazole للأنسجة يليه Paromomycin لتطهير الأمعاء"
-        if "alkaloid" in blob or "dragendorff" in blob or "mayer" in blob:
+        if "dragendorff" in blob or "mayer" in blob:
             return "Dragendorff (راسب برتقالي محمر) · Mayer (راسب أبيض كريمي)"
-        if "stokes" in blob or "flocculat" in blob or "suspension" in blob:
+        if "stokes" in blob or "flocculat" in blob:
             return "قانون Stokes للترسيب · التندف المحكوم يمنع الـ (Caking)"
-        if "hlb" in blob or "emulsion" in blob:
+        if "hlb" in blob or ("emulsion" in blob and ("o/w" in blob or "w/o" in blob)):
             return "HLB 8–18 للمستحلب (O/W) مقابل HLB 3–6 للمستحلب (W/O)"
         if "wwham" in blob:
             return "بروتوكول WWHAM: تقييم المريض والأعراض قبل صرف الدواء"
@@ -2003,11 +2062,11 @@ def _synthesize_card_takeaway_pill(title: str, points: List[str], pearl: str, la
             return "Quadrinucleate cyst ingestion → trophozoites cause ulcers"
         if "metronidazole" in blob and "paromomycin" in blob:
             return "Metronidazole for tissue amebiasis then Paromomycin in lumen"
-        if "alkaloid" in blob or "dragendorff" in blob or "mayer" in blob:
+        if "dragendorff" in blob or "mayer" in blob:
             return "Dragendorff (orange-red ppt) · Mayer (cream-white ppt)"
-        if "stokes" in blob or "flocculat" in blob or "suspension" in blob:
+        if "stokes" in blob or "flocculat" in blob:
             return "Stokes' law governs settling · flocculation prevents caking"
-        if "hlb" in blob or "emulsion" in blob:
+        if "hlb" in blob or ("emulsion" in blob and ("o/w" in blob or "w/o" in blob)):
             return "HLB 8–18 for O/W emulsions vs HLB 3–6 for W/O emulsions"
         if "wwham" in blob:
             return "WWHAM: assess patient, symptoms, duration, action, and meds"
@@ -2510,18 +2569,18 @@ def _build_deterministic_brief_from_source(
                             pts_final.append(bullet)
                             blocks_final.append({"type": b_type, "label": b_lbl, "content": b_cnt})
 
-                # Source Backfill Pass: inspect readable pages if card has fewer than 5 points
-                if len(pts_final) < 5:
+                # Source Backfill Pass: ONLY if card has fewer than 3 points, using rejoined complete sentences from its own pages
+                if len(pts_final) < 3:
                     p_start = sec["start_page"]
                     p_end = sec["end_page"]
                     for p_obj in manifest.get("readable_pages", []):
                         pn = int(p_obj.get("page_num") or p_obj.get("slide_num") or 0) if isinstance(p_obj, dict) else 0
                         if p_start <= pn <= p_end:
                             ptxt = _flatten_page_text(p_obj.get("text") if isinstance(p_obj, dict) else str(p_obj))
-                            for ln in ptxt.splitlines():
-                                ln_clean = ln.strip()
+                            raw_lns = [ln.strip() for ln in ptxt.splitlines() if ln.strip()]
+                            for ln_clean in _rejoin_wrapped_slide_lines(raw_lns)[1:]:
                                 if len(ln_clean) >= 25 and not ADMIN_CLUTTER_PAT.search(ln_clean):
-                                    c_pt = _condense_to_complete_explanation(ln_clean, raw_title, max_chars=220)
+                                    c_pt = _condense_to_complete_explanation(ln_clean, raw_title, max_chars=200)
                                     if c_pt and not NEGATIVE_FILLER_PAT.search(c_pt) and not any(c_pt[:30].lower() in ex.lower() for ex in pts_final):
                                         if lang == "ar":
                                             c_pt = _translate_point_to_egyptian_arabic(c_pt)
@@ -2530,9 +2589,9 @@ def _build_deterministic_brief_from_source(
                                         if bullet not in pts_final:
                                             pts_final.append(bullet)
                                             blocks_final.append({"type": b_type, "label": b_lbl, "content": b_cnt})
-                                            if len(pts_final) >= 5:
+                                            if len(pts_final) >= 4:
                                                 break
-                        if len(pts_final) >= 5:
+                        if len(pts_final) >= 4:
                             break
 
                 # Ensure at least 2 explanatory points per card
@@ -2673,7 +2732,7 @@ def _build_deterministic_brief_from_source(
                 {"from": "Diagnostic Stage", "to": "Trophozoites containing ingested RBCs in stool sample", "label": "Microscopic examination"},
                 {"from": "Treatment Protocol", "to": "Metronidazole (tissue amebicide) then Paromomycin (luminal)", "label": "Eradicate tissue & cysts"},
             ]
-    elif "alkaloid" in corpus_low or "dragendorff" in corpus_low:
+    elif ("alkaloid" in corpus_low and ("dragendorff" in corpus_low or "mayer" in corpus_low)) or "dragendorff" in corpus_low:
         if lang == "ar":
             arrows = [
                 {"from": "القلويدات (Alkaloids)", "to": "مركبات قاعدية حلقية تحتوي نيتروجين مشتقة من أحماض أمينية", "label": "التعريف والتركيب الكيميائي"},
@@ -2688,7 +2747,7 @@ def _build_deterministic_brief_from_source(
                 {"from": "Dragendorff Reagent", "to": "Forms distinct orange-red precipitate with alkaloids", "label": "Qualitative detection"},
                 {"from": "Mayer Reagent", "to": "Forms characteristic cream-white precipitate", "label": "Screening verification"},
             ]
-    elif "suspension" in corpus_low or "emulsion" in corpus_low or "flocculat" in corpus_low:
+    elif "stokes" in corpus_low or "flocculat" in corpus_low or ("emulsion" in corpus_low and "hlb" in corpus_low):
         if lang == "ar":
             arrows = [
                 {"from": "قانون Stokes", "to": "سرعة الترسيب تتناسب طردياً مع مربع قطر الحبيبة وعكسياً مع اللزوجة", "label": "ثبات المعلقات الفيزيائي"},
@@ -2797,13 +2856,13 @@ def _synthesize_mechanism_badge(title: str, points: List[str], pearl: str = "", 
         return "ربط إنزيمات PBPs ← تثبيط تشابك الببتيدوجلايكان ← تحلل البكتيريا" if is_ar else "Acylate PBPs → Inhibit Peptidoglycan Cross-Linking → Lysis"
     if any(k in blob for k in ("beta-lactamase", "clavulanic", "mrsa", "meca")):
         return "تثبيط إنزيمات اللاكتاميز بـ Clavulanic Acid أو تحور PBP2a" if is_ar else "Beta-Lactamase Hydrolysis OR mecA Gene Encoding Low-Affinity PBP2a"
-    if any(k in blob for k in ("entamoeba", "cyst", "trophozoite", "ameb")):
+    if any(k in blob for k in ("entamoeba", "trophozoite", "quadrinucleate")):
         return "ابتلاع الأكياس الرباعية ← خروج Trophozoites واختراق القولون" if is_ar else "Cyst Ingestion → Excystation → Trophozoites Invade Colon Mucosa"
-    if any(k in blob for k in ("alkaloid", "dragendorff", "mayer")):
+    if any(k in blob for k in ("dragendorff", "mayer")) or ("alkaloid" in blob and "free base" in blob):
         return "قواعد نيتروجينية حلقية • ذوبان كقاعدة حرة مقابل أملاح مائية" if is_ar else "Basic Heterocyclic Nitrogen • Free Base (Organic) ⇌ Salt (Aqueous)"
-    if any(k in blob for k in ("suspension", "stokes", "flocculat")):
+    if any(k in blob for k in ("stokes", "flocculat", "caking")):
         return "قانون Stokes للترسيب • التندف المحكوم يمنع التكتل الصلب" if is_ar else "Stokes' Law Sedimentation • Controlled Flocculation Prevents Caking"
-    if any(k in blob for k in ("emulsion", "hlb", "surfactant")):
+    if "hlb" in blob or ("emulsion" in blob and "surfactant" in blob):
         return "تقليل الشد السطحي • نظام HLB (8–18 O/W مقابل 3–6 W/O)" if is_ar else "Interfacial Tension Reduction • HLB System (8–18 O/W vs 3–6 W/O)"
     if any(k in blob for k in ("wwham", "triage", "minor ailment", "red flag")):
         return "بروتوكول WWHAM المنهجي ← علاج الحالات البسيطة أو تحويل عاجل" if is_ar else "WWHAM Systematic Triage → OTC Minor Care vs Urgent Referral"
@@ -2813,11 +2872,11 @@ def _synthesize_mechanism_badge(title: str, points: List[str], pearl: str = "", 
         return "تثبيط إنزيم DNA Gyrase وTopoisomerase IV ← منع تضاعف البكتيريا" if is_ar else "DNA Gyrase / Topoisomerase IV Blockade → Inhibits Bacterial Replication"
     if any(k in blob for k in ("nitrofuran", "nitrofurantoin", "nitrofurazone")):
         return "اختزال بكتيري إلى جذور نتريت نشطة ← تدمير الريبوسومات والحمض النووي" if is_ar else "Bacterial Reduction to Reactive Nitrite Radicals → Ribosomal Lysis"
-    if any(k in blob for k in ("antifungal", "polyene", "nystatin", "clotrimazole", "natamycin", "ergosterol")):
+    if any(k in blob for k in ("antifungal", "polyene", "nystatin", "clotrimazole", "natamycin", "ergosterol")) and ("ergosterol" in blob or "polyene" in blob or "nystatin" in blob):
         return "ربط إرجوستيرول الغشاء الخلوي (Polyenes) أو تثبيط تصنيعه (Azoles)" if is_ar else "Ergosterol Membrane Binding (Polyenes) / Synthesis Inhibition (Azoles)"
-    if any(k in blob for k in ("tuberculosis", "tubercular", "rifampicin")):
+    if "rifampicin" in blob:
         return "علاج مركب متعدد الأدوية لمنع المقاومة (Rifampicin يثبط RNA Polymerase)" if is_ar else "Mandatory Multi-Drug Combination (Rifampicin Blocks RNA Polymerase)"
-    if any(k in blob for k in ("antiviral", "amantadine", "uncoating", "interferon")):
+    if "amantadine" in blob:
         return "تثبيط فك الغلاف الفيروسي (Amantadine) أو تثبيط تكاثر الفيروس" if is_ar else "Viral Uncoating Inhibition (Amantadine) → Blocks Genome Release"
     if any(k in blob for k in ("atp synthase", "phosphorylation", "energy-generating")):
         return "استنزاف طاقة البكتيريا: تثبيط إنزيم ATP Synthase والتنفس الخلوي" if is_ar else "Bacterial Energy Depletion: Oxidative Phosphorylation & ATP Synthase Blockade"
@@ -2882,7 +2941,7 @@ def validate_visual_summary_draft(
         defects.append("Fewer than 2 major topic cards in visual summary draft.")
 
     dangling_end_pat = re.compile(
-        r"\s+\b(in|of|to|for|with|by|from|at|on|into|and|or|vs|versus|such|as|including|the|a|an|that|which|في|من|إلى|على|عن|مع|أو|مثل|زي)\b[.،,;:\s]*$",
+        r"\s+\b(in|of|to|for|with|by|from|at|on|into|and|or|vs|versus|such|as|including|using|the|a|an|that|which|في|من|إلى|على|عن|مع|أو|مثل|زي)\b[.،,;:\s]*$",
         re.I
     )
 
@@ -2897,6 +2956,8 @@ def validate_visual_summary_draft(
             defects.append(f"Card {idx} ('{title}') has fewer than 2 explanatory points.")
         for b_i, pt in enumerate(pts, 1):
             pt_s = str(pt or "").strip()
+            if re.search(r"(?:https?://|www\.\S+|visual\s+diagram\s*(?:/|slide))", pt_s, re.I):
+                defects.append(f"Card {idx} bullet {b_i} contains raw URL or unresolved visual placeholder: '{pt_s}'.")
             if ADMIN_CLUTTER_PAT.search(pt_s):
                 defects.append(f"Card {idx} bullet {b_i} contains administrative clutter.")
             if _is_bare_subheading_or_boilerplate(pt_s, title):
@@ -2972,7 +3033,7 @@ def build_source_grounded_visual_brief(
 
     sections = _parse_lecture_source_sections(manifest, clean_title=clean_title)
     section_context_lines = []
-    for idx, sec in enumerate(sections[:8], 1):
+    for idx, sec in enumerate(sections[:10], 1):
         p_s, p_e = sec["start_page"], sec["end_page"]
         ref_s = f"p. {p_s}" if p_s == p_e else f"pp. {p_s}-{p_e}"
         pts_joined = "\n  * ".join(sec["explanations"][:7])
@@ -2981,15 +3042,15 @@ def build_source_grounded_visual_brief(
     lang_instruction = (
         "Write ALL topic titles, explanatory points, takeaway pills, and comparison links in natural Egyptian Arabic (عربي مصري واضح وسهل للمذاكرة) while preserving English scientific terms, receptors, and drug names in parentheses where useful. NEVER leave explanatory points in pure English."
         if lang == "ar"
-        else "Write in clear, concise, beginner-friendly English with complete sentences."
+        else "Write in clear, concise, direct English with complete sentences and preserve key numbers, temperatures, times, organisms, and doses."
     )
 
     system_prompt = (
         "You are an expert Pharmacy and Biomedical educator creating a Source-Grounded Visual Summary Draft "
         "for a single 16:9 horizontal landscape revision infographic called 'Olive Seed' (بذرة الزتونة).\n"
         "STRICT CONTENT & SCHEMA RULES:\n"
-        f"1. Select between {min_groups} and {max_groups} major topic cards covering the lecture.\n"
-        "2. ADAPTIVE CONTENT STRUCTURE: For each card, choose 4 to 6 informative, high-yield blocks tailored strictly to what the lecture actually covers.\n"
+        f"1. Select between {min_groups} and {max_groups} major topic cards covering ALL sections of the lecture from start to end without skipping middle pages.\n"
+        "2. SIMPLISTIC HIGH-YIELD STRUCTURE: For each card, write 3 to 4 crisp, complete, self-contained blocks covering the key facts, organisms/drugs, exact numbers/times/temperatures, and distinctions.\n"
         "   Meaningful block types include:\n"
         "   - 'mechanism': How it works, cellular or biochemical target → functional or microbial effect.\n"
         "   - 'process': Step-by-step procedure, manufacturing method, triage protocol, or formulation principle.\n"
@@ -3055,16 +3116,11 @@ Return ONLY a JSON object with this exact schema:
     if avail and os.environ.get("OLIVE_SKIP_LIVE_AI_BRIEF") != "1":
         try:
             combined_prompt = f"{system_prompt}\n\n{user_prompt}"
-            raw_resp = ai_mgr.ask_ai(combined_prompt, json_mode=True)
+            raw_resp = ai_mgr.ask_ai(combined_prompt, json_mode=True, max_tokens=3200)
             if isinstance(raw_resp, dict):
                 brief_data = raw_resp
             elif isinstance(raw_resp, str) and raw_resp.strip():
-                cleaned_json = raw_resp.strip()
-                if "```" in cleaned_json:
-                    m_json = re.search(r"\{.*\}", cleaned_json, re.DOTALL)
-                    if m_json:
-                        cleaned_json = m_json.group(0)
-                brief_data = json.loads(cleaned_json)
+                brief_data = source_coverage_engine.robust_json_loads(raw_resp)
         except Exception as e:
             print("Olive Seed AI brief notice (using deterministic source synthesizer):", e)
 
@@ -3185,8 +3241,8 @@ def normalize_and_validate_visual_brief(
                     if bullet not in approved_points:
                         approved_points.append(bullet)
 
-        # Density enforcement & backfill pass: ensure 4 to 6 substantive points per card
-        if len(approved_points) < 5 and idx - 1 < len(fallback_groups):
+        # Targeted backfill pass ONLY if card has fewer than 3 points (never pad 3-4 clean AI points with raw line fragments!)
+        if len(approved_points) < 3 and idx - 1 < len(fallback_groups):
             fb_g = fallback_groups[idx - 1]
             for fb_blk in fb_g.get("blocks", []):
                 fb_cnt = str(fb_blk.get("content") or "")
@@ -3195,17 +3251,23 @@ def normalize_and_validate_visual_brief(
             for fb_pt in fb_g.get("short_approved_text", []):
                 if not NEGATIVE_FILLER_PAT.search(fb_pt) and not any(fb_pt[:25].lower() in p.lower() for p in approved_points):
                     approved_points.append(fb_pt)
-                if len(approved_points) >= 5:
+                if len(approved_points) >= 3:
                     break
 
-        # If still underfilled, backfill from manifest readable pages
-        if len(approved_points) < 4:
+        # If still under 2 points, backfill ONLY from this card's own source_ref page span (NEVER from Page 1!)
+        if len(approved_points) < 2:
+            ref_nums = [int(n) for n in re.findall(r"\d+", str(g.get("source_ref") or ""))]
+            p_min = min(ref_nums) if ref_nums else max(1, idx)
+            p_max = max(ref_nums) if ref_nums else min(total_pages, p_min + 3)
             for p_obj in manifest.get("readable_pages", []):
+                pn = int(p_obj.get("page_num") or p_obj.get("slide_num") or 0) if isinstance(p_obj, dict) else 0
+                if not (p_min <= pn <= p_max):
+                    continue
                 ptxt = _flatten_page_text(p_obj.get("text") if isinstance(p_obj, dict) else str(p_obj))
-                for ln in ptxt.splitlines():
-                    ln_clean = ln.strip()
+                raw_lns = [ln.strip() for ln in ptxt.splitlines() if ln.strip()]
+                for ln_clean in _rejoin_wrapped_slide_lines(raw_lns)[1:]:
                     if len(ln_clean) >= 25 and not ADMIN_CLUTTER_PAT.search(ln_clean):
-                        c_pt = _condense_to_complete_explanation(ln_clean, g_title, max_chars=220)
+                        c_pt = _condense_to_complete_explanation(ln_clean, g_title, max_chars=200)
                         if c_pt and not NEGATIVE_FILLER_PAT.search(c_pt) and not any(c_pt[:25].lower() in ex.lower() for ex in approved_points):
                             if lang == "ar":
                                 c_pt = _translate_point_to_egyptian_arabic(c_pt)
@@ -3214,9 +3276,9 @@ def normalize_and_validate_visual_brief(
                             if bullet not in approved_points:
                                 approved_points.append(bullet)
                                 clean_blocks.append({"type": b_type, "label": b_lbl, "content": b_cnt})
-                                if len(approved_points) >= 5:
+                                if len(approved_points) >= 3:
                                     break
-                if len(approved_points) >= 5:
+                if len(approved_points) >= 3:
                     break
 
         if len(approved_points) < 2:
@@ -3231,20 +3293,28 @@ def normalize_and_validate_visual_brief(
         raw_pill = _sanitize_unverified_doses(raw_pill, source_corpus)
         if not raw_pill or (lang == "ar" and not has_arabic_chars(raw_pill)):
             raw_pill = _synthesize_card_takeaway_pill(g_title, approved_points, "", lang=lang)
-        raw_pill = _truncate_whole_words(raw_pill, 78)
+        raw_pill = _clean_balanced_snippet(raw_pill, 78)
 
         src_ref = privacy_filter.sanitize_text(str(g.get("source_ref") or f"p. {min(idx, total_pages)}").strip())[:20]
         mech_badge = str(g.get("mechanism_badge") or "").strip()
+        if mech_badge.lower() in ("null", "none", "n/a"):
+            mech_badge = ""
         if not mech_badge:
             mech_badge = _synthesize_mechanism_badge(g_title, approved_points, "", lang=lang, subject_key=subject_key)
+        # Guard against cross-lecture drug/law hallucinations in mechanism_badge
+        src_low = source_corpus.lower()
+        for guard_term in ("rifampicin", "amantadine", "metronidazole", "dragendorff", "mayer", "lorazepam", "fosphenytoin", "phentolamine", "stokes", "flocculat", "hlb"):
+            if guard_term in mech_badge.lower() and guard_term not in src_low:
+                mech_badge = ""
+                break
 
         clean_groups.append({
             "group_id": f"G{len(clean_groups) + 1}",
             "title": _truncate_whole_words(g_title, 58),
             "category": cat,
             "mechanism_badge": mech_badge,
-            "blocks": clean_blocks[:6],
-            "short_approved_text": approved_points[:6],
+            "blocks": clean_blocks[:5],
+            "short_approved_text": approved_points[:5],
             "takeaway_pill": raw_pill,
             "distinction": {"left": d_left, "right": d_right} if (d_left and d_right) else None,
             "source_ref": src_ref
@@ -3343,11 +3413,12 @@ def _has_meaningful_bottom_contrasts(brief: Dict[str, Any]) -> bool:
     """
     Checks whether the visual brief contains genuine, distinct cross-topic comparisons.
     If comparisons are empty or merely repeat card titles, returns False so visual space
-    is allocated directly to expanding main card heights.
+    is allocated directly to expanding main card heights without drawing an empty/clipped bar.
     """
     arrows = brief.get("relationships_arrows") or []
     if not arrows or len(arrows) < 2:
         return False
+    card_titles_low = {str(g.get("title") or "").strip().lower() for g in (brief.get("major_topic_groups") or [])}
     valid = 0
     for a in arrows:
         if not isinstance(a, dict):
@@ -3355,8 +3426,14 @@ def _has_meaningful_bottom_contrasts(brief: Dict[str, Any]) -> bool:
         f = str(a.get("from") or "").strip()
         t = str(a.get("to") or "").strip()
         lbl = str(a.get("label") or "").strip()
-        if f and t and lbl and f.lower() != t.lower():
-            valid += 1
+        if not (f and t) or f.lower() == t.lower():
+            continue
+        # Reject meaningless card-title-to-card-title pairs with no real distinction
+        if f.lower() in card_titles_low and t.lower() in card_titles_low and (not lbl or lbl.lower() in card_titles_low or lbl.lower() in ("key rule", "خلاصة")):
+            continue
+        if "http://" in t.lower() or "https://" in t.lower() or t.lower() in ("💡 https", "https"):
+            continue
+        valid += 1
     return valid >= 2
 
 
@@ -3388,12 +3465,13 @@ def render_hybrid_infographic(
     col_gap = 20
     row_gap = 16
     header_h = 74
+    footer_h = 34
 
     has_strip = _has_meaningful_bottom_contrasts(brief)
-    strip_h = 104 if has_strip else 0
+    strip_h = 112 if has_strip else 0
 
     grid_y = 14 + header_h + 14
-    avail_grid_h = canvas_h - grid_y - (strip_h + 16 if strip_h > 0 else 24)
+    avail_grid_h = canvas_h - grid_y - footer_h - (strip_h + 12 if has_strip else 8)
 
     # Dynamic, content-driven row allocation supporting variable card counts
     if n_groups <= 3:
@@ -3521,19 +3599,28 @@ def render_hybrid_infographic(
                 inner_y += mb_h + 8
                 rendered_labels_log.append(mech_txt)
 
-            # Substantive Explanatory Points (up to 6 points) with intelligent space distribution
-            pts = g.get("short_approved_text", [])[:6]
+            # Substantive Explanatory Points (3-4 clean points) strictly bounded above takeaway pill
+            pts = g.get("short_approved_text", [])[:5]
             tk_txt = g.get("takeaway_pill") or ""
             tk_lines = wrap_logical_text(draw, tk_txt, font_pill, row_card_w - 44, lang=lang)[:2] if tk_txt else []
             tk_h = (28 if len(tk_lines) <= 1 else 46) if tk_lines else 0
-            target_bottom = c_y2 - 12 - tk_h
+            target_bottom = c_y2 - 14 - tk_h
+            avail_body_h = max(48, target_bottom - inner_y)
 
+            line_step = 24
             measured_pts = []
             raw_pts_h = 0
             for pt in pts:
                 w_lines = wrap_logical_text(draw, pt, font_body, row_card_w - 52, lang=lang)[:3]
+                pt_h = len(w_lines) * line_step + 4
+                if len(measured_pts) >= 2 and (raw_pts_h + pt_h) > avail_body_h:
+                    break
                 measured_pts.append((pt, w_lines))
-                raw_pts_h += len(w_lines) * 24 + 4
+                raw_pts_h += pt_h
+
+            if raw_pts_h > avail_body_h and line_step > 21:
+                line_step = 21
+                raw_pts_h = sum(len(wl) * line_step + 3 for _, wl in measured_pts)
 
             slack = target_bottom - inner_y - raw_pts_h
             extra_gap = min(14, max(0, slack // (len(measured_pts) + 1))) if measured_pts else 0
@@ -3563,9 +3650,9 @@ def render_hybrid_infographic(
                 elif b_type in ("mechanism", "process") or any(k in pt for k in ("⚙️", "🔄", "Indication", "استخدامات", "أكسدة", "تفاعل")):
                     dot_color = PALETTE["channel_teal"]
                 elif b_type == "identification" or any(k in pt for k in ("🔬", "كشف", "فحص", "Stain", "Diagnostic", "Gram")):
-                    dot_color = (138, 108, 178)  # Purple for laboratory/staining identification
+                    dot_color = (138, 108, 178)
                 elif b_type == "structure_function" or any(k in pt for k in ("🧬", "تركيب", "جليكوسيد", "Alkaloid", "Reagent")):
-                    dot_color = (68, 138, 160)  # Cyan/teal for chemical structure & properties
+                    dot_color = (68, 138, 160)
                 elif b_type in ("comparison", "sequence") or any(k in pt for k in ("⚖️", "🌟", "⏱️", "Rule", "انقلاب", "تماثل", "vs")):
                     dot_color = PALETTE["gold_accent"]
                 elif b_type in ("examples", "classification") or any(k in pt for k in ("💡", "🌾", "🥛", "Named", "تصنيف", "أمثلة")):
@@ -3574,8 +3661,10 @@ def render_hybrid_infographic(
                 draw.ellipse([dot_x - 4, dot_y - 4, dot_x + 4, dot_y + 4], fill=dot_color)
 
                 for ln in wrapped_lines:
+                    if inner_y + line_step > target_bottom + 4:
+                        break
                     draw.text((txt_x, inner_y), ln, font=font_body, fill=PALETTE["ink_primary"], anchor=anchor)
-                    inner_y += 24
+                    inner_y += line_step
                 inner_y += 3
                 rendered_labels_log.append(pt)
 
@@ -3593,68 +3682,80 @@ def render_hybrid_infographic(
             fill_r = round(used_h / card_h, 3)
             card_fill_ratios.append(fill_r)
 
-    # 3. Bottom High-Yield Contrast Bar (114px high)
-    bar_y1 = grid_y + n_rows * (card_h + row_gap) + 2
-    bar_y2 = bar_y1 + 114
-    draw.rounded_rectangle([margin_x, bar_y1, canvas_w - margin_x, bar_y2], radius=14, fill=PALETTE["takeaway_bg"], outline=PALETTE["olive_accent"], width=2)
+    # 3. Bottom High-Yield Contrast Bar (drawn ONLY when meaningful contrasts exist, strictly above footer)
+    arrows = []
+    if has_strip:
+        bar_y1 = grid_y + n_rows * card_h + (n_rows - 1) * row_gap + 10
+        bar_y2 = bar_y1 + strip_h
+        draw.rounded_rectangle([margin_x, bar_y1, canvas_w - margin_x, bar_y2], radius=14, fill=PALETTE["takeaway_bg"], outline=PALETTE["olive_accent"], width=2)
 
-    # Strip Title Header (Subject-Adaptive)
-    if subject_key in ("micro", "microbiology"):
-        strip_hdr_logical = "★ مقارنات الفروق الجوهرية والتشخيصية (Microbiological High-Yield Contrasts)" if is_rtl else "★ Microbiological High-Yield Contrasts & Diagnostic Distinctions"
-    elif subject_key in ("para", "parasitology"):
-        strip_hdr_logical = "★ مقارنات الفروق الطفيلية والتشخيصية (Parasitological Contrasts)" if is_rtl else "★ Parasitological High-Yield Contrasts & Diagnostic Distinctions"
-    elif subject_key in ("phytochem", "phytochemistry"):
-        strip_hdr_logical = "★ مقارنات الفروق الكيميائية والتشخيصية (Phytochemical Contrasts)" if is_rtl else "★ Phytochemical High-Yield Contrasts & Analytical Distinctions"
-    elif subject_key in ("ptc505", "pharmaceutics"):
-        strip_hdr_logical = "★ مقارنات الفروق الصيدلانية والتصنيعية (Formulation Contrasts)" if is_rtl else "★ Pharmaceutical High-Yield Contrasts & Formulation Distinctions"
-    elif subject_key in ("community", "clinical"):
-        strip_hdr_logical = "★ مقارنات الفروق السريرية والإرشادية (Clinical Pharmacy Contrasts)" if is_rtl else "★ Clinical Pharmacy High-Yield Contrasts & Triage Distinctions"
-    elif subject_key in ("pharma2", "pharmacology"):
-        strip_hdr_logical = "★ مقارنات الفروق الجوهرية للاختبارات السريرية (Clinical High-Yield Contrasts)" if is_rtl else "★ Clinical High-Yield Contrasts & Exam Distinctions"
-    else:
-        strip_hdr_logical = "★ مقارنات الفروق الجوهرية للمراجعة الشاملة (High-Yield Contrasts)" if is_rtl else "★ High-Yield Contrasts & Core Distinctions"
+        # Strip Title Header (Subject-Adaptive; ASCII/Arabic glyph-safe without unsupported '★' tofu box)
+        if subject_key in ("micro", "microbiology"):
+            strip_hdr_logical = "مقارنات الفروق الجوهرية والتشخيصية (Microbiological High-Yield Contrasts)" if is_rtl else "Microbiological High-Yield Contrasts & Diagnostic Distinctions"
+        elif subject_key in ("para", "parasitology"):
+            strip_hdr_logical = "مقارنات الفروق الطفيلية والتشخيصية (Parasitological Contrasts)" if is_rtl else "Parasitological High-Yield Contrasts & Diagnostic Distinctions"
+        elif subject_key in ("phytochem", "phytochemistry"):
+            strip_hdr_logical = "مقارنات الفروق الكيميائية والتشخيصية (Phytochemical Contrasts)" if is_rtl else "Phytochemical High-Yield Contrasts & Analytical Distinctions"
+        elif subject_key in ("ptc505", "pharmaceutics"):
+            strip_hdr_logical = "مقارنات الفروق الصيدلانية والتصنيعية (Formulation Contrasts)" if is_rtl else "Pharmaceutical High-Yield Contrasts & Formulation Distinctions"
+        elif subject_key in ("community", "clinical"):
+            strip_hdr_logical = "مقارنات الفروق السريرية والإرشادية (Clinical Pharmacy Contrasts)" if is_rtl else "Clinical Pharmacy High-Yield Contrasts & Triage Distinctions"
+        elif subject_key in ("pharma2", "pharmacology"):
+            strip_hdr_logical = "مقارنات الفروق الجوهرية للاختبارات السريرية (Clinical High-Yield Contrasts)" if is_rtl else "Clinical High-Yield Contrasts & Exam Distinctions"
+        else:
+            strip_hdr_logical = "مقارنات الفروق الجوهرية للمراجعة الشاملة (High-Yield Contrasts)" if is_rtl else "High-Yield Contrasts & Core Distinctions"
 
-    strip_hdr_s = shape_text_for_pillow(strip_hdr_logical, lang=lang)
-    draw.text((canvas_w // 2, bar_y1 + 8), strip_hdr_s, font=font_bar_hdr, fill=PALETTE["header_dark"], anchor="ma")
+        strip_hdr_s = shape_text_for_pillow(strip_hdr_logical, lang=lang)
+        draw.text((canvas_w // 2, bar_y1 + 7), strip_hdr_s, font=font_bar_hdr, fill=PALETTE["header_dark"], anchor="ma")
 
-    # 4 Contrast Boxes
-    arrows = brief.get("relationships_arrows", [])[:4]
-    n_boxes = max(1, len(arrows))
-    box_gap = 14
-    box_w = (canvas_w - 2 * margin_x - 24 - (n_boxes - 1) * box_gap) // n_boxes
+        card_titles_low = {str(g.get("title") or "").strip().lower() for g in groups}
+        arrows = [
+            a for a in (brief.get("relationships_arrows") or [])[:4]
+            if isinstance(a, dict) and a.get("from") and a.get("to")
+            and not (str(a["from"]).strip().lower() in card_titles_low and str(a["to"]).strip().lower() in card_titles_low and str(a.get("label") or "").strip().lower() in ("", "key rule", "خلاصة"))
+        ]
+        n_boxes = max(1, len(arrows))
+        box_gap = 14
+        box_w = (canvas_w - 2 * margin_x - 24 - (n_boxes - 1) * box_gap) // n_boxes
 
-    box_y = bar_y1 + 38
-    box_h = 66
-    for b_idx, a in enumerate(arrows):
-        vis_b = (n_boxes - 1 - b_idx) if is_rtl else b_idx
-        bx1 = margin_x + 12 + vis_b * (box_w + box_gap)
-        bx2 = bx1 + box_w
+        box_y = bar_y1 + 36
+        box_h = 68
+        for b_idx, a in enumerate(arrows):
+            vis_b = (n_boxes - 1 - b_idx) if is_rtl else b_idx
+            bx1 = margin_x + 12 + vis_b * (box_w + box_gap)
+            bx2 = bx1 + box_w
 
-        draw.rounded_rectangle([bx1, box_y, bx2, box_y + box_h], radius=10, fill=PALETTE["white"], outline=PALETTE["divider"], width=1)
+            draw.rounded_rectangle([bx1, box_y, bx2, box_y + box_h], radius=10, fill=PALETTE["white"], outline=PALETTE["divider"], width=1)
 
-        from_node = a.get("from", "")
-        to_node = a.get("to", "")
+            from_node = str(a.get("from", "")).strip()
+            to_node = str(a.get("to", "")).strip()
+            lbl_node = str(a.get("label", "")).strip()
 
-        top_txt = f"{from_node}"
-        sub_txt = f"{to_node}"
+            if lbl_node and lbl_node.lower() not in ("key rule", "خلاصة") and len(from_node) + len(to_node) <= 44:
+                sep = " ← " if is_rtl else " → "
+                top_txt = f"{from_node}{sep}{to_node}"
+                sub_txt = lbl_node
+            else:
+                top_txt = from_node
+                sub_txt = f"{to_node} ({lbl_node})" if (lbl_node and lbl_node.lower() not in ("key rule", "خلاصة", to_node.lower())) else to_node
 
-        top_lines = wrap_logical_text(draw, top_txt, font_bar_item, box_w - 14, lang=lang)[:1]
-        sub_lines = wrap_logical_text(draw, sub_txt, font_bar_sub, box_w - 16, lang=lang)[:2]
+            top_lines = wrap_logical_text(draw, top_txt, font_bar_item, box_w - 14, lang=lang)[:1]
+            sub_lines = wrap_logical_text(draw, sub_txt, font_bar_sub, box_w - 16, lang=lang)[:2]
 
-        if top_lines:
-            draw.text(((bx1 + bx2) // 2, box_y + 5), top_lines[0], font=font_bar_item, fill=PALETTE["header_dark"], anchor="ma")
-        sy = box_y + 28
-        for sl in sub_lines:
-            draw.text(((bx1 + bx2) // 2, sy), sl, font=font_bar_sub, fill=PALETTE["ink_primary"], anchor="ma")
-            sy += 18
-        rendered_labels_log.append(f"{from_node} -> {to_node}")
+            if top_lines:
+                draw.text(((bx1 + bx2) // 2, box_y + 5), top_lines[0], font=font_bar_item, fill=PALETTE["header_dark"], anchor="ma")
+            sy = box_y + 28
+            for sl in sub_lines:
+                draw.text(((bx1 + bx2) // 2, sy), sl, font=font_bar_sub, fill=PALETTE["ink_primary"], anchor="ma")
+                sy += 18
+            rendered_labels_log.append(f"{from_node} -> {to_node}")
 
     rendered_labels_log.append(brief.get("concise_takeaway", ""))
 
-    # 4. Footer
-    ft_logical = "بذرة الزتونة · ورقة مراجعة شاملة ومستخلصة من المحاضرة الأصلية مباشرة" if is_rtl else "Olive Seed • Substantive One-Image Revision Sheet • Grounded in Authentic Lecture Source"
+    # 4. Footer (comfortably clear below bottom bar / card grid)
+    ft_logical = "بذرة الزتونة · ورقة مراجعة شاملة ومستخلصة من المحاضرة الأصلية مباشرة" if is_rtl else "Olive Seed • High-Yield One-Image Revision Sheet • Grounded in Original Lecture Slides"
     ft_s = shape_text_for_pillow(ft_logical, lang=lang)
-    draw.text((canvas_w // 2, canvas_h - 22), ft_s, font=font_footer, fill=PALETTE["ink_secondary"], anchor="ma")
+    draw.text((canvas_w // 2, canvas_h - 21), ft_s, font=font_footer, fill=PALETTE["ink_secondary"], anchor="ma")
 
     os.makedirs(os.path.dirname(os.path.abspath(dest_path)), exist_ok=True)
     canvas.save(dest_path, "PNG", optimize=True)
@@ -3937,14 +4038,15 @@ def process_olive_seed_lecture(
     meta = privacy_filter.sanitize_pdf_metadata(meta, lang=lang)
     coverage_map = source_coverage_engine.build_source_coverage_map(manifest, course_meta=meta, lang=lang)
 
-    # Check if a validated structured summary exists for this exact source revision
+    # Check if a validated structured summary exists for this exact source revision (English-only summary fallback)
     validated_summary = None
-    cached_sum = d_cache.get_summary(target_file_id, mtime_key, lang=lang)
+    cached_sum = d_cache.get_summary(target_file_id, mtime_key, lang=lang) or d_cache.get_summary(target_file_id, mtime_key, lang="en")
     if cached_sum and cached_sum.get("structured_content"):
         sc = cached_sum["structured_content"]
         sc_manifest_hash = (sc.get("manifest") or {}).get("content_hash")
         if not sc_manifest_hash or sc_manifest_hash == manifest.get("content_hash"):
-            val_check = source_coverage_engine.validate_summary_coverage(sc, coverage_map, manifest, lang=lang)
+            sum_lang = cached_sum.get("lang") or "en"
+            val_check = source_coverage_engine.validate_summary_coverage(sc, coverage_map, manifest, lang=sum_lang)
             if val_check.get("is_valid"):
                 validated_summary = sc
 

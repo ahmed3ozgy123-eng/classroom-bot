@@ -1437,7 +1437,8 @@ def run_auto_refresh(force=False, chat_id=None):
                 seen_set.add(df_id)
                 stats["drive"] += 1
                 fname = df.get("name", "Document")
-                sz = round(int(df.get("size") or 0) / (1024 * 1024), 1)
+                sz_bytes = int(df.get("size") or 0)
+                sz_str = premium_drive_manager.format_size(sz_bytes) if sz_bytes > 0 else "PDF"
                 raw_link = df.get("webViewLink") or f"https://drive.google.com/file/d/{df['id']}/view"
                 safe_link = privacy_filter.inspect_and_sanitize_link(raw_link)
                 link_str = f"\n🔗 <a href='{safe_link}'>Open in Google Drive</a>" if safe_link else ""
@@ -1463,7 +1464,7 @@ def run_auto_refresh(force=False, chat_id=None):
                                 if s_lang == "ar":
                                     p_msg = (
                                         f"⭐ <b>ملف جديد متاح حصريًا لطلاب البريميوم</b>\n\n"
-                                        f"📄 <b>الملف:</b> {privacy_filter.sanitize_text(fname)} ({sz} ميجابايت)\n"
+                                        f"📄 <b>الملف:</b> {privacy_filter.sanitize_text(fname)} ({sz_str})\n"
                                         f"📂 <b>المجلد:</b> {folder_disp}\n"
                                         f"{link_str}\n\n"
                                         f"💡 <i>تقدر تنزل الملف مباشرة من زر الملفات الحصرية في القائمة الرئيسية.</i>"
@@ -1471,7 +1472,7 @@ def run_auto_refresh(force=False, chat_id=None):
                                 else:
                                     p_msg = (
                                         f"⭐ <b>New Exclusive Premium File Available</b>\n\n"
-                                        f"📄 <b>File:</b> {privacy_filter.sanitize_text(fname)} ({sz} MB)\n"
+                                        f"📄 <b>File:</b> {privacy_filter.sanitize_text(fname)} ({sz_str})\n"
                                         f"📂 <b>Folder:</b> {folder_disp}\n"
                                         f"{link_str}\n\n"
                                         f"💡 <i>Open the Premium menu in bot to download directly.</i>"
@@ -1493,16 +1494,16 @@ def run_auto_refresh(force=False, chat_id=None):
                         new_alerts.append((
                             f"🎧 <b>New Lecture Recording Available</b>\n"
                             f"🏷️ <b>Title:</b> {privacy_filter.sanitize_text(clean_t)}\n"
-                            f"📁 <b>File:</b> {privacy_filter.sanitize_text(fname)} ({sz} MB)\n"
+                            f"📁 <b>File:</b> {privacy_filter.sanitize_text(fname)} ({sz_str})\n"
                             f"📂 <b>Category:</b> {privacy_filter.sanitize_text(fold_label)}"
                             f"{link_str}",
                             rec_alert_markup,
                         ))
                 else:
-                    if not is_first_run and fname.lower().endswith(".pdf"):
+                    if not is_first_run and fname.lower().endswith((".pdf", ".pptx")):
                         new_alerts.append(
-                            f"📄 <b>New Lecture PDF Uploaded</b>\n"
-                            f"📁 <b>File:</b> {privacy_filter.sanitize_text(fname)} ({sz} MB)\n"
+                            f"📄 <b>New Lecture File Uploaded</b>\n"
+                            f"📁 <b>File:</b> {privacy_filter.sanitize_text(fname)} ({sz_str})\n"
                             f"📂 <b>Category:</b> {privacy_filter.sanitize_text(fold_label)}"
                             f"{link_str}"
                         )
@@ -2069,6 +2070,48 @@ def quiz_reply(data, creds, lang="en"):
 
 
 
+def _sanitize_reminder_id(raw_id: str) -> str:
+    """
+    Ensures reminder tracking keys never leak Google Calendar '?eid=' base64 owner-email URLs
+    into reminders.json on the public repository.
+    """
+    import hashlib
+    s = str(raw_id or "").strip()
+    if not s:
+        return "item:unknown"
+    if s.startswith(("http://", "https://")):
+        safe_url = privacy_filter.inspect_and_sanitize_link(s)
+        if safe_url:
+            return safe_url
+        digest = hashlib.sha256(s.encode("utf-8")).hexdigest()[:16]
+        return f"cal:{digest}"
+    return privacy_filter.sanitize_text(s)
+
+
+def _scrub_reminders_sent_map(sent_dict: dict) -> dict:
+    """Migrates any legacy unsanitized Calendar URL keys to privacy-safe hashed keys while preserving sent_to history."""
+    if not isinstance(sent_dict, dict):
+        return {}
+    cleaned = {}
+    for raw_k, rec in sent_dict.items():
+        safe_k = _sanitize_reminder_id(raw_k)
+        if not isinstance(rec, dict):
+            continue
+        safe_rec = dict(rec)
+        if "title" in safe_rec:
+            safe_rec["title"] = privacy_filter.sanitize_text(str(safe_rec["title"]))
+        if safe_k in cleaned:
+            existing_st = cleaned[safe_k].setdefault("sent_to", {})
+            for uid_k, wins in (safe_rec.get("sent_to") or {}).items():
+                cur_w = existing_st.setdefault(uid_k, [])
+                for w in (wins or []):
+                    if w not in cur_w:
+                        cur_w.append(w)
+        else:
+            cleaned[safe_k] = safe_rec
+    return cleaned
+
+
 # ---------- Reminders ----------
 def load_reminders():
     rem = {"enabled": True, "subscribers": {}, "sent": {}}
@@ -2089,8 +2132,7 @@ def load_reminders():
 
     if not isinstance(rem.get("subscribers"), dict):
         rem["subscribers"] = {}
-    if not isinstance(rem.get("sent"), dict):
-        rem["sent"] = {}
+    rem["sent"] = _scrub_reminders_sent_map(rem.get("sent"))
 
     # Auto-seed subscribers from CHAT_ID and state.json so all known users receive reminders
     subs = rem["subscribers"]
@@ -2119,6 +2161,8 @@ def load_reminders():
 
 
 def save_reminders(rem):
+    if isinstance(rem, dict) and "sent" in rem:
+        rem["sent"] = _scrub_reminders_sent_map(rem.get("sent"))
     with _reminders_lock:
         try:
             with open(REMINDERS_FILE, "w", encoding="utf-8") as f:
@@ -2270,7 +2314,8 @@ def check_reminders(data, creds, now, rem_state, cal_items=None):
         course_name = q["course"]["name"] if q.get("course") else ""
         if not course_name or is_email(course_name) or privacy_filter.is_owner_identity_string(course_name):
             course_name = ""
-        q_id = q.get("link") or f"quiz:{q['title'][:25]}:{q['when'].isoformat()}"
+        raw_q_id = q.get("link") or f"quiz:{q['title'][:25]}:{q['when'].isoformat()}"
+        q_id = _sanitize_reminder_id(raw_q_id)
         items.append({
             "kind": "quiz",
             "id": q_id,
@@ -2394,7 +2439,8 @@ def get_credentials():
             return True
         try:
             exp_naive = exp.replace(tzinfo=None) if getattr(exp, "tzinfo", None) else exp
-            return (exp_naive - dt.datetime.utcnow()) > dt.timedelta(seconds=90)
+            now_naive = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+            return (exp_naive - now_naive) > dt.timedelta(seconds=90)
         except Exception:
             return True
 
@@ -5021,10 +5067,11 @@ def handle_get_original_pdf(subj_key, file_id, ts=None, message_id=None, chat_id
         else:
             ts_hex = f"{int(time.time()):x}"
 
-        # 2. Check if orig_pdf_path exists in CACHE_DIR
-        safe_fname = re.sub(r"[^\w\.\-]", "_", cand_info.get("filename") or f"{clean_title}.pdf")
+        # 2. Check if orig_pdf_path exists in CACHE_DIR (preserve .pptx extension when downloading authentic .pptx slides)
+        raw_orig_fname = cand_info.get("filename") or f"{clean_title}.pdf"
+        safe_fname = re.sub(r"[^\w\.\-]", "_", raw_orig_fname)
         orig_pdf_name = f"Original_{file_id}_{safe_fname}"
-        if not orig_pdf_name.endswith(".pdf"):
+        if not orig_pdf_name.lower().endswith((".pdf", ".pptx")):
             orig_pdf_name += ".pdf"
         orig_pdf_path = os.path.join(lecture_summarizer.CACHE_DIR, orig_pdf_name)
 

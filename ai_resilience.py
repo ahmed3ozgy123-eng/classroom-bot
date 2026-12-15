@@ -278,7 +278,7 @@ class GroqProvider(BaseAIProvider):
         if raw_model and (raw_model in self._VALID_MODELS or raw_model.startswith(("qwen/", "openai/", "llama"))):
             self._configured_model = raw_model
         else:
-            self._configured_model = "qwen/qwen3.8-27b"
+            self._configured_model = "openai/gpt-oss-120b"
 
         self._preferred_defaults = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"]
         self._call_counter = 0
@@ -310,6 +310,75 @@ class GroqProvider(BaseAIProvider):
                 models.append(m)
         return models[:3]
 
+    def ocr_slide_images(self, slide_images: List[Tuple[int, bytes]], timeout: int = 25) -> Dict[int, str]:
+        """
+        Extracts visible slide text from up to 3 slide image thumbnails in a single
+        Groq qwen/qwen3.8-27b multimodal call (respecting Groq's 3-image & 1000-OTPM caps).
+        """
+        if not self._api_key or not slide_images:
+            return {}
+        import io as _io
+        import base64 as _b64
+        from PIL import Image as _PILImage
+
+        batch = list(slide_images)[:3]
+        content: List[Dict[str, Any]] = [{
+            "type": "text",
+            "text": (
+                "Transcribe all visible text, headings, table rows, and labels from each slide image accurately. "
+                'Return ONLY valid JSON: {"slides": [{"slide": 1, "text": "..."}]}'
+            )
+        }]
+        for slide_num, img_bytes in batch:
+            im = _PILImage.open(_io.BytesIO(img_bytes)).convert("RGB")
+            im.thumbnail((1080, 1080))
+            buf = _io.BytesIO()
+            im.save(buf, format="JPEG", quality=72)
+            b64_str = _b64.b64encode(buf.getvalue()).decode("ascii")
+            content.append({"type": "text", "text": f"Slide {slide_num}:"})
+            content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64_str}"}})
+
+        payload = {
+            "model": "qwen/qwen3.8-27b",
+            "messages": [{"role": "user", "content": content}],
+            "response_format": {"type": "json_object"},
+            "temperature": 0.0,
+            "max_tokens": 850,
+        }
+        body = json.dumps(payload).encode("utf-8")
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {self._api_key}",
+            "User-Agent": "ClassroomBot/1.0",
+        }
+        url = "https://api.groq.com/openai/v1/chat/completions"
+        sess = _get_http_session() if urllib.request.urlopen is _ORIG_URLOPEN else None
+        if sess is not None:
+            resp = sess.post(url, data=body, headers=headers, timeout=timeout)
+            if resp.status_code >= 400:
+                headers_dict = dict(resp.headers.items()) if resp.headers else {}
+                kind, delay, clean_msg = classify_groq_error(resp.status_code, resp.text or "", headers_dict)
+                raise StructuredAIError(kind, clean_msg, retry_delay=delay)
+            data = resp.json()
+        else:
+            req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+
+        raw_txt = (data.get("choices") or [{}])[0].get("message", {}).get("content", "")
+        parsed = json.loads(raw_txt) if raw_txt else {}
+        out: Dict[int, str] = {}
+        for item in (parsed.get("slides") or []):
+            if isinstance(item, dict) and item.get("slide") is not None:
+                try:
+                    s_no = int(item["slide"])
+                except (ValueError, TypeError):
+                    continue
+                txt = str(item.get("text") or "").strip()
+                if txt:
+                    out[s_no] = txt
+        return out
+
     def _execute_http(self, model: str, prompt: str, json_mode: bool = False, timeout: int = 20, max_tokens: Optional[int] = None) -> str:
         if not self._api_key:
             raise StructuredAIError(
@@ -322,13 +391,17 @@ class GroqProvider(BaseAIProvider):
         if json_mode and "valid json" not in effective_prompt.lower():
             effective_prompt = effective_prompt + "\n\nRespond in valid JSON format."
 
+        eff_max_tokens = int(max_tokens) if max_tokens else (2200 if ("gpt-oss" in model or json_mode) else 1500)
+        if "qwen/" in model:
+            eff_max_tokens = min(eff_max_tokens, 920)
+
         payload = {
             "model": model,
             "messages": [
                 {"role": "user", "content": effective_prompt}
             ],
             "temperature": 0.1,
-            "max_tokens": int(max_tokens) if max_tokens else (2200 if ("gpt-oss" in model or json_mode) else 1500)
+            "max_tokens": eff_max_tokens
         }
         if "gpt-oss" in model:
             payload["reasoning_effort"] = "low"
@@ -411,7 +484,16 @@ class GroqProvider(BaseAIProvider):
             base_models = self.get_candidate_models()
             idx = self._call_counter
             self._call_counter += 1
-            if len(base_models) >= 2 and idx % 2 == 1:
+            # Alternate primary text calls across gpt-oss-120b and gpt-oss-20b first to preserve
+            # qwen/qwen3.8-27b's strict 1000-OTPM budget as a final fallback.
+            gpt_models = [m for m in base_models if "gpt-oss" in m]
+            other_models = [m for m in base_models if "gpt-oss" not in m]
+            if len(gpt_models) >= 2:
+                if idx % 2 == 1:
+                    models = [gpt_models[1], gpt_models[0]] + other_models
+                else:
+                    models = [gpt_models[0], gpt_models[1]] + other_models
+            elif len(base_models) >= 2 and idx % 2 == 1:
                 models = [base_models[1], base_models[0]] + base_models[2:]
             else:
                 models = list(base_models)

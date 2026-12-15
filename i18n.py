@@ -188,12 +188,8 @@ STRINGS = {
 
         # Start & Welcome
         "start_title": "📚 <b>Cairo University Faculty of Pharmacy Bot</b>",
-        "start_welcome": (
-            "📚 <b>Cairo University Faculty of Pharmacy Bot</b>\n\n"
-            "Welcome! Touch navigation is enabled below.\n"
-            "Tap <b>📄 Lecture summaries</b> at the bottom of your screen to browse lectures without typing."
-        ),
-        "start_choose_feature": "Choose a feature to get started 👇",
+        "start_welcome": "👋 Welcome! Quick shortcuts are pinned below.",
+        "start_choose_feature": "Choose a feature 👇",
 
         # Main menu
         "main_menu_header": "👋 What would you like to start with?",
@@ -265,7 +261,7 @@ STRINGS = {
         "preparing_recording": "⏳ Preparing {title}…",
         "rec_preparing_parts": "⏳ Preparing and splitting {title} into audio parts…",
         "rec_part_delivering": "⏳ Delivering {title} (Part {part} of {total})…",
-        "rec_transcribe_preparing": "⏳ Preparing AI transcription for <b>{title}</b>…\nDownloading recording and converting speech to an organized transcript PDF.",
+        "rec_transcribe_preparing": "⏳ Transcribing <b>{title}</b> with AI…",
         "rec_transcribe_progress": "⏳ Transcribing <b>{title}</b> — {stage}…",
         "loading": "⏳ Loading…",
 
@@ -284,21 +280,16 @@ STRINGS = {
             "This recording is too large to send as one file.\n"
             "How would you like to get it?"
         ),
-        "rec_small_prompt": (
-            "Would you like AI transcription (so you can read everything without listening) or the audio file?"
-        ),
+        "rec_small_prompt": "Choose AI transcription (to read main points) or the audio file:",
         "rec_transcribe_serverless_blocker": (
             "<b>AI Audio Transcription requires the background runner.</b>\n\n"
-            "Transcribing the {size_mb} MB recording uses FFmpeg audio segmentation and Groq Whisper speech recognition, "
-            "which exceeds Vercel Serverless's webhook limit when no cloud worker token is configured.\n\n"
-            "💡 <b>Options:</b>\n"
-            "1. 🔗 Open in Google Drive below.\n"
-            "2. Or run the bot locally (<code>Start-Bot.bat</code>) to transcribe and receive the PDF directly."
+            "• 🔗 Open directly in Google Drive below.\n"
+            "• Or run <code>Start-Bot.bat</code> locally to receive the transcript PDF."
         ),
-        "rec_transcribe_fail_notice": "⚠️ <b>Transcription notice for {clean_title}:</b>\n\nCould not transcribe recording: {error}\nYou can still open or listen to it directly in Google Drive below:",
-        "rec_transcribe_txt_missing": "⚠️ Raw verbatim text is not cached for this recording yet. Tap <b>📝 Transcribe with AI</b> first.",
-        "rec_transcript_caption": "📝 <b>{title} — AI Lecture Transcript</b>\n🎓 {subject_name} · ⏱️ {duration}",
-        "rec_raw_txt_caption": "📜 <b>{title} — Raw Spoken Transcript (.txt)</b>\n🎓 {subject_name} · ⏱️ {duration}",
+        "rec_transcribe_fail_notice": "⚠️ <b>Transcription notice for {clean_title}:</b>\n{error}\nYou can still open it in Google Drive below:",
+        "rec_transcribe_txt_missing": "⚠️ Raw text is not cached yet. Tap <b>📝 Transcribe with AI</b> first.",
+        "rec_transcript_caption": "📝 <b>{title} — AI Lecture Transcript</b>\n{subject_name} · ⏱️ {duration}",
+        "rec_raw_txt_caption": "📜 <b>{title} — Raw Spoken Transcript (.txt)</b>\n{subject_name} · ⏱️ {duration}",
         "rec_all_parts_delivered": "✅ All {total} parts of <b>{title}</b> have already been delivered above.",
         "rec_serverless_blocker": (
             "<b>File exceeds Telegram bot upload limit (50 MB).</b>\n\n"
@@ -329,22 +320,21 @@ STRINGS = {
         "refresh_alerts_delivered": "📬 Delivered {cnt} new alert notification(s) above!",
 
         # Reminders
-        "reminders_status": "🔔 <b>Reminder Settings:</b>\n• Status: {status}\n• Windows: ~24 hours and ~2 hours before items\n• Covers: Classroom assignments & quizzes/exams\n\nCommands:\n/reminders on — Turn reminders on\n/reminders off — Turn reminders off",
-        "reminders_on": "🔔 Automatic deadline reminders are now ON.\n\nYou will receive reminders approximately 24 hours and 2 hours before upcoming Classroom deadlines and quizzes.",
-        "reminders_off": "🔕 Automatic deadline reminders are now OFF.\n\nYou will not receive automated deadline notifications. You can turn them back on anytime with /reminders on.",
+        "reminders_status": "🔔 <b>Deadline Reminders:</b> {status}\nAlerts ~24h and ~2h before quizzes & assignments.",
+        "reminders_on": "🔔 Deadline reminders are ON (~24h & ~2h before quizzes and assignments).",
+        "reminders_off": "🔕 Deadline reminders are OFF. Send /reminders on anytime to re-enable.",
         "enabled": "Enabled ✅",
         "disabled": "Disabled ❌",
 
         # Help
         "help_title": "📚 <b>Faculty of Pharmacy Study Bot Guide</b>",
         "help_body": (
-            "<b>How to use the bot:</b>\n\n"
-            "• <b>📄 Lecture summaries:</b> Browse courses, select lectures, and get concise study summaries or summaries with 30 practice MCQs.\n"
-            "• <b>🎧 Lecture recordings:</b> Browse and download authentic audio recordings directly in Telegram.\n"
-            "• <b>🎯 /quiz:</b> View nearest upcoming quizzes, midterms, and exam dates from Google Classroom & Calendar.\n"
-            "• <b>🔄 /refresh:</b> Re-scan Google Classroom, Gmail, Calendar, and Drive for new content.\n"
-            "• <b>🌐 /language:</b> Change bot language (English / Egyptian Arabic).\n"
-            "• <b>🔔 /reminders:</b> Manage automated 24h & 2h deadline reminders."
+            "• <b>📄 Lecture summaries:</b> English study summaries + optional 30 practice MCQs.\n"
+            "• <b>🫒 Olive Seed:</b> One-image 16:9 high-yield visual revision sheet.\n"
+            "• <b>🎧 Lecture recordings:</b> Audio files + numbered AI transcript PDFs.\n"
+            "• <b>🎯 /quiz:</b> Nearest upcoming quizzes and exam dates.\n"
+            "• <b>🔔 /reminders:</b> Toggle automatic 24h & 2h deadline alerts.\n"
+            "• <b>🌐 /language:</b> Switch interface language (English / عربي مصري)."
         ),
 
         # Command fallbacks
@@ -395,12 +385,8 @@ STRINGS = {
 
         # Start & Welcome
         "start_title": "📚 <b>بوت صيدلة القاهرة — Cairo University</b>",
-        "start_welcome": (
-            "📚 <b>بوت كلية الصيدلة — جامعة القاهرة</b>\n\n"
-            "أهلاً بيك! تقدر تستخدم الأزرار دي وتتنقل بسهولة من غير ما تكتب حاجة.\n"
-            "اضغط على <b>📄 ملخصات المحاضرات</b> تحت علشان تشوف المحاضرات وتلخصها."
-        ),
-        "start_choose_feature": "اختار تحب نبدأ بإيه من تحت 👇",
+        "start_welcome": "👋 أهلاً بيك! اختصارات سريعة جاهزة تحت.",
+        "start_choose_feature": "اختار من تحت 👇",
 
         # Main menu
         "main_menu_header": "👋 تحب نبدأ بإيه؟",
@@ -472,7 +458,7 @@ STRINGS = {
         "preparing_recording": "⏳ بجهزلك تسجيل {title}…",
         "rec_preparing_parts": "⏳ بجهز وأقسم تسجيل {title} لأجزاء صوتية…",
         "rec_part_delivering": "⏳ جاري إرسال {title} (جزء {part} من {total})…",
-        "rec_transcribe_preparing": "⏳ بنجهز تفريغ تسجيل <b>{title}</b> بالذكاء الاصطناعي…\nجاري تنزيل الصوت وتحويله لنص منسق.",
+        "rec_transcribe_preparing": "⏳ جاري تفريغ تسجيل <b>{title}</b> بالذكاء الاصطناعي…",
         "rec_transcribe_progress": "⏳ جاري تفريغ <b>{title}</b> — {stage}…",
         "loading": "⏳ ثواني بجهزهالك…",
 
@@ -491,21 +477,16 @@ STRINGS = {
             "التسجيل ده حجمه كبير ومش هينفع يتبعت كملف واحد.\n"
             "تحب توصله إزاي؟"
         ),
-        "rec_small_prompt": (
-            "تحب تفرّغ التسجيل ده لنص مكتوب بالذكاء الاصطناعي ولا تنزّل الملف الصوتي؟"
-        ),
+        "rec_small_prompt": "تحب تفريغ التسجيل لنقاط واضحة بالذكاء الاصطناعي ولا الملف الصوتي؟",
         "rec_transcribe_serverless_blocker": (
             "<b>تفريغ الصوت بالذكاء الاصطناعي بيتطلب السيرفر الخلفي.</b>\n\n"
-            "تفريغ تسجيل بحجم {size_mb} ميجا بيحتاج تشغيل FFmpeg وتحليل الصوت عبر Groq Whisper، "
-            "وده بيتعدى حد استضافة Vercel السحابية لما يكون مفتاح العامل الخلفي مش متفعل.\n\n"
-            "💡 <b>الحلول:</b>\n"
-            "1. 🔗 افتح الملف في جوجل درايف من تحت.\n"
-            "2. أو شغّل البوت على اللابتوب بملف (<code>Start-Bot.bat</code>) لتفريغ التسجيل وإرسال ملف الـ PDF فوراً."
+            "• 🔗 افتح التسجيل في جوجل درايف من تحت.\n"
+            "• أو شغّل <code>Start-Bot.bat</code> على اللابتوب لاستلام ملف الـ PDF."
         ),
-        "rec_transcribe_fail_notice": "⚠️ <b>تنبيه بخصوص تفريغ تسجيل {clean_title}:</b>\n\nتعذر تفريغ التسجيل دلوقتي: {error}\nتقدر تفتحه أو تسمعه مباشرة من درايف من تحت:",
-        "rec_transcribe_txt_missing": "⚠️ النص الخام مش محفوظ للتسجيل ده لسه. اضغط على <b>📝 تفريغ بالذكاء الاصطناعي (نص)</b> الأول.",
-        "rec_transcript_caption": "📝 <b>{title} — تفريغ المحاضرة بالذكاء الاصطناعي</b>\n🎓 {subject_name} · ⏱️ {duration}",
-        "rec_raw_txt_caption": "📜 <b>{title} — النص الخام للصوت (.txt)</b>\n🎓 {subject_name} · ⏱️ {duration}",
+        "rec_transcribe_fail_notice": "⚠️ <b>تنبيه تفريغ {clean_title}:</b>\n{error}\nتقدر تفتحه مباشرة من درايف تحت:",
+        "rec_transcribe_txt_missing": "⚠️ النص الخام مش محفوظ لسه. اضغط <b>📝 تفريغ بالذكاء الاصطناعي (نص)</b> الأول.",
+        "rec_transcript_caption": "📝 <b>{title} — تفريغ المحاضرة بالذكاء الاصطناعي</b>\n{subject_name} · ⏱️ {duration}",
+        "rec_raw_txt_caption": "📜 <b>{title} — النص الخام للصوت (.txt)</b>\n{subject_name} · ⏱️ {duration}",
         "rec_all_parts_delivered": "✅ تم إرسال كل أجزاء تسجيل <b>{title}</b> ({total} أجزاء) بالأعلى.",
         "rec_serverless_blocker": (
             "<b>حجم التسجيل أكبر من حد تيليجرام (50 ميجا).</b>\n\n"
@@ -535,22 +516,21 @@ STRINGS = {
         "refresh_alerts_delivered": "📬 تم إرسال {cnt} إشعار جديد فوق!",
 
         # Reminders
-        "reminders_status": "🔔 <b>إعدادات التنبيهات:</b>\n• الحالة: {status}\n• التوقيت: قبل الميعاد بـ 24 ساعة وساعتين\n• يشمل: تسليمات الكلاس روم والكويزات والامتحانات\n\nالأوامر:\n/reminders on — تشغيل التنبيهات\n/reminders off — إيقاف التنبيهات",
-        "reminders_on": "🔔 تم تشغيل التنبيهات التلقائية للمواعيد.\n\nهيوصلك تنبيه قبل مواعيد التسليم والكويزات بـ 24 ساعة وبساعتين.",
-        "reminders_off": "🔕 تم إيقاف التنبيهات التلقائية.\n\nتقدر تشغلها تاني في أي وقت بأمر /reminders on.",
+        "reminders_status": "🔔 <b>تنبيهات المواعيد:</b> {status}\nتنبيه تلقائي قبل الكويزات والتسليمات بـ 24 ساعة وساعتين.",
+        "reminders_on": "🔔 تم تشغيل تنبيهات المواعيد (قبل الكويزات والتسليمات بـ 24 ساعة وساعتين).",
+        "reminders_off": "🔕 تم إيقاف تنبيهات المواعيد. ابعت /reminders on في أي وقت لتشغيلها.",
         "enabled": "مفعلة ✅",
         "disabled": "معطلة ❌",
 
         # Help
         "help_title": "📚 <b>دليل بوت صيدلة القاهرة</b>",
         "help_body": (
-            "<b>إزاي تستخدم البوت:</b>\n\n"
-            "• <b>📄 ملخصات المحاضرات:</b> اختار المادة، واختار المحاضرة، وهينزلك ملخص شامل أو ملخص مع ٣٠ سؤال MCQ محلولين ومشروحين.\n"
-            "• <b>🎧 تسجيلات المحاضرات:</b> اسمع ونزّل تسجيلات الدكاترة الأصلية مباشرة في تيليجرام.\n"
-            "• <b>🎯 /quiz:</b> بيعرضلك أقرب كويز أو امتحان قادم من الكلاس روم والتقويم.\n"
-            "• <b>🔄 /refresh:</b> بيفحص المحاضرات والتسجيلات والإيميلات الجديدة في كل المصادر.\n"
-            "• <b>🌐 /language:</b> تغيير لغة البوت (عربي مصري / إنجليزي).\n"
-            "• <b>🔔 /reminders:</b> التحكم في تنبيهات مواعيد التسليم والكويزات."
+            "• <b>📄 ملخصات المحاضرات:</b> ملخصات English منظمة + ٣٠ سؤال MCQ بالتفسير.\n"
+            "• <b>🫒 بذرة الزتونة:</b> ورقة مراجعة بصرية شاملة في صورة واحدة 16:9.\n"
+            "• <b>🎧 تسجيلات المحاضرات:</b> ملفات الصوت + تفريغ بالذكاء الاصطناعي في نقاط PDF.\n"
+            "• <b>🎯 /quiz:</b> مواعيد أقرب كويز وامتحانات الكلاس روم والتقويم.\n"
+            "• <b>🔔 /reminders:</b> تشغيل أو إيقاف تنبيهات الـ 24 ساعة والساعتين.\n"
+            "• <b>🌐 /language:</b> تغيير لغة البوت (عربي مصري / English)."
         ),
 
         # Command fallbacks
