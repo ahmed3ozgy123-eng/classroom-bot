@@ -116,12 +116,26 @@ def find_drive_folder_lectures(folder_id=COMMUNITY_DRIVE_FOLDER_ID, drive_servic
     if drive_service:
         try:
             q = f"'{folder_id}' in parents and trashed = false and mimeType = 'application/pdf'"
-            res = drive_service.files().list(
-                q=q,
-                fields="files(id, name, webViewLink, modifiedTime, createdTime)",
-                orderBy="name"
-            ).execute()
-            files = res.get("files", [])
+            files = []
+            page_token = None
+            while True:
+                req_kwargs = {
+                    "q": q,
+                    "fields": "nextPageToken, files(id, name, webViewLink, modifiedTime, createdTime)",
+                    "orderBy": "name",
+                    "pageSize": 100,
+                }
+                if page_token:
+                    req_kwargs["pageToken"] = page_token
+                res = drive_service.files().list(**req_kwargs).execute()
+                if isinstance(res, dict):
+                    files.extend(res.get("files") or [])
+                    next_tok = res.get("nextPageToken")
+                    page_token = next_tok if isinstance(next_tok, str) and next_tok else None
+                else:
+                    page_token = None
+                if not page_token:
+                    break
             if files:
                 candidates = []
                 for f in files:
@@ -422,7 +436,7 @@ def make_short_lecture_label(index_icon, filename, title):
     return f"{index_icon} {clean}"
 
 
-def build_lecture_menu(subj_key, candidates, ts=None, lang="en"):
+def build_lecture_menu(subj_key, candidates, ts=None, lang="en", page=0, page_size=25):
     import i18n
     if ts is None:
         ts = int(dt.datetime.now(dt.timezone.utc).timestamp())
@@ -432,7 +446,6 @@ def build_lecture_menu(subj_key, candidates, ts=None, lang="en"):
     if not subj:
         raise ValueError(f"Unknown subject key '{subj_key}'")
     subj_disp = i18n.get_subject_display_name(subj_key, lang)
-    emoji = SUBJECT_EMOJIS.get(subj_key.lower(), "📚")
 
     if not candidates:
         text = (
@@ -450,9 +463,9 @@ def build_lecture_menu(subj_key, candidates, ts=None, lang="en"):
         }
         return text, markup
 
-    # Save candidates to selection cache
+    # Save ALL candidates to selection cache so any lecture across all pages is selectable
     sel_cache = load_selection_cache()
-    for c in candidates[:10]:
+    for c in candidates:
         fid = c.get("file_id")
         if fid:
             sel_cache[fid] = {
@@ -467,21 +480,39 @@ def build_lecture_menu(subj_key, candidates, ts=None, lang="en"):
             }
     save_selection_cache(sel_cache)
 
-    choose_text = "اختار المحاضرة 👇" if lang == "ar" else "Choose a lecture 👇"
+    total_cands = len(candidates)
+    eff_page_size = max(1, int(page_size or 25))
+    total_pages = max(1, (total_cands + eff_page_size - 1) // eff_page_size)
+    page = max(0, min(int(page or 0), total_pages - 1))
+    start_idx = page * eff_page_size
+    page_cands = candidates[start_idx : start_idx + eff_page_size]
+
+    if total_pages > 1:
+        end_num = start_idx + len(page_cands)
+        if lang == "ar":
+            choose_text = f"عرض {start_idx + 1}–{end_num} من أصل {total_cands} محاضرة (صفحة {page + 1}/{total_pages}) 👇"
+        else:
+            choose_text = f"Showing {start_idx + 1}–{end_num} of {total_cands} lectures (Page {page + 1}/{total_pages}) 👇"
+    else:
+        if lang == "ar":
+            choose_text = f"كل المحاضرات ({total_cands}) — اختار المحاضرة 👇"
+        else:
+            choose_text = f"All lectures ({total_cands}) — choose a lecture 👇"
+
     lines = [
         f"<b>{subj_disp}</b>",
         choose_text,
         ""
     ]
-    top_cands = candidates[:10]
     title_counts = {}
-    for c in top_cands:
+    for c in candidates:
         dt_clean = clean_display_title(c.get("title", ""), c.get("filename", "")).lower()
         title_counts[dt_clean] = title_counts.get(dt_clean, 0) + 1
 
     keyboard = []
-    for idx, c in enumerate(top_cands):
-        icon = NUM_ICONS[idx] if idx < len(NUM_ICONS) else f"[{idx+1}]"
+    for offset, c in enumerate(page_cands):
+        abs_idx = start_idx + offset
+        icon = NUM_ICONS[abs_idx] if abs_idx < len(NUM_ICONS) else f"{abs_idx + 1}."
         d_str = fmt_cairo_date(c.get("date", ""))
 
         fn = c.get("filename", "")
@@ -496,6 +527,16 @@ def build_lecture_menu(subj_key, candidates, ts=None, lang="en"):
             btn_label = f"{btn_label} ({short_d})"
         cb_data = f"lec:{subj_key.lower()}:{c['file_id']}:{ts_hex}"
         keyboard.append([{"text": btn_label, "callback_data": cb_data}])
+
+    # Pagination controls when a course exceeds page_size
+    if total_pages > 1:
+        nav_row = []
+        if page > 0:
+            nav_row.append({"text": i18n.t("btn_prev", lang), "callback_data": f"lec_p:{subj_key.lower()}:{page - 1}"})
+        if page < total_pages - 1:
+            nav_row.append({"text": i18n.t("btn_next", lang), "callback_data": f"lec_p:{subj_key.lower()}:{page + 1}"})
+        if nav_row:
+            keyboard.append(nav_row)
 
     keyboard.append([
         {"text": i18n.t("btn_refresh", lang), "callback_data": f"ref:{subj_key.lower()}:{ts_hex}"},
@@ -1195,7 +1236,7 @@ def find_gmail_pharma_lectures(gmail_service=None):
                 q="from:nada.sallam@pharma.cu.edu.eg"
             ).execute()
             messages = res.get("messages", [])
-            for m_item in messages[:10]:
+            for m_item in messages[:50]:
                 mid = m_item.get("id")
                 msg = gmail_service.users().messages().get(
                     userId="me", id=mid, format="full"
@@ -1244,7 +1285,7 @@ def find_gmail_pharma_lectures(gmail_service=None):
 
     if candidates:
         candidates.sort(key=lambda x: x["date"], reverse=True)
-        return candidates[:5]
+        return candidates
 
     # Curated curriculum lectures from Dr. Nada Sallam (Antiepileptics, Antidepressants, Antipsychotics, Anxiolytics & Benzodiazepines)
     curated = [
@@ -1397,7 +1438,21 @@ def find_candidate_lectures(classroom_service, course_id, subject_key=None, gmai
         svc = _gapi_build("classroom", "v1", credentials=real_creds) if use_tls_cls else classroom_service
         out = []
         try:
-            cwm = svc.courses().courseWorkMaterials().list(courseId=course_id).execute().get("courseWorkMaterial", [])
+            cwm = []
+            page_token = None
+            while True:
+                req_kwargs = {"courseId": course_id, "pageSize": 100}
+                if page_token:
+                    req_kwargs["pageToken"] = page_token
+                resp = svc.courses().courseWorkMaterials().list(**req_kwargs).execute()
+                if isinstance(resp, dict):
+                    cwm.extend(resp.get("courseWorkMaterial") or [])
+                    next_tok = resp.get("nextPageToken")
+                    page_token = next_tok if isinstance(next_tok, str) and next_tok else None
+                else:
+                    page_token = None
+                if not page_token:
+                    break
             for item in cwm:
                 post_date = item.get("updateTime") or item.get("creationTime") or ""
                 post_title = item.get("title", "")
@@ -1436,7 +1491,21 @@ def find_candidate_lectures(classroom_service, course_id, subject_key=None, gmai
         svc = _gapi_build("classroom", "v1", credentials=real_creds) if use_tls_cls else classroom_service
         out = []
         try:
-            anns = svc.courses().announcements().list(courseId=course_id).execute().get("announcements", [])
+            anns = []
+            page_token = None
+            while True:
+                req_kwargs = {"courseId": course_id, "pageSize": 100}
+                if page_token:
+                    req_kwargs["pageToken"] = page_token
+                resp = svc.courses().announcements().list(**req_kwargs).execute()
+                if isinstance(resp, dict):
+                    anns.extend(resp.get("announcements") or [])
+                    next_tok = resp.get("nextPageToken")
+                    page_token = next_tok if isinstance(next_tok, str) and next_tok else None
+                else:
+                    page_token = None
+                if not page_token:
+                    break
             for a in anns:
                 post_date = a.get("updateTime") or a.get("creationTime") or ""
                 post_text = a.get("text", "").strip()

@@ -250,6 +250,89 @@ class TestQASimplificationAndFidelity(unittest.TestCase):
         cap = i18n.t("rec_transcript_caption", "en", title="Lecture 1", subject_name="🏥 Community Pharmacy", duration="45:00")
         self.assertNotIn("🎓 🏥", cap)
 
+    def test_07_all_lectures_menu_and_api_pagination(self):
+        """Summaries & Olive Seed menus show ALL lectures per subject and Classroom/Drive fetchers follow nextPageToken."""
+        from unittest.mock import MagicMock
+
+        # 1. 15 lectures must all appear directly in build_lecture_menu (no 10-lecture cap)
+        cands_15 = [
+            {"file_id": f"fid_{i}", "filename": f"Lecture_{i}.pdf", "title": f"Lecture {i}", "date": f"2026-11-{i:02d}T10:00:00Z"}
+            for i in range(1, 16)
+        ]
+        sel_tmp = os.path.join(self.temp_dir.name, "sel_cache.json")
+        with patch.object(lecture_summarizer, "SELECTION_CACHE_FILE", sel_tmp):
+            txt_15, mk_15 = lecture_summarizer.build_lecture_menu("pharma2", cands_15, ts=1700000000, lang="ar")
+            lec_btns_15 = [r[0]["callback_data"] for r in mk_15["inline_keyboard"] if r[0]["callback_data"].startswith("lec:")]
+            self.assertEqual(len(lec_btns_15), 15)
+            self.assertIn("15", txt_15)
+            self.assertIn("11. Lecture 11", txt_15)
+            self.assertIn("15. Lecture 15", txt_15)
+            saved_sel = lecture_summarizer.load_selection_cache()
+            self.assertIn("fid_15", saved_sel)
+
+            # 2. >25 lectures paginate cleanly across pages without dropping any lecture
+            cands_30 = [
+                {"file_id": f"f_{i}", "filename": f"L{i}.pdf", "title": f"Lecture {i}", "date": "2026-11-01T10:00:00Z"}
+                for i in range(1, 31)
+            ]
+            _, mk_p0 = lecture_summarizer.build_lecture_menu("micro", cands_30, ts=1700000000, lang="en", page=0)
+            _, mk_p1 = lecture_summarizer.build_lecture_menu("micro", cands_30, ts=1700000000, lang="en", page=1)
+            p0_lecs = [r[0]["callback_data"] for r in mk_p0["inline_keyboard"] if r[0]["callback_data"].startswith("lec:")]
+            p1_lecs = [r[0]["callback_data"] for r in mk_p1["inline_keyboard"] if r[0]["callback_data"].startswith("lec:")]
+            p0_all_cbs = [b["callback_data"] for r in mk_p0["inline_keyboard"] for b in r]
+            p1_all_cbs = [b["callback_data"] for r in mk_p1["inline_keyboard"] for b in r]
+            self.assertEqual(len(p0_lecs), 25)
+            self.assertEqual(len(p1_lecs), 5)
+            self.assertIn("lec_p:micro:1", p0_all_cbs)
+            self.assertIn("lec_p:micro:0", p1_all_cbs)
+
+            # 3. Olive Seed exposes all distinct lectures via olive_p pagination
+            _, omk_p0 = olive_seed.build_olive_lecture_menu("para", cands_15, ts=1700000000, lang="ar", page=0)
+            _, omk_p2 = olive_seed.build_olive_lecture_menu("para", cands_15, ts=1700000000, lang="ar", page=2)
+            o_p0_cbs = [b["callback_data"] for r in omk_p0["inline_keyboard"] for b in r]
+            o_p2_lecs = [r[0]["callback_data"] for r in omk_p2["inline_keyboard"] if r[0]["callback_data"].startswith("olive_lec:")]
+            self.assertIn("olive_p:para:1", o_p0_cbs)
+            self.assertEqual([cb.split(":")[2] for cb in o_p2_lecs], ["fid_11", "fid_12", "fid_13", "fid_14", "fid_15"])
+
+        # 4. Classroom courseWorkMaterials & announcements follow nextPageToken across multiple API pages
+        mock_cls = MagicMock()
+
+        def _cwm_list(courseId="", pageSize=100, pageToken=None):
+            m = MagicMock()
+            if pageToken == "tok2":
+                m.execute.return_value = {
+                    "courseWorkMaterial": [{
+                        "title": "Older Lecture 1",
+                        "updateTime": "2026-10-01T10:00:00Z",
+                        "materials": [{"driveFile": {"driveFile": {"id": "old_1", "title": "Older1.pdf"}}}],
+                    }]
+                }
+            else:
+                m.execute.return_value = {
+                    "courseWorkMaterial": [{
+                        "title": "Newer Lecture 2",
+                        "updateTime": "2026-12-01T10:00:00Z",
+                        "materials": [{"driveFile": {"driveFile": {"id": "new_2", "title": "Newer2.pdf"}}}],
+                    }],
+                    "nextPageToken": "tok2",
+                }
+            return m
+
+        mock_cls.courses().courseWorkMaterials().list.side_effect = _cwm_list
+        mock_cls.courses().announcements().list().execute.return_value = {"announcements": []}
+        fetched = lecture_summarizer.find_candidate_lectures(mock_cls, "874374827878", subject_key="micro")
+        self.assertEqual([c["file_id"] for c in fetched], ["new_2", "old_1"])
+
+        # 5. Callback routing handles lec_p and olive_p safely (including bad page strings)
+        with patch.object(check, "show_lecture_menu") as mock_lec_menu, \
+             patch.object(check, "show_olive_lecture_menu") as mock_olive_menu:
+            check.dispatch_callback("lec_p:pharma2:1", chat_id="123", user_id="123")
+            mock_lec_menu.assert_called_with("pharma2", page=1, message_id=None, chat_id="123", creds=None, user_id="123")
+            check.dispatch_callback("lec_p:pharma2:bad", chat_id="123", user_id="123")
+            mock_lec_menu.assert_called_with("pharma2", page=0, message_id=None, chat_id="123", creds=None, user_id="123")
+            check.dispatch_callback("olive_p:micro:2", chat_id="123", user_id="123")
+            mock_olive_menu.assert_called_with("micro", page=2, message_id=None, chat_id="123", creds=None, user_id="123")
+
 
 if __name__ == "__main__":
     unittest.main()

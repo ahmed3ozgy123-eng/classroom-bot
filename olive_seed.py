@@ -714,10 +714,10 @@ def get_olive_subjects_markup(lang: str = "en") -> Dict[str, Any]:
     }
 
 
-def select_latest_five_distinct_lectures(candidates: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def select_all_distinct_lectures(candidates: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """
-    Filters candidate lectures to the latest 5 distinct lecture materials,
-    deduplicating by file_id and normalized display title.
+    Returns all distinct lecture materials in order, deduplicating by file_id
+    and normalized display title.
     """
     distinct: List[Dict[str, Any]] = []
     seen_ids = set()
@@ -735,21 +735,30 @@ def select_latest_five_distinct_lectures(candidates: List[Dict[str, Any]]) -> Li
         if norm_title:
             seen_titles.add(norm_title)
         distinct.append(c)
-        if len(distinct) >= 5:
-            break
 
     return distinct
+
+
+def select_latest_five_distinct_lectures(candidates: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """
+    Filters candidate lectures to the latest 5 distinct lecture materials,
+    deduplicating by file_id and normalized display title.
+    """
+    return select_all_distinct_lectures(candidates)[:5]
 
 
 def build_olive_lecture_menu(
     subj_key: str,
     candidates: List[Dict[str, Any]],
     ts: Optional[int] = None,
-    lang: str = "en"
+    lang: str = "en",
+    page: int = 0,
+    page_size: int = 5
 ) -> Tuple[str, Dict[str, Any]]:
     """
-    Shows the latest five distinct lecture materials for the selected subject.
-    Reuses the stable selection cache and provides Back, Refresh, Cancel, and Main menu.
+    Shows all distinct lecture materials for the selected subject with clean pagination.
+    Saves all distinct candidates to the shared selection cache and provides Prev/Next,
+    Refresh, Back, Cancel, and Main menu buttons.
     """
     if ts is None:
         ts = int(dt.datetime.now(dt.timezone.utc).timestamp())
@@ -760,8 +769,8 @@ def build_olive_lecture_menu(
         raise ValueError(f"Unknown subject key '{subj_key}'")
     subj_disp = i18n.get_subject_display_name(subj_key, lang)
 
-    latest_five = select_latest_five_distinct_lectures(candidates)
-    if not latest_five:
+    all_distinct = select_all_distinct_lectures(candidates)
+    if not all_distinct:
         text = (
             f"🫒 <b>{subj_disp}</b>\n\n"
             f"{i18n.t('no_lectures_found', lang)}"
@@ -778,9 +787,9 @@ def build_olive_lecture_menu(
         }
         return text, markup
 
-    # Save to shared selection cache
+    # Save ALL distinct lectures to shared selection cache
     sel_cache = lecture_summarizer.load_selection_cache()
-    for c in latest_five:
+    for c in all_distinct:
         fid = c.get("file_id")
         if fid:
             sel_cache[fid] = {
@@ -795,12 +804,29 @@ def build_olive_lecture_menu(
             }
     lecture_summarizer.save_selection_cache(sel_cache)
 
+    total_cands = len(all_distinct)
+    eff_page_size = max(1, int(page_size or 5))
+    total_pages = max(1, (total_cands + eff_page_size - 1) // eff_page_size)
+    page = max(0, min(int(page or 0), total_pages - 1))
+    start_idx = page * eff_page_size
+    page_items = all_distinct[start_idx : start_idx + eff_page_size]
+
     header = i18n.t("olive_choose_lecture_title", lang, subject_name=subj_disp)
-    lines = [header, ""]
+    if total_pages > 1:
+        end_num = start_idx + len(page_items)
+        page_note = (
+            f"عرض {start_idx + 1}–{end_num} من أصل {total_cands} محاضرة (صفحة {page + 1}/{total_pages})"
+            if lang == "ar"
+            else f"Showing {start_idx + 1}–{end_num} of {total_cands} lectures (Page {page + 1}/{total_pages})"
+        )
+        lines = [header, page_note, ""]
+    else:
+        lines = [header, ""]
     keyboard = []
 
-    for idx, c in enumerate(latest_five):
-        icon = lecture_summarizer.NUM_ICONS[idx] if idx < len(lecture_summarizer.NUM_ICONS) else f"[{idx+1}]"
+    for offset, c in enumerate(page_items):
+        abs_idx = start_idx + offset
+        icon = lecture_summarizer.NUM_ICONS[abs_idx] if abs_idx < len(lecture_summarizer.NUM_ICONS) else f"{abs_idx + 1}."
         d_str = lecture_summarizer.fmt_cairo_date(c.get("date", ""))
         fn = c.get("filename", "")
         t = c.get("title", "")
@@ -810,6 +836,15 @@ def build_olive_lecture_menu(
         btn_label = lecture_summarizer.make_short_lecture_label(icon, fn, t)
         cb_data = f"olive_lec:{subj_key.lower()}:{c['file_id']}:{ts_hex}"
         keyboard.append([{"text": btn_label, "callback_data": cb_data}])
+
+    if total_pages > 1:
+        nav_row = []
+        if page > 0:
+            nav_row.append({"text": i18n.t("btn_prev", lang), "callback_data": f"olive_p:{subj_key.lower()}:{page - 1}"})
+        if page < total_pages - 1:
+            nav_row.append({"text": i18n.t("btn_next", lang), "callback_data": f"olive_p:{subj_key.lower()}:{page + 1}"})
+        if nav_row:
+            keyboard.append(nav_row)
 
     keyboard.append([
         {"text": i18n.t("btn_refresh", lang), "callback_data": f"olive_ref:{subj_key.lower()}:{ts_hex}"}

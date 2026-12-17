@@ -3643,7 +3643,7 @@ def handle_recording_split_delivery(file_id, message_id=None, chat_id=None, cred
 
 
 
-def show_lecture_menu(subj_key, message_id=None, chat_id=None, creds=None, force_reload=False, user_id=None):
+def show_lecture_menu(subj_key, page=0, message_id=None, chat_id=None, creds=None, force_reload=False, user_id=None):
     import lecture_summarizer
     lang = i18n.get_user_lang(user_id or chat_id)
     subj = lecture_summarizer.SUBJECT_COURSES.get(subj_key.lower())
@@ -3673,7 +3673,7 @@ def show_lecture_menu(subj_key, message_id=None, chat_id=None, creds=None, force
         candidates = _get_menu_candidates_cached(
             subj_key, classroom, subj["course_id"], gmail_service=gmail, drive_service=drive, force_reload=force_reload
         )
-        text, markup = lecture_summarizer.build_lecture_menu(subj_key, candidates, lang=lang)
+        text, markup = lecture_summarizer.build_lecture_menu(subj_key, candidates, page=page, lang=lang)
         show_screen(chat_id, text, markup, incoming_message_id=message_id)
     except Exception as e:
         print(f"Error building lecture menu for {subj_key}:", e)
@@ -3703,7 +3703,7 @@ def show_olive_subject_menu(message_id=None, chat_id=None, user_id=None):
     return show_screen(chat_id, text, markup, incoming_message_id=message_id)
 
 
-def show_olive_lecture_menu(subj_key, message_id=None, chat_id=None, creds=None, force_reload=False, user_id=None):
+def show_olive_lecture_menu(subj_key, page=0, message_id=None, chat_id=None, creds=None, force_reload=False, user_id=None):
     import lecture_summarizer
     import olive_seed
     lang = i18n.get_user_lang(user_id or chat_id)
@@ -3734,7 +3734,7 @@ def show_olive_lecture_menu(subj_key, message_id=None, chat_id=None, creds=None,
         candidates = _get_menu_candidates_cached(
             subj_key, classroom, subj["course_id"], gmail_service=gmail, drive_service=drive, force_reload=force_reload
         )
-        text, markup = olive_seed.build_olive_lecture_menu(subj_key, candidates, lang=lang)
+        text, markup = olive_seed.build_olive_lecture_menu(subj_key, candidates, page=page, lang=lang)
         show_screen(chat_id, text, markup, incoming_message_id=message_id)
     except Exception as e:
         print(f"Error building Olive Seed lecture menu for {subj_key}:", e)
@@ -5340,13 +5340,24 @@ def dispatch_callback(cb_data, message_id=None, chat_id=None, creds=None, user_i
 
     if data_str.startswith("olive_subj:"):
         subj_key = data_str.split(":", 1)[1].strip()
-        show_olive_lecture_menu(subj_key, message_id=message_id, chat_id=chat_id, creds=creds, user_id=uid)
+        show_olive_lecture_menu(subj_key, page=0, message_id=message_id, chat_id=chat_id, creds=creds, user_id=uid)
+        return
+
+    if data_str.startswith("olive_p:"):
+        parts = data_str.split(":")
+        if len(parts) >= 3:
+            subj_key = parts[1].strip()
+            try:
+                page = int(parts[2])
+            except ValueError:
+                page = 0
+            show_olive_lecture_menu(subj_key, page=page, message_id=message_id, chat_id=chat_id, creds=creds, user_id=uid)
         return
 
     if data_str.startswith("olive_ref:"):
         parts = data_str.split(":")
         subj_key = parts[1] if len(parts) > 1 else ""
-        show_olive_lecture_menu(subj_key, message_id=message_id, chat_id=chat_id, creds=creds, force_reload=True, user_id=uid)
+        show_olive_lecture_menu(subj_key, page=0, message_id=message_id, chat_id=chat_id, creds=creds, force_reload=True, user_id=uid)
         return
 
     if data_str.startswith("olive_lec:"):
@@ -5558,14 +5569,26 @@ def dispatch_callback(cb_data, message_id=None, chat_id=None, creds=None, user_i
     # 3. Subject selection callback: subj:<subject_key>
     if data_str.startswith("subj:"):
         subj_key = data_str[5:].strip()
-        show_lecture_menu(subj_key, message_id=message_id, chat_id=chat_id, creds=creds, user_id=uid)
+        show_lecture_menu(subj_key, page=0, message_id=message_id, chat_id=chat_id, creds=creds, user_id=uid)
+        return
+
+    # 3.5 Lecture list pagination callback: lec_p:<subject_key>:<page>
+    if data_str.startswith("lec_p:"):
+        parts = data_str.split(":")
+        if len(parts) >= 3:
+            subj_key = parts[1].strip()
+            try:
+                page = int(parts[2])
+            except ValueError:
+                page = 0
+            show_lecture_menu(subj_key, page=page, message_id=message_id, chat_id=chat_id, creds=creds, user_id=uid)
         return
 
     # 4. Refresh lectures callback: ref:<subject_key>:<ts_hex>
     if data_str.startswith("ref:"):
         parts = data_str.split(":")
         subj_key = parts[1] if len(parts) > 1 else ""
-        show_lecture_menu(subj_key, message_id=message_id, chat_id=chat_id, creds=creds, force_reload=True, user_id=uid)
+        show_lecture_menu(subj_key, page=0, message_id=message_id, chat_id=chat_id, creds=creds, force_reload=True, user_id=uid)
         return
 
     # 5. Lecture selected from list -> Show generation preference menu!
@@ -5740,8 +5763,8 @@ def handle_legacy_lecture_command(command_text, chat_id=None, user_id=None):
             send(i18n.t("no_lectures_found", lang), chat_id=chat_id)
             return
 
-        lines = [f"📚 Recent Lectures — {clean_sub_name}", ""]
-        for idx, c in enumerate(candidates[:6], 1):
+        lines = [f"📚 All Lectures ({len(candidates)}) — {clean_sub_name}", ""]
+        for idx, c in enumerate(candidates, 1):
             d_str = c["date"][:10] if c.get("date") else "Recent"
             lines.append(f"[{idx}] {c['title']} ({d_str})")
         lines.append("")
