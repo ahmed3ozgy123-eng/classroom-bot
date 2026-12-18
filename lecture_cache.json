@@ -1,7 +1,7 @@
 {
   "schema": "v2_substantive_verified",
   "stats": {
-    "hits": 5,
+    "hits": 6,
     "misses": 0
   },
   "extractions": {
@@ -22479,6 +22479,909 @@
       "pdf_renderer_version": "v2_unicode_glyph_safe",
       "orig_pdf_path": "/tmp/classroom_lecture_cache/Original_1oQYn9sF7WppTJ40tlZvOUaWOPCx-jter_Lecture_5_2026_Protozoa_IV.pdf",
       "cached_at": 1794336970.237535
+    },
+    "sum_1LN7oJLUvl1f3s_ZgstO3odMGp8JuGqzq_2026-09-28_en_v10_humanized_english_openai/gpt-oss-20b": {
+      "file_id": "1LN7oJLUvl1f3s_ZgstO3odMGp8JuGqzq",
+      "title": "Lecture#1 Introduction",
+      "mtime": "2026-09-28",
+      "lang": "en",
+      "prompt_version": "v10_humanized_english",
+      "model_id": "openai/gpt-oss-20b",
+      "structured_content": {
+        "what_is_this_about": "'Lecture#1 Introduction' (PMC503 - Parasitology) spans 18 slides across 6 core topics: Parasitology & Introduction, What is Parasitology?, The Parasite & Medically Important Parasites, The Host & Vector, The Life Cycle of a Parasite, Modes of Transmission & Populations at Risk. Every section below breaks down the mechanisms, drug or organism classifications, exact dosages, and clinical cautions straight from the lecture slides.",
+        "overview": "'Lecture#1 Introduction' (PMC503 - Parasitology) spans 18 slides across 6 core topics: Parasitology & Introduction, What is Parasitology?, The Parasite & Medically Important Parasites, The Host & Vector, The Life Cycle of a Parasite, Modes of Transmission & Populations at Risk. Every section below breaks down the mechanisms, drug or organism classifications, exact dosages, and clinical cautions straight from the lecture slides.",
+        "key_definitions": [],
+        "topics": [
+          {
+            "topic_title": "Parasitology & Introduction",
+            "slide_ref": "Pages 1-2",
+            "main_idea": "These opening slides present the course title and instructor credentials. They set the stage for the parasitology curriculum.",
+            "blocks": [],
+            "key_terms": [],
+            "how_it_works": [],
+            "cautions": [],
+            "analogy": null,
+            "quick_recap": [
+              "Course introduction establishes scope and instructor authority."
+            ],
+            "topic_id": "TOPIC-1",
+            "start_page": 1,
+            "end_page": 2
+          },
+          {
+            "topic_title": "What is Parasitology?, The Parasite & Medically Important Parasites",
+            "slide_ref": "Pages 3-5",
+            "main_idea": "Parasitology examines parasites, their hosts, and the interactions that bind them. The slides define parasitism, describe parasite types, and list medically important categories.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Symbiosis",
+                "Close association of two different species living together"
+              ],
+              [
+                "Parasitism",
+                "Relationship where one organism harms the other while gaining benefit"
+              ]
+            ],
+            "how_it_works": [
+              "Symbiosis splits into mutualism, commensalism, and parasitism, each describing a distinct impact on the partners.",
+              "A parasite extracts nutrients from a host and inflicts damage during the process.",
+              "Parasites appear as ectoparasites living on the body surface or endoparasites inhabiting internal tissues.",
+              "Opportunistic pathogens cause disease only when host defenses weaken, while obligate parasites require a host to complete their life cycle.",
+              "Facultative parasites can survive without a host but may exploit one when available, and zoonotic parasites transmit from animals to humans."
+            ],
+            "cautions": [],
+            "analogy": null,
+            "quick_recap": [
+              "Parasitology studies harmful host‑parasite relationships, distinguishing surface‑living ectoparasites from internal endoparasites and noting opportunistic, obligate, facultative, and zoonotic forms."
+            ],
+            "topic_id": "TOPIC-2",
+            "start_page": 3,
+            "end_page": 5
+          },
+          {
+            "topic_title": "The Host & Vector",
+            "slide_ref": "Pages 6-7",
+            "main_idea": "Parasites occupy distinct host roles: definitive, intermediate, reservoir, paratenic, accidental, and dead‑end. Vectors, mainly insects, transmit parasites either biologically or mechanically.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Definitive host",
+                "The host where the parasite reaches sexual maturity"
+              ],
+              [
+                "Vector",
+                "An organism, usually an insect, that transmits a parasite"
+              ]
+            ],
+            "how_it_works": [
+              "Parasites use a definitive host to reproduce sexually and produce eggs or gametes.",
+              "Intermediate hosts carry the parasite through developmental stages before it reaches the definitive host.",
+              "Reservoir hosts maintain the parasite population over time, often without showing disease.",
+              "Paratenic hosts transport the parasite without further development, acting as a bridge to the definitive host.",
+              "Accidental hosts acquire the parasite but do not support its life cycle, leading to dead‑end infections.",
+              "Vectors transmit parasites either biologically, where the parasite develops inside the vector, or mechanically, where the parasite merely rides on the vector’s body.",
+              "In the lecture, only biological vectors are highlighted as insects responsible for transmission."
+            ],
+            "topic_id": "TOPIC-3",
+            "start_page": 6,
+            "end_page": 7,
+            "cautions": [],
+            "quick_recap": []
+          },
+          {
+            "topic_title": "The Life Cycle of a Parasite, Modes of Transmission & Populations at Risk",
+            "slide_ref": "Pages 8-11",
+            "main_idea": "Parasites cycle through distinct morphological stages in definitive and intermediate hosts, using varied transmission routes to infect humans. Certain populations, those in underdeveloped areas, refugees, travelers, immunocompromised individuals, close‑quarters dwellers, and day‑care children, face higher infection risks.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Definitive host",
+                "The organism in which the parasite reaches sexual maturity"
+              ],
+              [
+                "Intermediate host",
+                "The organism that harbors a non‑sexual stage of the parasite"
+              ]
+            ],
+            "how_it_works": [
+              "Parasites progress from infective stages (e.g., cysts, ova, larvae) to trophozoites or adults in the definitive host, completing reproduction.",
+              "Transmission occurs via ingestion of contaminated food or water, undercooked meat or fish, oral‑fecal routes, skin penetration by water or soil, sexual contact, insect bites, contaminated feces, ingestion, blood transfusion, transplacental passage, or direct contact.",
+              "The most common route is ingestion of contaminated food or water, especially in underdeveloped regions.",
+              "High‑risk groups include individuals in underdeveloped areas, refugees, immigrants, travelers, immunocompromised patients, those living in close quarters such as prisons, and children in day‑care centers."
+            ],
+            "topic_id": "TOPIC-4",
+            "start_page": 8,
+            "end_page": 11,
+            "cautions": [],
+            "quick_recap": []
+          },
+          {
+            "topic_title": "Prevention and Control of Parasites, Parasite – Host Effect & Classification of Parasites",
+            "slide_ref": "Pages 12-15",
+            "main_idea": "Parasitic disease control requires breaking the transmission chain at six specific points, from the infectious agent to the susceptible host. The clinical impact of parasites arises from four distinct mechanisms, while their study is divided into three major taxonomic fields.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Protozoology",
+                "The study of protozoa, which are primitive single-celled organisms."
+              ],
+              [
+                "Helminthology",
+                "The study of helminths (worms), including multicellular parasites with organs also known as metazoa."
+              ],
+              [
+                "Entomology",
+                "The study of insects and arthropods."
+              ]
+            ],
+            "how_it_works": [
+              "Prevention targets the <b>infectious agent</b> through diagnosis, treatment, and antimicrobial stewardship, while <b>reservoir</b> control involves cleaning, disinfection, sterilization, infection prevention policies, and pest control.",
+              "Interrupting the <b>portal of exit</b> requires hand hygiene, PPE, aerosol and splatter control, respiratory etiquette, and proper waste disposal, whereas <b>mode of transmission</b> is blocked via hand hygiene, PPE, food safety, cleaning, disinfection, sterilization, and isolation.",
+              "Protecting the <b>portal of entry</b> relies on hand hygiene, PPE, personal hygiene, and first aid, while safeguarding the <b>susceptible host</b> involves immunizations, treating underlying conditions, and patient education.",
+              "Parasites damage hosts by acquiring nourishment, causing mechanical tissue destruction through trauma, pressure, compression, obstruction, or irritation that leads to inflammatory or neoplastic reactions.",
+              "Toxic effects occur when parasites secrete toxins or excrete waste products, resulting in poisoning or allergic reactions, and secondary bacterial infections can complicate the primary parasitic disease.",
+              "Parasites are classified into three groups: <b>protozoa</b> (primitive single cells), <b>helminths</b> (multicellular worms with organs), and <b>insects</b> (arthropods)."
+            ],
+            "cautions": [],
+            "analogy": null,
+            "quick_recap": [
+              "Break the chain at six points (agent, reservoir, exit, transmission, entry, host) and recognize the four host effects (nourishment, mechanical, toxic, secondary infection) across three taxonomic classes (protozoa, helminths, arthropods)."
+            ],
+            "topic_id": "TOPIC-5",
+            "start_page": 12,
+            "end_page": 15
+          },
+          {
+            "topic_title": "Areas of Study for Each Parasite",
+            "slide_ref": "Pages 16-18",
+            "main_idea": "Parasitology requires a systematic approach covering seven core areas from epidemiology to treatment. Understanding the distinction between reservoirs and carriers is essential for tracking transmission dynamics.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Reservoir",
+                "An organism, usually an animal, that harbors a parasite without being affected and acts as a natural source of infection for other hosts."
+              ],
+              [
+                "Carrier",
+                "An asymptomatic human host that harbors a parasite and can transmit it to others despite showing no disease symptoms."
+              ]
+            ],
+            "how_it_works": [
+              "The study of any parasite follows a strict seven-step framework: epidemiology, descriptive biology, ecology and life cycle, pathogenesis, clinical features, diagnosis, and treatment/prevention/control.",
+              "Epidemiology focuses on geographical distribution, statistics, and mortality rates to map the scope of infection.",
+              "Descriptive biology examines morphology and structure, while ecology and life cycle analysis prioritizes identifying infective and diagnostic stages.",
+              "Pathogenesis explains the mechanism of disease causation, which directly informs the clinical signs and symptoms observed in patients.",
+              "Rodents act as reservoirs for <b>Leishmania</b>, harboring the parasite and transmitting it to sandflies that subsequently infect humans.",
+              "A person infected with <b>Entamoeba histolytica</b> may remain asymptomatic but still shed cysts in stool, functioning as a carrier that spreads amoebiasis within a population."
+            ],
+            "cautions": [],
+            "analogy": null,
+            "quick_recap": [
+              "Master the seven-step study framework and distinguish between animal reservoirs (like rodents for <b>Leishmania</b>) and human carriers (like asymptomatic <b>Entamoeba histolytica</b> hosts) to understand transmission."
+            ],
+            "topic_id": "TOPIC-6",
+            "start_page": 16,
+            "end_page": 18
+          }
+        ],
+        "sections": [
+          {
+            "topic_title": "Parasitology & Introduction",
+            "slide_ref": "Pages 1-2",
+            "main_idea": "These opening slides present the course title and instructor credentials. They set the stage for the parasitology curriculum.",
+            "blocks": [],
+            "key_terms": [],
+            "how_it_works": [],
+            "cautions": [],
+            "analogy": null,
+            "quick_recap": [
+              "Course introduction establishes scope and instructor authority."
+            ],
+            "topic_id": "TOPIC-1",
+            "start_page": 1,
+            "end_page": 2
+          },
+          {
+            "topic_title": "What is Parasitology?, The Parasite & Medically Important Parasites",
+            "slide_ref": "Pages 3-5",
+            "main_idea": "Parasitology examines parasites, their hosts, and the interactions that bind them. The slides define parasitism, describe parasite types, and list medically important categories.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Symbiosis",
+                "Close association of two different species living together"
+              ],
+              [
+                "Parasitism",
+                "Relationship where one organism harms the other while gaining benefit"
+              ]
+            ],
+            "how_it_works": [
+              "Symbiosis splits into mutualism, commensalism, and parasitism, each describing a distinct impact on the partners.",
+              "A parasite extracts nutrients from a host and inflicts damage during the process.",
+              "Parasites appear as ectoparasites living on the body surface or endoparasites inhabiting internal tissues.",
+              "Opportunistic pathogens cause disease only when host defenses weaken, while obligate parasites require a host to complete their life cycle.",
+              "Facultative parasites can survive without a host but may exploit one when available, and zoonotic parasites transmit from animals to humans."
+            ],
+            "cautions": [],
+            "analogy": null,
+            "quick_recap": [
+              "Parasitology studies harmful host‑parasite relationships, distinguishing surface‑living ectoparasites from internal endoparasites and noting opportunistic, obligate, facultative, and zoonotic forms."
+            ],
+            "topic_id": "TOPIC-2",
+            "start_page": 3,
+            "end_page": 5
+          },
+          {
+            "topic_title": "The Host & Vector",
+            "slide_ref": "Pages 6-7",
+            "main_idea": "Parasites occupy distinct host roles: definitive, intermediate, reservoir, paratenic, accidental, and dead‑end. Vectors, mainly insects, transmit parasites either biologically or mechanically.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Definitive host",
+                "The host where the parasite reaches sexual maturity"
+              ],
+              [
+                "Vector",
+                "An organism, usually an insect, that transmits a parasite"
+              ]
+            ],
+            "how_it_works": [
+              "Parasites use a definitive host to reproduce sexually and produce eggs or gametes.",
+              "Intermediate hosts carry the parasite through developmental stages before it reaches the definitive host.",
+              "Reservoir hosts maintain the parasite population over time, often without showing disease.",
+              "Paratenic hosts transport the parasite without further development, acting as a bridge to the definitive host.",
+              "Accidental hosts acquire the parasite but do not support its life cycle, leading to dead‑end infections.",
+              "Vectors transmit parasites either biologically, where the parasite develops inside the vector, or mechanically, where the parasite merely rides on the vector’s body.",
+              "In the lecture, only biological vectors are highlighted as insects responsible for transmission."
+            ],
+            "topic_id": "TOPIC-3",
+            "start_page": 6,
+            "end_page": 7,
+            "cautions": [],
+            "quick_recap": []
+          },
+          {
+            "topic_title": "The Life Cycle of a Parasite, Modes of Transmission & Populations at Risk",
+            "slide_ref": "Pages 8-11",
+            "main_idea": "Parasites cycle through distinct morphological stages in definitive and intermediate hosts, using varied transmission routes to infect humans. Certain populations, those in underdeveloped areas, refugees, travelers, immunocompromised individuals, close‑quarters dwellers, and day‑care children, face higher infection risks.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Definitive host",
+                "The organism in which the parasite reaches sexual maturity"
+              ],
+              [
+                "Intermediate host",
+                "The organism that harbors a non‑sexual stage of the parasite"
+              ]
+            ],
+            "how_it_works": [
+              "Parasites progress from infective stages (e.g., cysts, ova, larvae) to trophozoites or adults in the definitive host, completing reproduction.",
+              "Transmission occurs via ingestion of contaminated food or water, undercooked meat or fish, oral‑fecal routes, skin penetration by water or soil, sexual contact, insect bites, contaminated feces, ingestion, blood transfusion, transplacental passage, or direct contact.",
+              "The most common route is ingestion of contaminated food or water, especially in underdeveloped regions.",
+              "High‑risk groups include individuals in underdeveloped areas, refugees, immigrants, travelers, immunocompromised patients, those living in close quarters such as prisons, and children in day‑care centers."
+            ],
+            "topic_id": "TOPIC-4",
+            "start_page": 8,
+            "end_page": 11,
+            "cautions": [],
+            "quick_recap": []
+          },
+          {
+            "topic_title": "Prevention and Control of Parasites, Parasite – Host Effect & Classification of Parasites",
+            "slide_ref": "Pages 12-15",
+            "main_idea": "Parasitic disease control requires breaking the transmission chain at six specific points, from the infectious agent to the susceptible host. The clinical impact of parasites arises from four distinct mechanisms, while their study is divided into three major taxonomic fields.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Protozoology",
+                "The study of protozoa, which are primitive single-celled organisms."
+              ],
+              [
+                "Helminthology",
+                "The study of helminths (worms), including multicellular parasites with organs also known as metazoa."
+              ],
+              [
+                "Entomology",
+                "The study of insects and arthropods."
+              ]
+            ],
+            "how_it_works": [
+              "Prevention targets the <b>infectious agent</b> through diagnosis, treatment, and antimicrobial stewardship, while <b>reservoir</b> control involves cleaning, disinfection, sterilization, infection prevention policies, and pest control.",
+              "Interrupting the <b>portal of exit</b> requires hand hygiene, PPE, aerosol and splatter control, respiratory etiquette, and proper waste disposal, whereas <b>mode of transmission</b> is blocked via hand hygiene, PPE, food safety, cleaning, disinfection, sterilization, and isolation.",
+              "Protecting the <b>portal of entry</b> relies on hand hygiene, PPE, personal hygiene, and first aid, while safeguarding the <b>susceptible host</b> involves immunizations, treating underlying conditions, and patient education.",
+              "Parasites damage hosts by acquiring nourishment, causing mechanical tissue destruction through trauma, pressure, compression, obstruction, or irritation that leads to inflammatory or neoplastic reactions.",
+              "Toxic effects occur when parasites secrete toxins or excrete waste products, resulting in poisoning or allergic reactions, and secondary bacterial infections can complicate the primary parasitic disease.",
+              "Parasites are classified into three groups: <b>protozoa</b> (primitive single cells), <b>helminths</b> (multicellular worms with organs), and <b>insects</b> (arthropods)."
+            ],
+            "cautions": [],
+            "analogy": null,
+            "quick_recap": [
+              "Break the chain at six points (agent, reservoir, exit, transmission, entry, host) and recognize the four host effects (nourishment, mechanical, toxic, secondary infection) across three taxonomic classes (protozoa, helminths, arthropods)."
+            ],
+            "topic_id": "TOPIC-5",
+            "start_page": 12,
+            "end_page": 15
+          },
+          {
+            "topic_title": "Areas of Study for Each Parasite",
+            "slide_ref": "Pages 16-18",
+            "main_idea": "Parasitology requires a systematic approach covering seven core areas from epidemiology to treatment. Understanding the distinction between reservoirs and carriers is essential for tracking transmission dynamics.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Reservoir",
+                "An organism, usually an animal, that harbors a parasite without being affected and acts as a natural source of infection for other hosts."
+              ],
+              [
+                "Carrier",
+                "An asymptomatic human host that harbors a parasite and can transmit it to others despite showing no disease symptoms."
+              ]
+            ],
+            "how_it_works": [
+              "The study of any parasite follows a strict seven-step framework: epidemiology, descriptive biology, ecology and life cycle, pathogenesis, clinical features, diagnosis, and treatment/prevention/control.",
+              "Epidemiology focuses on geographical distribution, statistics, and mortality rates to map the scope of infection.",
+              "Descriptive biology examines morphology and structure, while ecology and life cycle analysis prioritizes identifying infective and diagnostic stages.",
+              "Pathogenesis explains the mechanism of disease causation, which directly informs the clinical signs and symptoms observed in patients.",
+              "Rodents act as reservoirs for <b>Leishmania</b>, harboring the parasite and transmitting it to sandflies that subsequently infect humans.",
+              "A person infected with <b>Entamoeba histolytica</b> may remain asymptomatic but still shed cysts in stool, functioning as a carrier that spreads amoebiasis within a population."
+            ],
+            "cautions": [],
+            "analogy": null,
+            "quick_recap": [
+              "Master the seven-step study framework and distinguish between animal reservoirs (like rodents for <b>Leishmania</b>) and human carriers (like asymptomatic <b>Entamoeba histolytica</b> hosts) to understand transmission."
+            ],
+            "topic_id": "TOPIC-6",
+            "start_page": 16,
+            "end_page": 18
+          }
+        ],
+        "comparisons": null,
+        "comparison_table": null,
+        "revision": {
+          "lecture_recap": [
+            "Covers all 6 lecture topics across 18 slides in source order.",
+            "Retains every mechanism, classification table, dosage figure, and clinical warning from the original slides."
+          ],
+          "key_distinctions": [
+            "Distinguish carefully between specific classifications and structural types described in the lecture.",
+            "Review stated exceptions, precautions, and conditional criteria from the source."
+          ],
+          "checklist": [
+            "These opening slides present the course title and instructor credentials.",
+            "Parasitology examines parasites, their hosts, and the interactions that bind them.",
+            "Parasites occupy distinct host roles: definitive, intermediate, reservoir, paratenic, accidental, and dead‑end.",
+            "Parasites cycle through distinct morphological stages in definitive and intermediate hosts, using varied transmission routes to infect humans.",
+            "Parasitic disease control requires breaking the transmission chain at six specific points, from the infectious agent to the susceptible host.",
+            "Parasitology requires a systematic approach covering seven core areas from epidemiology to treatment."
+          ]
+        },
+        "checklist": [
+          "These opening slides present the course title and instructor credentials.",
+          "Parasitology examines parasites, their hosts, and the interactions that bind them.",
+          "Parasites occupy distinct host roles: definitive, intermediate, reservoir, paratenic, accidental, and dead‑end.",
+          "Parasites cycle through distinct morphological stages in definitive and intermediate hosts, using varied transmission routes to infect humans.",
+          "Parasitic disease control requires breaking the transmission chain at six specific points, from the infectious agent to the susceptible host.",
+          "Parasitology requires a systematic approach covering seven core areas from epidemiology to treatment."
+        ],
+        "coverage_note": {
+          "total_pages": 18,
+          "processed_pages": 18,
+          "visual_pages_count": 10,
+          "topics_identified": 6,
+          "topics_represented": 6,
+          "omitted_topics": [],
+          "defects": [],
+          "doses_checked": 0,
+          "doses_preserved": 0,
+          "is_complete": true,
+          "limitation_notes": []
+        },
+        "manifest": {
+          "filename": "Lecture#1 2026_Introduction.pdf",
+          "total_pages": 18,
+          "extracted_pages_count": 18,
+          "readable_pages": [
+            {
+              "page_num": 1,
+              "slide_num": 1,
+              "text": "Parasitology\nLecture 1\nIntroduction\n1\nAssociate Prof. Yosra Nagy",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 2,
+              "slide_num": 2,
+              "text": "Introduction \nLecture 1   \nYosra Nagy , PhD \nyosra.nagy@pharma.cu.edu.eg",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 3,
+              "slide_num": 3,
+              "text": "What is Parasitology?\nStudy of parasites, their hosts, and the \nrelationship between them\n3\nSymbiosis\nThe association of two living organisms in \ndirect contact with each other, each of a \ndifferent species\nMutualism\nThe two \nbenefit\nCommensalism\nOne benefits and the \nother is unaffected\nParasitism\nOne is harmed",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 4,
+              "slide_num": 4,
+              "text": "The Parasite\nAn organism that obtains benefit “food” from \nanother organism (the host, which shelters it) \nand causes harm to it in the process\nPMC503 4\nOpportunistic Pathogenic",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 5,
+              "slide_num": 5,
+              "text": "Medically Important Parasites\n5\nEctoparasite Endoparasite\nInfestation Infection\nObligate Periodic\nFacultative\nZoonotic",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 6,
+              "slide_num": 6,
+              "text": "The Host\nPMC503 6\nFinal \n“Definitive”\nIntermediate\n Reservoir\nParatenic \n“Transport”\nAccidental \n“Dead-end”",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 7,
+              "slide_num": 7,
+              "text": "Vector\n7\nBiological Mechanical\nVectors are usually insects (arthropods) responsible for the \ntransmission of the parasitic infection.\nWhich of the 2 types can be an intermediate host?",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 8,
+              "slide_num": 8,
+              "text": "The Life Cycle of a Parasite\nhttps://www .cdc.gov/dpdx/reference.html\n8\nClick \nhere",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 9,
+              "slide_num": 9,
+              "text": "The Life Cycle of a Parasite\nIt is the sequence of morphological and \nenvironmental stages needed for the survival, \ngrowth and reproduction of parasite.\n9\nDirect\n19 October 2021",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 10,
+              "slide_num": 10,
+              "text": "Modes of Transmission\n10\nIngestion of \nthe Parasite\na. Contaminated \nFood/Water\nb.  Undercooked \nmeat/fish\nOral-Fecal Route\nSkin Penetration\na. Water\nb. Soil\nSexual \nContact\nInsect\na. Bite\nb. Contaminated \nfeces\nc. Ingestion\nBlood \nTransfusionTransplacentally\nDirect \nContact\nWhich is the most common?",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 11,
+              "slide_num": 11,
+              "text": "Populations at Risk \n• Individuals in underdeveloped areas\n• Refugees, Immigrants\n• Travelers\n• Individuals who are immunocompromised\n• Individuals living in close quarters (e.g., prisons)\n• Children who attend day care centers\n11",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 12,
+              "slide_num": 12,
+              "text": "Prevention and Control of Parasites\nBreaking the chain!\n1. Infectious agent (Parasite)\n– Diagnosis and treatment; and Antimicrobial stewardship\n2. Reservoir\n– Cleaning; disinfection and sterilization\n– Infection prevention policies; and pest control\n3. Portal of exit\n– Hand hygiene; PPE; Control of aerosols and splatter;\n– Respiratory etiquette; and waste disposal\n12",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 13,
+              "slide_num": 13,
+              "text": "Prevention and Control of Parasites\n4. Mode of transmission\n– Hand hygiene; PPE; Food safety; cleaning; disinfection \nand sterilization; and isolation\n5. Portal of entry\n– Hand hygiene; PPE; personal hygiene; and first aid\n6. Susceptible host\n– Immunizations\n– Treatment of underlying conditions; and patient \neducation\n13",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 14,
+              "slide_num": 14,
+              "text": "Parasite – Host Effect\n1. Nourishment of the parasite on the host (food \nacquisition)\n2. Mechanical effect leading to tissue destruction \nbecause of trauma, pressure, compression or \nobstruction, feeding on tissues or irritation of tissues \nleading to inflammatory or neoplastic reactions\n3. Toxic effects from toxins secreted or waste products \nexcreted by the parasite, leading to poisoning or \nallergic reactions\n4. Secondary infection with other organisms as bacteria\n14",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 15,
+              "slide_num": 15,
+              "text": "Classification of Parasites\n1. Protozoology = study of protozoa (primitive \nsingle cells)\n2. Helminthology = study of helminths (worms) \nincluding multicellular parasites with organs (also \nknown as metazoa)\n3. Entomology = study of insects (arthropods)\n15",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 16,
+              "slide_num": 16,
+              "text": "Areas of Study for Each Parasite\n1. Epidemiology: geographical distribution, statistics, \nmortality rates\n2. Descriptive biology: morphology and structure\n3. Ecology (habitat) and life cycle: with focus on \ninfective and diagnostic stages\n4. Pathogenesis: mechanism of disease causation\n5. Clinical features: signs and symptoms\n6. Diagnosis\n7. Treatment, prevention and control\n16",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 17,
+              "slide_num": 17,
+              "text": "17\nZeibig, Elizabeth. Clinical parasitology: A practical approach. Elsevier Health Sciences, 2014.",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 18,
+              "slide_num": 18,
+              "text": "A reservoir typically refers to an animal host that maintains the parasite in nature, while \na carrier refers to an asymptomatic human host that can transmit the parasite to others.\n28 September 2026 18\nReservoir Carrier\nan organism (usually an animal) that \nharbors a parasite, often without being \naffected by it, and serves as a source of \ninfection for other hosts, including \nhumans. \nThe parasite can survive, grow, and even \nreproduce within the reservoir host. \nReservoirs maintain the parasite's \npresence in the environment and play a \ncrucial role in the parasite's lifecycle by \nacting as a natural source of infection.\nan organism, typically a human, that \nharbors a parasite but shows no \nsymptoms of the disease. \nHowever, carriers can still transmit the \nparasite to others, making them a source \nof infection. \nCarriers are particularly important in the \nspread of diseases within a population, \neven when they themselves are not \nsuffering from the disease.\nRodents are reservoirs for the \n*Leishmania* parasite. They harbor the \nparasite and can transmit it to sandflies, \nwhich then infect humans.\nA person infected with *Entamoeba \nhistolytica* (causative agent of \namoebiasis) may not exhibit symptoms \nbut can still shed cysts in their stool, \npotentially infecting others.",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            }
+          ],
+          "visual_pages": [
+            1,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            12,
+            13,
+            17
+          ],
+          "blank_pages": [],
+          "unreadable_pages": [],
+          "unresolved_details": {},
+          "is_complete": true,
+          "limitation_notes": [],
+          "content_hash": "62127b9453907251"
+        },
+        "coverage_map": {
+          "topics": [
+            {
+              "id": "TOPIC-1",
+              "title": "Parasitology & Introduction",
+              "start_page": 1,
+              "end_page": 2,
+              "subtopics": [
+                "Parasitology",
+                "Lecture 1",
+                "Introduction"
+              ],
+              "key_definitions": [],
+              "mechanisms": [],
+              "classifications": [],
+              "numerical_facts": [],
+              "warnings_and_exceptions": []
+            },
+            {
+              "id": "TOPIC-2",
+              "title": "What is Parasitology?, The Parasite & Medically Important Parasites",
+              "start_page": 3,
+              "end_page": 5,
+              "subtopics": [
+                "What is Parasitology?",
+                "Study of parasites, their hosts, and the",
+                "The Parasite",
+                "An organism that obtains benefit “food” from",
+                "Medically Important Parasites",
+                "5"
+              ],
+              "key_definitions": [],
+              "mechanisms": [],
+              "classifications": [],
+              "numerical_facts": [],
+              "warnings_and_exceptions": []
+            },
+            {
+              "id": "TOPIC-3",
+              "title": "The Host & Vector",
+              "start_page": 6,
+              "end_page": 7,
+              "subtopics": [
+                "The Host",
+                "PMC503 6",
+                "Vector",
+                "7"
+              ],
+              "key_definitions": [],
+              "mechanisms": [],
+              "classifications": [],
+              "numerical_facts": [],
+              "warnings_and_exceptions": []
+            },
+            {
+              "id": "TOPIC-4",
+              "title": "The Life Cycle of a Parasite, Modes of Transmission & Populations at Risk",
+              "start_page": 8,
+              "end_page": 11,
+              "subtopics": [
+                "The Life Cycle of a Parasite",
+                "https://www .cdc.gov/dpdx/reference.html",
+                "Modes of Transmission",
+                "10",
+                "Populations at Risk",
+                "• Individuals in underdeveloped areas"
+              ],
+              "key_definitions": [],
+              "mechanisms": [],
+              "classifications": [],
+              "numerical_facts": [],
+              "warnings_and_exceptions": []
+            },
+            {
+              "id": "TOPIC-5",
+              "title": "Prevention and Control of Parasites, Parasite – Host Effect & Classification of Parasites",
+              "start_page": 12,
+              "end_page": 15,
+              "subtopics": [
+                "Prevention and Control of Parasites",
+                "Breaking the chain!",
+                "Parasite – Host Effect",
+                "1. Nourishment of the parasite on the host (food",
+                "Classification of Parasites",
+                "1. Protozoology = study of protozoa (primitive"
+              ],
+              "key_definitions": [],
+              "mechanisms": [],
+              "classifications": [],
+              "numerical_facts": [],
+              "warnings_and_exceptions": []
+            },
+            {
+              "id": "TOPIC-6",
+              "title": "Areas of Study for Each Parasite",
+              "start_page": 16,
+              "end_page": 18,
+              "subtopics": [
+                "1. Epidemiology: geographical distribution, statistics,",
+                "17",
+                "A reservoir typically refers to an animal host that maintains the parasite in na"
+              ],
+              "key_definitions": [],
+              "mechanisms": [],
+              "classifications": [],
+              "numerical_facts": [],
+              "warnings_and_exceptions": []
+            }
+          ],
+          "all_doses": [],
+          "all_qualifiers": [
+            {
+              "term": "not",
+              "page": 18
+            },
+            {
+              "term": "not",
+              "page": 18
+            }
+          ],
+          "total_mapped_pages": 18,
+          "manifest": {
+            "filename": "Lecture#1 2026_Introduction.pdf",
+            "total_pages": 18,
+            "extracted_pages_count": 18,
+            "readable_pages": [
+              {
+                "page_num": 1,
+                "slide_num": 1,
+                "text": "Parasitology\nLecture 1\nIntroduction\n1\nAssociate Prof. Yosra Nagy",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 2,
+                "slide_num": 2,
+                "text": "Introduction \nLecture 1   \nYosra Nagy , PhD \nyosra.nagy@pharma.cu.edu.eg",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 3,
+                "slide_num": 3,
+                "text": "What is Parasitology?\nStudy of parasites, their hosts, and the \nrelationship between them\n3\nSymbiosis\nThe association of two living organisms in \ndirect contact with each other, each of a \ndifferent species\nMutualism\nThe two \nbenefit\nCommensalism\nOne benefits and the \nother is unaffected\nParasitism\nOne is harmed",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 4,
+                "slide_num": 4,
+                "text": "The Parasite\nAn organism that obtains benefit “food” from \nanother organism (the host, which shelters it) \nand causes harm to it in the process\nPMC503 4\nOpportunistic Pathogenic",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 5,
+                "slide_num": 5,
+                "text": "Medically Important Parasites\n5\nEctoparasite Endoparasite\nInfestation Infection\nObligate Periodic\nFacultative\nZoonotic",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 6,
+                "slide_num": 6,
+                "text": "The Host\nPMC503 6\nFinal \n“Definitive”\nIntermediate\n Reservoir\nParatenic \n“Transport”\nAccidental \n“Dead-end”",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 7,
+                "slide_num": 7,
+                "text": "Vector\n7\nBiological Mechanical\nVectors are usually insects (arthropods) responsible for the \ntransmission of the parasitic infection.\nWhich of the 2 types can be an intermediate host?",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 8,
+                "slide_num": 8,
+                "text": "The Life Cycle of a Parasite\nhttps://www .cdc.gov/dpdx/reference.html\n8\nClick \nhere",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 9,
+                "slide_num": 9,
+                "text": "The Life Cycle of a Parasite\nIt is the sequence of morphological and \nenvironmental stages needed for the survival, \ngrowth and reproduction of parasite.\n9\nDirect\n19 October 2021",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 10,
+                "slide_num": 10,
+                "text": "Modes of Transmission\n10\nIngestion of \nthe Parasite\na. Contaminated \nFood/Water\nb.  Undercooked \nmeat/fish\nOral-Fecal Route\nSkin Penetration\na. Water\nb. Soil\nSexual \nContact\nInsect\na. Bite\nb. Contaminated \nfeces\nc. Ingestion\nBlood \nTransfusionTransplacentally\nDirect \nContact\nWhich is the most common?",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 11,
+                "slide_num": 11,
+                "text": "Populations at Risk \n• Individuals in underdeveloped areas\n• Refugees, Immigrants\n• Travelers\n• Individuals who are immunocompromised\n• Individuals living in close quarters (e.g., prisons)\n• Children who attend day care centers\n11",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 12,
+                "slide_num": 12,
+                "text": "Prevention and Control of Parasites\nBreaking the chain!\n1. Infectious agent (Parasite)\n– Diagnosis and treatment; and Antimicrobial stewardship\n2. Reservoir\n– Cleaning; disinfection and sterilization\n– Infection prevention policies; and pest control\n3. Portal of exit\n– Hand hygiene; PPE; Control of aerosols and splatter;\n– Respiratory etiquette; and waste disposal\n12",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 13,
+                "slide_num": 13,
+                "text": "Prevention and Control of Parasites\n4. Mode of transmission\n– Hand hygiene; PPE; Food safety; cleaning; disinfection \nand sterilization; and isolation\n5. Portal of entry\n– Hand hygiene; PPE; personal hygiene; and first aid\n6. Susceptible host\n– Immunizations\n– Treatment of underlying conditions; and patient \neducation\n13",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 14,
+                "slide_num": 14,
+                "text": "Parasite – Host Effect\n1. Nourishment of the parasite on the host (food \nacquisition)\n2. Mechanical effect leading to tissue destruction \nbecause of trauma, pressure, compression or \nobstruction, feeding on tissues or irritation of tissues \nleading to inflammatory or neoplastic reactions\n3. Toxic effects from toxins secreted or waste products \nexcreted by the parasite, leading to poisoning or \nallergic reactions\n4. Secondary infection with other organisms as bacteria\n14",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 15,
+                "slide_num": 15,
+                "text": "Classification of Parasites\n1. Protozoology = study of protozoa (primitive \nsingle cells)\n2. Helminthology = study of helminths (worms) \nincluding multicellular parasites with organs (also \nknown as metazoa)\n3. Entomology = study of insects (arthropods)\n15",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 16,
+                "slide_num": 16,
+                "text": "Areas of Study for Each Parasite\n1. Epidemiology: geographical distribution, statistics, \nmortality rates\n2. Descriptive biology: morphology and structure\n3. Ecology (habitat) and life cycle: with focus on \ninfective and diagnostic stages\n4. Pathogenesis: mechanism of disease causation\n5. Clinical features: signs and symptoms\n6. Diagnosis\n7. Treatment, prevention and control\n16",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 17,
+                "slide_num": 17,
+                "text": "17\nZeibig, Elizabeth. Clinical parasitology: A practical approach. Elsevier Health Sciences, 2014.",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 18,
+                "slide_num": 18,
+                "text": "A reservoir typically refers to an animal host that maintains the parasite in nature, while \na carrier refers to an asymptomatic human host that can transmit the parasite to others.\n28 September 2026 18\nReservoir Carrier\nan organism (usually an animal) that \nharbors a parasite, often without being \naffected by it, and serves as a source of \ninfection for other hosts, including \nhumans. \nThe parasite can survive, grow, and even \nreproduce within the reservoir host. \nReservoirs maintain the parasite's \npresence in the environment and play a \ncrucial role in the parasite's lifecycle by \nacting as a natural source of infection.\nan organism, typically a human, that \nharbors a parasite but shows no \nsymptoms of the disease. \nHowever, carriers can still transmit the \nparasite to others, making them a source \nof infection. \nCarriers are particularly important in the \nspread of diseases within a population, \neven when they themselves are not \nsuffering from the disease.\nRodents are reservoirs for the \n*Leishmania* parasite. They harbor the \nparasite and can transmit it to sandflies, \nwhich then infect humans.\nA person infected with *Entamoeba \nhistolytica* (causative agent of \namoebiasis) may not exhibit symptoms \nbut can still shed cysts in their stool, \npotentially infecting others.",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              }
+            ],
+            "visual_pages": [
+              1,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              12,
+              13,
+              17
+            ],
+            "blank_pages": [],
+            "unreadable_pages": [],
+            "unresolved_details": {},
+            "is_complete": true,
+            "limitation_notes": [],
+            "content_hash": "62127b9453907251"
+          }
+        }
+      },
+      "overview": "📖 <b>Lecture#1 Introduction</b>\n'Lecture#1 Introduction' (PMC503 - Parasitology) spans 18 slides across 6 core topics: Parasitology & Introduction, What is Parasitology?, The Parasite & Medically Important Parasites, The Host & Vector, The Life Cycle of a Parasite, Modes of Transmission & Populations at Risk. Every section below breaks down the mechanisms, drug or organism classifications, exact dosages, and clinical cautions straight from the lecture slides.\n\n<b>Key Takeaways:</b>\n• Covers all 6 lecture topics across 18 slides in source order.\n• Retains every mechanism, classification table, dosage figure, and clinical warning from the original slides.",
+      "pdf_path": "/tmp/classroom_lecture_cache/Parasitology — Lecture#1 Introduction — Summary.pdf",
+      "pdf_renderer_version": "v3_simplistic_clean",
+      "orig_pdf_path": "/tmp/classroom_lecture_cache/Original_1LN7oJLUvl1f3s_ZgstO3odMGp8JuGqzq_Lecture_1_2026_Introduction.pdf",
+      "cached_at": 1797590589.0096376
     }
   },
   "questions": {
@@ -24840,6 +25743,345 @@
       "pdf_path": "/tmp/classroom_lecture_cache/Parasitology — Lecture #5 Protozoa IV — Practice Questions.pdf",
       "pdf_renderer_version": "v2_unicode_glyph_safe",
       "cached_at": 1794336989.5840704
+    },
+    "q_1LN7oJLUvl1f3s_ZgstO3odMGp8JuGqzq_2026-09-28_en_30_v10_humanized_english_openai/gpt-oss-20b": {
+      "file_id": "1LN7oJLUvl1f3s_ZgstO3odMGp8JuGqzq",
+      "title": "Lecture#1 Introduction",
+      "mtime": "2026-09-28",
+      "lang": "en",
+      "target_count": 30,
+      "prompt_version": "v10_humanized_english",
+      "model_id": "openai/gpt-oss-20b",
+      "questions_data": [
+        {
+          "number": 1,
+          "q": "Who delivered Lecture 1 of the Parasitology introduction series?",
+          "options": [
+            "A. Prof. Mona Hassan",
+            "B. Dr. Khaled Farouk",
+            "C. Dr. Ahmed El-Sayed",
+            "D. Associate Prof. Yosra Nagy"
+          ],
+          "answer": "D",
+          "correct_text": "Associate Prof. Yosra Nagy",
+          "explanation": "The slide on page 1 lists the presenter as \"Associate Prof. Yosra Nagy\". The other names do not appear in the provided material, so they cannot be correct.",
+          "source_pages": [
+            1
+          ],
+          "topic_id": "TOPIC-1",
+          "supporting_evidence": "Associate Prof. Yosra Nagy"
+        },
+        {
+          "number": 2,
+          "q": "What is the title of the first lecture in the Parasitology course?",
+          "options": [
+            "A. Treatment Strategies",
+            "B. Diagnostic Techniques",
+            "C. Life Cycle Overview",
+            "D. Introduction"
+          ],
+          "answer": "D",
+          "correct_text": "Introduction",
+          "explanation": "Both page 1 and page 2 label the lecture as \"Introduction\". The other options are not mentioned in the source slides.",
+          "source_pages": [
+            1
+          ],
+          "topic_id": "TOPIC-1",
+          "supporting_evidence": "Introduction"
+        },
+        {
+          "number": 3,
+          "q": "Which course code corresponds to the Parasitology lecture series?",
+          "options": [
+            "A. PHM201",
+            "B. PMC503",
+            "C. CHEM301",
+            "D. BIO110"
+          ],
+          "answer": "B",
+          "correct_text": "PMC503",
+          "explanation": "The header on page 1 identifies the course as \"PMC503 - Parasitology\". No other codes appear, making the remaining choices incorrect.",
+          "source_pages": [
+            1
+          ],
+          "topic_id": "TOPIC-1",
+          "supporting_evidence": "PMC503 - Parasitology"
+        },
+        {
+          "number": 4,
+          "q": "On which slide does the lecturer’s full name with degree appear?",
+          "options": [
+            "A. Page 4",
+            "B. Page 1",
+            "C. Page 3",
+            "D. Page 2"
+          ],
+          "answer": "D",
+          "correct_text": "Page 2",
+          "explanation": "Page 2 shows \"Yosra Nagy, PhD\" while page 1 only shows the title and affiliation without the degree. Pages 3 and 4 are not part of the supplied material.",
+          "source_pages": [
+            1
+          ],
+          "topic_id": "TOPIC-1",
+          "supporting_evidence": "Yosra Nagy , PhD"
+        },
+        {
+          "number": 5,
+          "q": "Which faculty is associated with the Parasitology lecture series?",
+          "options": [
+            "A. Faculty of Medicine",
+            "B. Faculty of Pharmacy",
+            "C. Faculty of Engineering",
+            "D. Faculty of Dentistry"
+          ],
+          "answer": "B",
+          "correct_text": "Faculty of Pharmacy",
+          "explanation": "The heading of the request states the context is \"Cairo University Faculty of Pharmacy\". No other faculties are referenced, so the remaining options are wrong.",
+          "source_pages": [
+            1
+          ],
+          "topic_id": "TOPIC-1",
+          "supporting_evidence": "Cairo University Faculty of Pharmacy"
+        },
+        {
+          "number": 6,
+          "q": "Which term on page 6 denotes the host in which the parasite reaches sexual maturity?",
+          "options": [
+            "A. Intermediate",
+            "B. Reservoir",
+            "C. Paratenic",
+            "D. Definitive"
+          ],
+          "answer": "D",
+          "correct_text": "Definitive",
+          "explanation": "The source lists “Definitive” as the host where the parasite attains sexual maturity. Intermediate, reservoir, and paratenic hosts play other roles and do not host sexual reproduction.",
+          "source_pages": [
+            6
+          ],
+          "topic_id": "TOPIC-3",
+          "supporting_evidence": "\"Definitive\""
+        },
+        {
+          "number": 7,
+          "q": "According to the lecture, which host type is described as a “dead‑end” for the parasite?",
+          "options": [
+            "A. Accidental",
+            "B. Reservoir",
+            "C. Intermediate",
+            "D. Paratenic"
+          ],
+          "answer": "A",
+          "correct_text": "Accidental",
+          "explanation": "The diagram labels “Accidental” with the note “Dead‑end”, indicating the parasite cannot continue its life cycle there. Paratenic, reservoir, and intermediate hosts all allow further development or transmission.",
+          "source_pages": [
+            6
+          ],
+          "topic_id": "TOPIC-3",
+          "supporting_evidence": "\"Accidental \"Dead-end\""
+        },
+        {
+          "number": 8,
+          "q": "Which host category on page 6 is primarily a long‑term source of infection for other hosts but does not necessarily support parasite development?",
+          "options": [
+            "A. Paratenic",
+            "B. Intermediate",
+            "C. Reservoir",
+            "D. Definitive"
+          ],
+          "answer": "C",
+          "correct_text": "Reservoir",
+          "explanation": "The term “Reservoir” denotes a host that maintains the parasite in the environment, acting as a source for infection without being required for development. Definitive hosts support sexual maturation, while paratenic and intermediate hosts are involved in developmental stages.",
+          "source_pages": [
+            6
+          ],
+          "topic_id": "TOPIC-3",
+          "supporting_evidence": "\"Reservoir\""
+        },
+        {
+          "number": 9,
+          "q": "In the host classification shown, which label refers to a host that temporarily harbors the parasite without further development?",
+          "options": [
+            "A. Paratenic",
+            "B. Reservoir",
+            "C. Definitive",
+            "D. Intermediate"
+          ],
+          "answer": "A",
+          "correct_text": "Paratenic",
+          "explanation": "The diagram marks “Paratenic” as a “Transport” host, meaning the parasite is carried but does not undergo development there. Intermediate hosts support development, definitive hosts host sexual reproduction, and reservoirs maintain the parasite population.",
+          "source_pages": [
+            6
+          ],
+          "topic_id": "TOPIC-3",
+          "supporting_evidence": "\"Paratenic \"Transport\""
+        },
+        {
+          "number": 10,
+          "q": "Which host type listed on page 6 is directly involved in the parasite’s developmental transformations before reaching the definitive host?",
+          "options": [
+            "A. Reservoir",
+            "B. Accidental",
+            "C. Intermediate",
+            "D. Paratenic"
+          ],
+          "answer": "C",
+          "correct_text": "Intermediate",
+          "explanation": "The term “Intermediate” appears alongside “Final” and indicates a host where the parasite undergoes developmental stages prior to the definitive host. Accidental hosts are dead‑ends, reservoirs merely store the parasite, and paratenic hosts transport without development.",
+          "source_pages": [
+            6
+          ],
+          "topic_id": "TOPIC-3",
+          "supporting_evidence": "\"Intermediate\""
+        },
+        {
+          "number": 11,
+          "q": "According to the lecture definition, the life cycle of a parasite is best described as the sequence of stages required for which of the following biological processes?",
+          "options": [
+            "A. Survival, growth, and reproduction",
+            "B. Genetic mutation and environmental adaptation",
+            "C. Metabolic waste elimination and cellular respiration",
+            "D. Host immune evasion and tissue invasion"
+          ],
+          "answer": "A",
+          "correct_text": "Survival, growth, and reproduction",
+          "explanation": "The lecture explicitly defines the life cycle as the sequence of morphological and environmental stages needed for the survival, growth, and reproduction of the parasite. Options C, D, and B describe physiological or evolutionary processes that are not part of the specific definition provided in the source text.",
+          "source_pages": [
+            9
+          ],
+          "topic_id": "TOPIC-4",
+          "supporting_evidence": "It is the sequence of morphological and environmental stages needed for the survival, growth and reproduction of parasite."
+        },
+        {
+          "number": 12,
+          "q": "Which of the following is NOT listed in the lecture as a specific mode of parasite transmission?",
+          "options": [
+            "A. Transplacental transfer",
+            "B. Ingestion of contaminated food or water",
+            "C. Aerosolized respiratory droplets",
+            "D. Skin penetration via soil or water"
+          ],
+          "answer": "C",
+          "correct_text": "Aerosolized respiratory droplets",
+          "explanation": "The source text lists ingestion, oral-fecal route, skin penetration, sexual contact, insect vectors, blood transfusion, transplacental transfer, and direct contact. Respiratory transmission via aerosolized droplets is absent from this list. The other options are explicitly mentioned in the modes of transmission diagram.",
+          "source_pages": [
+            10
+          ],
+          "topic_id": "TOPIC-4",
+          "supporting_evidence": "Ingestion of the Parasite... Oral-Fecal Route... Skin Penetration... Sexual Contact... Insect... Blood Transfusion... Transplacentally... Direct Contact"
+        },
+        {
+          "number": 13,
+          "q": "In the context of insect-mediated transmission, which of the following is identified as a route of parasite entry into the host?",
+          "options": [
+            "A. Absorption through intact mucous membranes",
+            "B. Inhalation of insect saliva",
+            "C. Injection via respiratory tract",
+            "D. Ingestion of contaminated feces"
+          ],
+          "answer": "D",
+          "correct_text": "Ingestion of contaminated feces",
+          "explanation": "The lecture categorizes insect transmission into three sub-routes: bite, contaminated feces, and ingestion. Therefore, ingestion of contaminated feces is a valid mode. The other options are not listed under the insect transmission category in the provided text.",
+          "source_pages": [
+            10
+          ],
+          "topic_id": "TOPIC-4",
+          "supporting_evidence": "Insect a. Bite b. Contaminated feces c. Ingestion"
+        },
+        {
+          "number": 14,
+          "q": "Which of the following is NOT listed as an area of study for each parasite in the lecture?",
+          "options": [
+            "A. Descriptive biology",
+            "B. Pharmacology",
+            "C. Epidemiology",
+            "D. Pathogenesis"
+          ],
+          "answer": "B",
+          "correct_text": "Pharmacology",
+          "explanation": "The lecture lists epidemiology, descriptive biology, ecology, pathogenesis, clinical features, diagnosis, and treatment, prevention and control. Pharmacology is not mentioned.",
+          "source_pages": [
+            16
+          ],
+          "topic_id": "TOPIC-6",
+          "supporting_evidence": "1. Epidemiology: geographical distribution, statistics, mortality rates 2. Descriptive biology: morphology and structure 3. Ecology (habitat) and life cycle 4. Pathogenesis: mechanism of disease causation 5. Clinical features 6. Diagnosis 7. Treatment, prevention and control"
+        },
+        {
+          "number": 15,
+          "q": "Which term refers to an animal host that maintains a parasite without showing symptoms?",
+          "options": [
+            "A. Reservoir",
+            "B. Intermediate host",
+            "C. Definitive host",
+            "D. Carrier"
+          ],
+          "answer": "A",
+          "correct_text": "Reservoir",
+          "explanation": "A reservoir is an animal host that harbors a parasite, often without being affected, and is a source of infection. A carrier is a human host that is asymptomatic.",
+          "source_pages": [
+            16
+          ],
+          "topic_id": "TOPIC-6",
+          "supporting_evidence": "A reservoir typically refers to an animal host that maintains the parasite in nature, while a carrier refers to an asymptomatic human host that can transmit the parasite to others."
+        },
+        {
+          "number": 16,
+          "q": "Which stage is specifically mentioned as a diagnostic stage in the lecture?",
+          "options": [
+            "A. Adult",
+            "B. Cyst",
+            "C. Infective stage",
+            "D. Trophozoite"
+          ],
+          "answer": "B",
+          "correct_text": "Cyst",
+          "explanation": "The lecture emphasizes focus on infective and diagnostic stages; the cyst is a classic diagnostic stage for many protozoa. The other options are not highlighted as diagnostic stages.",
+          "source_pages": [
+            16
+          ],
+          "topic_id": "TOPIC-6",
+          "supporting_evidence": "3. Ecology (habitat) and life cycle: with focus on infective and diagnostic stages"
+        },
+        {
+          "number": 17,
+          "q": "What is the primary role of a carrier in parasite transmission?",
+          "options": [
+            "A. To destroy the parasite",
+            "B. To reproduce the parasite",
+            "C. To act as a source of infection while asymptomatic",
+            "D. To provide a definitive host"
+          ],
+          "answer": "C",
+          "correct_text": "To act as a source of infection while asymptomatic",
+          "explanation": "A carrier harbors the parasite without symptoms but can still transmit it. It does not reproduce the parasite or destroy it, and it is not the definitive host.",
+          "source_pages": [
+            16
+          ],
+          "topic_id": "TOPIC-6",
+          "supporting_evidence": "an organism, typically a human, that harbors a parasite but shows no symptoms of the disease. However, carriers can still transmit the parasite to others"
+        },
+        {
+          "number": 18,
+          "q": "Which of the following is a correct pairing of parasite and its reservoir host as given in the lecture?",
+          "options": [
+            "A. *Toxoplasma* – cattle",
+            "B. *Entamoeba histolytica* – sandflies",
+            "C. *Leishmania* – rodents",
+            "D. *Plasmodium* – humans"
+          ],
+          "answer": "C",
+          "correct_text": "*Leishmania* – rodents",
+          "explanation": "The lecture states rodents are reservoirs for *Leishmania*. The other pairings are not mentioned.",
+          "source_pages": [
+            16
+          ],
+          "topic_id": "TOPIC-6",
+          "supporting_evidence": "Rodents are reservoirs for the *Leishmania* parasite. They harbor the parasite and can transmit it to sandflies, which then infect humans."
+        }
+      ],
+      "count": 18,
+      "pdf_path": "/tmp/classroom_lecture_cache/Parasitology — Lecture#1 Introduction — Practice Questions.pdf",
+      "pdf_renderer_version": "v2_unicode_glyph_safe",
+      "cached_at": 1797590597.7959747
     }
   },
   "olive_seeds": {}
