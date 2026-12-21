@@ -59,7 +59,6 @@ def _process_webhook_update(update):
         from_user = cb.get("from") or {}
         user_id = str(from_user.get("id", chat_id)).strip()
 
-        check.CHAT_ID = chat_id
         if TOKEN:
             check.TOKEN = TOKEN
             check.TG = f"https://api.telegram.org/bot{TOKEN}"
@@ -79,7 +78,6 @@ def _process_webhook_update(update):
     from_user = msg.get("from") or {}
     user_id = str(from_user.get("id", chat_id)).strip()
 
-    check.CHAT_ID = chat_id
     if TOKEN:
         check.TOKEN = TOKEN
         check.TG = f"https://api.telegram.org/bot{TOKEN}"
@@ -148,11 +146,6 @@ class handler(BaseHTTPRequestHandler):
 
         _process_webhook_update(update)
 
-        # Trigger 5-minute auto-refresh only after interactive user request completes
-        try:
-            import time, threading
-            if time.time() - check.get_last_auto_refresh_time() >= 300:
-                threading.Thread(target=check.run_auto_refresh, daemon=True).start()
-        except Exception as e:
-            print("Auto-refresh trigger notice:", e)
+        # Scheduled multi-user polling runs reliably in GitHub Actions (.github/workflows/check.yml).
+        # Avoid running a daemon auto-refresh against ephemeral /tmp/seen.json inside Vercel webhook responses.
 

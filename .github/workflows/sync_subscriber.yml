@@ -1,0 +1,96 @@
+name: Sync Subscriber State
+
+on:
+  workflow_dispatch:
+    inputs:
+      chat_id:
+        description: "Telegram numeric chat ID"
+        required: true
+        type: string
+      enabled:
+        description: "Whether alerts/reminders are enabled (true or false)"
+        required: false
+        default: "true"
+        type: string
+
+concurrency:
+  group: sync-sub-${{ inputs.chat_id }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Merge subscriber state and push
+        env:
+          SUB_CHAT_ID: ${{ inputs.chat_id }}
+          SUB_ENABLED: ${{ inputs.enabled }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, sys, time
+
+          cid = (os.environ.get("SUB_CHAT_ID") or "").strip()
+          enabled_raw = (os.environ.get("SUB_ENABLED") or "true").strip().lower()
+          if not re.fullmatch(r"-?\d{5,20}", cid):
+              print("Invalid subscriber ID format", file=sys.stderr)
+              sys.exit(1)
+          enabled = enabled_raw not in ("false", "0", "no", "off")
+
+          subprocess.run(["git", "config", "--global", "user.name", "github-actions[bot]"], check=True)
+          subprocess.run(["git", "config", "--global", "user.email", "github-actions[bot]@users.noreply.github.com"], check=True)
+
+          for attempt in range(1, 5):
+              subprocess.run(["git", "fetch", "origin", "main"], check=True)
+              subprocess.run(["git", "reset", "--hard", "origin/main"], check=True)
+
+              rem = {"enabled": True, "subscribers": {}, "sent": {}}
+              if os.path.exists("reminders.json"):
+                  try:
+                      with open("reminders.json", "r", encoding="utf-8") as f:
+                          loaded = json.load(f)
+                          if isinstance(loaded, dict):
+                              rem.update(loaded)
+                  except Exception:
+                      pass
+
+              subs = rem.setdefault("subscribers", {})
+              if not isinstance(subs, dict):
+                  subs = {}
+                  rem["subscribers"] = subs
+
+              existing = subs.get(cid)
+              if isinstance(existing, dict) and existing.get("enabled") == enabled:
+                  print("Subscriber state already up to date")
+                  sys.exit(0)
+
+              entry = dict(existing) if isinstance(existing, dict) else {}
+              entry["enabled"] = enabled
+              entry["updated_at"] = round(time.time(), 2)
+              subs[cid] = entry
+
+              with open("reminders.json", "w", encoding="utf-8") as f:
+                  json.dump(rem, f, indent=2)
+
+              subprocess.run(["git", "add", "reminders.json"], check=True)
+              diff = subprocess.run(["git", "diff", "--cached", "--quiet"])
+              if diff.returncode == 0:
+                  print("No changes to commit")
+                  sys.exit(0)
+
+              subprocess.run(["git", "commit", "-m", "Update subscriber state [skip ci]"], check=True)
+              push = subprocess.run(["git", "push", "origin", "HEAD:main"])
+              if push.returncode == 0:
+                  print("Subscriber state synced")
+                  sys.exit(0)
+
+              print(f"Push conflict on attempt {attempt}, retrying...")
+              time.sleep(2)
+
+          print("Failed to push subscriber state after 4 attempts", file=sys.stderr)
+          sys.exit(1)
+          PY

@@ -1549,17 +1549,36 @@ def run_auto_refresh(force=False, chat_id=None):
     # Save updated seen state
     save_seen(seen)
 
-    # Deliver alerts
-    if target_chat and new_alerts:
+    # Broadcast alerts to ALL active subscribers (not only owner / /refresh caller)
+    recipients = []
+    ok_sends = 0
+    if new_alerts:
+        if reminders_state is None:
+            reminders_state = load_reminders()
+        recipients = get_alert_broadcast_recipients(reminders_state, fallback_chat=target_chat)
         for alert in new_alerts:
-            if isinstance(alert, tuple) and len(alert) == 2:
-                send(alert[0], reply_markup=alert[1], chat_id=target_chat)
-            else:
-                send(alert, chat_id=target_chat)
+            for s_chat in recipients:
+                try:
+                    if isinstance(alert, tuple) and len(alert) == 2:
+                        res_id = send(alert[0], reply_markup=alert[1], chat_id=s_chat)
+                    else:
+                        res_id = send(alert, chat_id=s_chat)
+                    if res_id is not None:
+                        ok_sends += 1
+                except Exception as se:
+                    print("Error delivering alert to subscriber:", type(se).__name__)
+                if len(recipients) > 5:
+                    time.sleep(0.04)
+        print(
+            f"Auto-refresh broadcast: {len(new_alerts)} alert(s) to "
+            f"{len(recipients)} subscriber(s) (ok_sends={ok_sends})"
+        )
 
     return {
         "status": "ok",
         "alerts_count": len(new_alerts),
+        "recipients_count": len(recipients),
+        "ok_sends": ok_sends,
         "is_first_run": is_first_run,
         "stats": stats,
         "timestamp": now.isoformat()
@@ -2112,23 +2131,125 @@ def _scrub_reminders_sent_map(sent_dict: dict) -> dict:
     return cleaned
 
 
+SUBSCRIBER_SYNC_WORKFLOW = "sync_subscriber.yml"
+SUBSCRIBER_SYNC_TMP_FILE = os.path.join(tempfile.gettempdir(), "classroom_bot_synced_subs.json")
+_RE_TG_CHAT_ID = re.compile(r"^-?\d{5,20}$")
+_subscriber_sync_lock = threading.Lock()
+
+
+def _load_json_dict(path):
+    if not path or not os.path.exists(path):
+        return None
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data if isinstance(data, dict) else None
+    except Exception:
+        return None
+
+
+def _parse_extra_broadcast_chat_ids():
+    raw_parts = [
+        os.environ.get("BROADCAST_CHAT_ID", ""),
+        os.environ.get("EXTRA_CHAT_IDS", ""),
+    ]
+    out = []
+    seen_ids = set()
+    for raw in raw_parts:
+        for tok in str(raw or "").split(","):
+            cid = tok.strip()
+            if cid and _RE_TG_CHAT_ID.match(cid) and cid not in seen_ids:
+                seen_ids.add(cid)
+                out.append(cid)
+    return out
+
+
+def sync_subscriber_to_github(chat_id, enabled=True, opener=None):
+    """Persist a subscriber state change from read-only serverless runtimes (Vercel)
+    to reminders.json via the lightweight sync_subscriber.yml workflow_dispatch.
+    Never raises and never logs tokens or raw subscriber IDs."""
+    cid = str(chat_id or "").strip()
+    if not cid or not _RE_TG_CHAT_ID.match(cid):
+        return False, "invalid_chat_id"
+    token = (os.environ.get("GH_DISPATCH_TOKEN") or "").strip()
+    if not token:
+        return False, "not_configured"
+    if not (os.environ.get("VERCEL") or os.environ.get("SUBSCRIBER_SYNC_FORCE") == "1"):
+        return False, "skipped_non_serverless"
+
+    eff_enabled = bool(enabled)
+    with _subscriber_sync_lock:
+        # Check bundled reminders.json and local /tmp sync cache to avoid duplicate dispatches
+        synced_cache = _load_json_dict(SUBSCRIBER_SYNC_TMP_FILE) or {}
+        if cid in synced_cache and bool(synced_cache[cid]) == eff_enabled:
+            return False, "already_synced"
+        if cid not in synced_cache:
+            base_rem = _load_json_dict(REMINDERS_FILE) or {}
+            base_sub = (base_rem.get("subscribers") or {}).get(cid)
+            if isinstance(base_sub, dict) and bool(base_sub.get("enabled", True)) == eff_enabled:
+                return False, "already_persisted"
+
+        repo = (os.environ.get("GH_REPO") or "ahmed3ozgy123-eng/classroom-bot").strip()
+        ref = (os.environ.get("GH_REF") or "main").strip()
+        url = f"https://api.github.com/repos/{repo}/actions/workflows/{SUBSCRIBER_SYNC_WORKFLOW}/dispatches"
+        body = json.dumps({
+            "ref": ref,
+            "inputs": {
+                "chat_id": cid,
+                "enabled": "true" if eff_enabled else "false",
+            },
+        }).encode("utf-8")
+        req = urllib.request.Request(url, data=body, method="POST", headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "ClassroomBot/1.0",
+            "Content-Type": "application/json",
+        })
+        try:
+            with (opener or urllib.request.urlopen)(req, timeout=4) as resp:
+                code = getattr(resp, "status", None) or resp.getcode()
+            if code in (200, 204):
+                synced_cache[cid] = eff_enabled
+                try:
+                    with open(SUBSCRIBER_SYNC_TMP_FILE, "w", encoding="utf-8") as f:
+                        json.dump(synced_cache, f)
+                except Exception:
+                    pass
+                return True, "ok"
+            return False, f"http_{code}"
+        except urllib.error.HTTPError as e:
+            return False, f"http_{e.code}"
+        except Exception:
+            return False, "network"
+
+
 # ---------- Reminders ----------
 def load_reminders():
     rem = {"enabled": True, "subscribers": {}, "sent": {}}
-    paths = [
-        REMINDERS_FILE,
-        REMINDERS_TMP_FILE
-    ]
-    for p in paths:
-        if os.path.exists(p):
-            try:
-                with open(p, "r", encoding="utf-8") as f:
-                    data = json.load(f)
-                    if isinstance(data, dict):
-                        rem.update(data)
-                        break
-            except Exception as e:
-                print(f"reminders load error from {p}:", e)
+    base_data = _load_json_dict(REMINDERS_FILE)
+    tmp_data = _load_json_dict(REMINDERS_TMP_FILE)
+
+    if base_data and tmp_data:
+        try:
+            use_tmp_overlay = os.path.getmtime(REMINDERS_TMP_FILE) >= os.path.getmtime(REMINDERS_FILE)
+        except OSError:
+            use_tmp_overlay = False
+        if use_tmp_overlay:
+            merged_subs = {}
+            if isinstance(base_data.get("subscribers"), dict):
+                merged_subs.update(base_data["subscribers"])
+            if isinstance(tmp_data.get("subscribers"), dict):
+                merged_subs.update(tmp_data["subscribers"])
+            rem.update(base_data)
+            rem.update(tmp_data)
+            rem["subscribers"] = merged_subs
+        else:
+            rem.update(base_data)
+    elif base_data:
+        rem.update(base_data)
+    elif tmp_data:
+        rem.update(tmp_data)
 
     if not isinstance(rem.get("subscribers"), dict):
         rem["subscribers"] = {}
@@ -2167,7 +2288,7 @@ def save_reminders(rem):
         try:
             with open(REMINDERS_FILE, "w", encoding="utf-8") as f:
                 json.dump(rem, f, indent=2)
-                return
+                return True
         except OSError:
             pass
         try:
@@ -2175,6 +2296,7 @@ def save_reminders(rem):
                 json.dump(rem, f, indent=2)
         except Exception as e:
             print("save_reminders error:", e)
+        return False
 
 
 def register_reminder_subscriber(chat_id, user_id=None, enabled=None):
@@ -2189,7 +2311,10 @@ def register_reminder_subscriber(chat_id, user_id=None, enabled=None):
     elif "enabled" not in sub:
         sub["enabled"] = True
     sub["last_seen"] = time.time()
-    save_reminders(rem)
+    eff_enabled = bool(sub["enabled"])
+    wrote_main = save_reminders(rem)
+    if (not wrote_main) or os.environ.get("VERCEL") or os.environ.get("SUBSCRIBER_SYNC_FORCE") == "1":
+        sync_subscriber_to_github(cid, enabled=eff_enabled)
 
 
 def is_user_reminders_enabled(chat_id):
@@ -2213,7 +2338,9 @@ def set_user_reminders_enabled(chat_id, enabled: bool):
     sub = subs.setdefault(cid, {})
     sub["enabled"] = bool(enabled)
     sub["updated_at"] = time.time()
-    save_reminders(rem)
+    wrote_main = save_reminders(rem)
+    if (not wrote_main) or os.environ.get("VERCEL") or os.environ.get("SUBSCRIBER_SYNC_FORCE") == "1":
+        sync_subscriber_to_github(cid, enabled=bool(enabled))
 
 
 def get_active_reminder_subscribers(rem_state):
@@ -2232,6 +2359,29 @@ def get_active_reminder_subscribers(rem_state):
                 if cid_str not in active:
                     active.append(cid_str)
     return sorted(list(set(active)))
+
+
+def get_alert_broadcast_recipients(rem_state=None, fallback_chat=None):
+    """Returns deduplicated active recipients for Classroom/Drive/Calendar/Gmail alerts.
+    Respects global kill-switch and per-user opt-out; also includes optional
+    BROADCAST_CHAT_ID / EXTRA_CHAT_IDS env vars if configured."""
+    if rem_state is None:
+        rem_state = load_reminders()
+    if not rem_state.get("enabled", True):
+        return []
+    subs = rem_state.get("subscribers") or {}
+    active = set(get_active_reminder_subscribers(rem_state))
+    for extra_cid in _parse_extra_broadcast_chat_ids():
+        sub_info = subs.get(extra_cid)
+        if not isinstance(sub_info, dict) or sub_info.get("enabled", True):
+            active.add(extra_cid)
+    if not active and fallback_chat:
+        fb = str(fallback_chat).strip()
+        if fb:
+            sub_info = subs.get(fb)
+            if not isinstance(sub_info, dict) or sub_info.get("enabled", True):
+                active.add(fb)
+    return sorted(active)
 
 
 def format_reminder(item, window, hours_left, lang="en"):
