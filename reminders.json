@@ -8,8 +8,14 @@
   "sent": {
     "cal:039ccebca3e4b9b9": {
       "deadline": "2026-12-23T00:00:00+02:00",
-      "windows": [],
-      "sent_to": {}
+      "windows": [
+        "24h"
+      ],
+      "sent_to": {
+        "1859351476": [
+          "24h"
+        ]
+      }
     },
     "cal:67b483fbf4a392c8": {
       "deadline": "2026-12-30T00:00:00+02:00",
