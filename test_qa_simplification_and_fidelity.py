@@ -325,7 +325,8 @@ class TestQASimplificationAndFidelity(unittest.TestCase):
 
         # 5. Callback routing handles lec_p and olive_p safely (including bad page strings)
         with patch.object(check, "show_lecture_menu") as mock_lec_menu, \
-             patch.object(check, "show_olive_lecture_menu") as mock_olive_menu:
+             patch.object(check, "show_olive_lecture_menu") as mock_olive_menu, \
+             patch.object(check, "register_reminder_subscriber"):
             check.dispatch_callback("lec_p:pharma2:1", chat_id="123", user_id="123")
             mock_lec_menu.assert_called_with("pharma2", page=1, message_id=None, chat_id="123", creds=None, user_id="123")
             check.dispatch_callback("lec_p:pharma2:bad", chat_id="123", user_id="123")

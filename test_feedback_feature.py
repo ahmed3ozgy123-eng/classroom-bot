@@ -61,6 +61,7 @@ class TestFeedbackFeature(unittest.TestCase):
         self.test_rem_file = os.path.join(self.test_dir.name, "test_reminders.json")
         self.orig_nav_state = check.NAV_STATE_FILE
         self.orig_rem_file = check.REMINDERS_FILE
+        self.orig_chat_id = check.CHAT_ID
         self.orig_i18n_state = _i18n.STATE_FILE
         self.orig_i18n_langs = dict(_i18n._user_languages)
         check.NAV_STATE_FILE = self.test_state_file
@@ -100,6 +101,7 @@ class TestFeedbackFeature(unittest.TestCase):
         check.edit_message_text_raw = self.orig_edit
         check.NAV_STATE_FILE = self.orig_nav_state
         check.REMINDERS_FILE = self.orig_rem_file
+        check.CHAT_ID = self.orig_chat_id
         _i18n.STATE_FILE = self.orig_i18n_state
         with _i18n._lang_lock:
             _i18n._user_languages.clear()

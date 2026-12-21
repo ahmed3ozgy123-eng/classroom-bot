@@ -2216,11 +2216,15 @@ def sync_subscriber_to_github(chat_id, enabled=True, opener=None):
                         json.dump(synced_cache, f)
                 except Exception:
                     pass
+                print("sync_subscriber_to_github: dispatched")
                 return True, "ok"
+            print(f"sync_subscriber_to_github notice: http_{code}")
             return False, f"http_{code}"
         except urllib.error.HTTPError as e:
+            print(f"sync_subscriber_to_github notice: http_{e.code}")
             return False, f"http_{e.code}"
-        except Exception:
+        except Exception as e:
+            print(f"sync_subscriber_to_github notice: network ({type(e).__name__})")
             return False, "network"
 
 
