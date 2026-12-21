@@ -312,6 +312,70 @@ class TestBroadcastAlerts(unittest.TestCase):
             h.do_POST()
             mock_refresh.assert_not_called()
 
+    def test_09_owner_stats_command_counts_and_blocks_non_owner(self):
+        now_ts = time.time()
+        with open(self.rem_file, "w", encoding="utf-8") as f:
+            json.dump({
+                "enabled": True,
+                "subscribers": {
+                    "100001": {"enabled": True, "last_seen": now_ts - 600},
+                    "200002": {"enabled": True, "last_seen": now_ts - 3 * 86400},
+                    "300003": {"enabled": False, "updated_at": now_ts - 100},
+                },
+                "sent": {},
+            }, f)
+
+        # Non-owner is blocked
+        with patch.object(check, "send") as mock_send:
+            check.handle_owner_stats(chat_id="200002", user_id="200002")
+            mock_send.assert_called_once()
+            self.assertIn("Unauthorized", mock_send.call_args.args[0])
+
+        # Empty CHAT_ID also denies (fail closed)
+        check.CHAT_ID = ""
+        with patch.object(check, "send") as mock_send:
+            check.handle_owner_stats(chat_id="100001", user_id="100001")
+            self.assertIn("Unauthorized", mock_send.call_args.args[0])
+
+        # Owner gets accurate aggregate counts without leaking raw subscriber IDs
+        check.CHAT_ID = "100001"
+        with patch.object(check, "send") as mock_send, \
+             patch.object(check.i18n, "has_user_set_lang", return_value=True), \
+             patch.object(check.i18n, "get_user_lang", return_value="en"), \
+             patch.object(check.user_allowance_manager, "get_premium_user_ids", return_value={"100001"}), \
+             patch.dict(os.environ, {"BROADCAST_CHAT_ID": "-100999888777", "EXTRA_CHAT_IDS": ""}, clear=False):
+            check.dispatch_command("/stats", chat_id="100001", user_id="100001")
+            msg = mock_send.call_args.args[0]
+            self.assertIn("Total recorded:</b> 3", msg)
+            self.assertIn("Alerts enabled:</b> 2", msg)
+            self.assertIn("Opted out (/reminders off):</b> 1", msg)
+            self.assertIn("Active (last 24h):</b> 2", msg)
+            self.assertIn("Active (last 7d):</b> 3", msg)
+            self.assertIn("Premium users:</b> 1", msg)
+            self.assertIn("Extra broadcast targets:</b> 1", msg)
+            self.assertNotIn("200002", msg)
+            self.assertNotIn("300003", msg)
+
+        # Remote GitHub merge on Vercel picks up newly synced users not yet bundled
+        remote_payload = {
+            "enabled": True,
+            "subscribers": {
+                "100001": {"enabled": True, "last_seen": now_ts - 600},
+                "200002": {"enabled": True, "last_seen": now_ts - 3 * 86400},
+                "300003": {"enabled": False, "updated_at": now_ts - 100},
+                "888888": {"enabled": True, "updated_at": now_ts - 30},
+            },
+        }
+        with patch.object(check, "_fetch_remote_reminders_subscribers", return_value=remote_payload), \
+             patch.object(check.i18n, "get_user_lang", return_value="ar"), \
+             patch.object(check, "send") as mock_send:
+            check.handle_owner_stats(chat_id="100001", user_id="100001")
+            msg_ar = mock_send.call_args.args[0]
+            self.assertIn("إجمالي المسجلين:</b> 4", msg_ar)
+            self.assertIn("مفعّل لهم التنبيهات:</b> 3", msg_ar)
+            self.assertIn("GitHub live + local", msg_ar)
+            self.assertNotIn("888888", msg_ar)
+
 
 if __name__ == "__main__":
     unittest.main()

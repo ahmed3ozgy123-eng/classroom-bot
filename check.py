@@ -4686,6 +4686,119 @@ def handle_owner_ai_status(chat_id=None, user_id=None):
     send(status_text, chat_id=chat_id)
 
 
+def _fetch_remote_reminders_subscribers(opener=None):
+    """Best-effort live fetch of reminders.json from GitHub on serverless runtimes
+    so /stats reflects newly synced subscribers even before the next deploy."""
+    if not (os.environ.get("VERCEL") or os.environ.get("STATS_FETCH_REMOTE") == "1"):
+        return None
+    repo = (os.environ.get("GH_REPO") or "ahmed3ozgy123-eng/classroom-bot").strip()
+    ref = (os.environ.get("GH_REF") or "main").strip()
+    url = f"https://api.github.com/repos/{repo}/contents/reminders.json?ref={ref}"
+    headers = {
+        "Accept": "application/vnd.github.raw",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "ClassroomBot/1.0",
+    }
+    token = (os.environ.get("GH_DISPATCH_TOKEN") or "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with (opener or urllib.request.urlopen)(req, timeout=3) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        if isinstance(data, dict) and isinstance(data.get("subscribers"), dict):
+            return data
+    except Exception:
+        pass
+    return None
+
+
+def handle_owner_stats(chat_id=None, user_id=None):
+    """Owner-only subscriber statistics view (aggregate counts only, no raw IDs)."""
+    uid = str(user_id or chat_id or "").strip()
+    owner_id = str(CHAT_ID or "").strip()
+    if not owner_id or uid != owner_id:
+        send("⛔ Unauthorized: This view is restricted to the bot owner.", chat_id=chat_id)
+        return
+
+    lang = i18n.get_user_lang(uid)
+    rem = load_reminders()
+    source_label = "reminders.json"
+    remote_rem = _fetch_remote_reminders_subscribers()
+    if remote_rem:
+        merged_subs = dict(remote_rem.get("subscribers") or {})
+        local_subs = rem.get("subscribers") or {}
+        for k, v in local_subs.items():
+            if k not in merged_subs:
+                merged_subs[k] = v
+            elif isinstance(v, dict) and isinstance(merged_subs.get(k), dict):
+                l_ts = max(float(v.get("updated_at") or 0), float(v.get("last_seen") or 0))
+                r_ts = max(float(merged_subs[k].get("updated_at") or 0), float(merged_subs[k].get("last_seen") or 0))
+                if l_ts > r_ts:
+                    merged_subs[k] = v
+        rem = dict(rem)
+        rem["enabled"] = bool(remote_rem.get("enabled", rem.get("enabled", True)))
+        rem["subscribers"] = merged_subs
+        source_label = "GitHub live + local"
+
+    subs = rem.get("subscribers") if isinstance(rem.get("subscribers"), dict) else {}
+    total = len(subs)
+    active_count = sum(1 for v in subs.values() if isinstance(v, dict) and v.get("enabled", True))
+    paused_count = total - active_count
+
+    now_ts = time.time()
+    seen_24h = 0
+    seen_7d = 0
+    for v in subs.values():
+        if not isinstance(v, dict):
+            continue
+        ts = max(float(v.get("last_seen") or 0), float(v.get("updated_at") or 0))
+        if ts > 0:
+            age = now_ts - ts
+            if age <= 86400:
+                seen_24h += 1
+            if age <= 7 * 86400:
+                seen_7d += 1
+
+    extra_count = len(_parse_extra_broadcast_chat_ids())
+    prem_count = len(user_allowance_manager.get_premium_user_ids())
+    global_on = bool(rem.get("enabled", True))
+
+    if lang == "ar":
+        sw_txt = "🟢 مفعّل" if global_on else "🔴 متوقف"
+        msg = (
+            "📊 <b>إحصائيات مستخدمي البوت (للمالك فقط)</b>\n"
+            "━━━━━━━━━━━━━━━━━━━━━\n"
+            f"• 👥 <b>إجمالي المسجلين:</b> {total}\n"
+            f"• ✅ <b>مفعّل لهم التنبيهات:</b> {active_count}\n"
+            f"• 🔕 <b>موقوفين (/reminders off):</b> {paused_count}\n"
+            f"• 🕒 <b>نشطين آخر 24 ساعة:</b> {seen_24h}\n"
+            f"• 📅 <b>نشطين آخر 7 أيام:</b> {seen_7d}\n"
+            f"• 👑 <b>مستخدمي البريميوم:</b> {prem_count}\n"
+            f"• 📣 <b>قنوات/معرفات بث إضافية:</b> {extra_count}\n"
+            f"• ⚡ <b>حالة البث العام:</b> {sw_txt}\n"
+            f"• 🗂 <b>المصدر:</b> <code>{source_label}</code>\n\n"
+            "ℹ️ <i>العدد يضم كل من أرسل رسالة أو ضغط زرًا بعد تفعيل المزامنة التلقائية.</i>"
+        )
+    else:
+        sw_txt = "🟢 Enabled" if global_on else "🔴 Disabled"
+        msg = (
+            "📊 <b>Bot Subscriber Stats (Owner Only)</b>\n"
+            "━━━━━━━━━━━━━━━━━━━━━\n"
+            f"• 👥 <b>Total recorded:</b> {total}\n"
+            f"• ✅ <b>Alerts enabled:</b> {active_count}\n"
+            f"• 🔕 <b>Opted out (/reminders off):</b> {paused_count}\n"
+            f"• 🕒 <b>Active (last 24h):</b> {seen_24h}\n"
+            f"• 📅 <b>Active (last 7d):</b> {seen_7d}\n"
+            f"• 👑 <b>Premium users:</b> {prem_count}\n"
+            f"• 📣 <b>Extra broadcast targets:</b> {extra_count}\n"
+            f"• ⚡ <b>Global broadcast switch:</b> {sw_txt}\n"
+            f"• 🗂 <b>Source:</b> <code>{source_label}</code>\n\n"
+            "ℹ️ <i>Counts include users who interacted after automatic subscriber sync was enabled.</i>"
+        )
+    send(msg, chat_id=chat_id)
+
+
 def handle_page_details(subj_key, file_id, ts, message_id=None, chat_id=None, user_id=None):
     import time
     import lecture_summarizer
@@ -6247,6 +6360,11 @@ def dispatch_command(raw_text, data=None, creds=None, chat_id=None, user_id=None
     # Owner-only AI status view
     if cmd_lower in ["/ai_status", "/aistatus", "ai status", "حالة الذكاء الاصطناعي", "حالة الـ ai"]:
         handle_owner_ai_status(chat_id=chat_id, user_id=uid)
+        return
+
+    # Owner-only subscriber stats view
+    if cmd_lower in ["/stats", "stats", "/users", "الاحصائيات", "الإحصائيات", "احصائيات", "إحصائيات", "عدد المستخدمين"]:
+        handle_owner_stats(chat_id=chat_id, user_id=uid)
         return
 
     if cmd_lower in ["/refresh", "refresh", "sync", "update", "check new", "تحديث", "تحديث تلقائي", "🔄 auto-refresh", "🔄 تحديث تلقائي"]:
