@@ -50,5 +50,31 @@
         "kind": "audio"
       }
     ]
+  },
+  "1zkl8GyfLIYgySWB936s6LbQK8gyhWLST": {
+    "file_id": "1zkl8GyfLIYgySWB936s6LbQK8gyhWLST",
+    "title": "Lecture 4",
+    "total_parts": 2,
+    "updated_at": 1798325151.5856278,
+    "parts": [
+      {
+        "part_num": "1",
+        "total_parts": 2,
+        "title": "Lecture 4 — Part 1 of 2",
+        "size_mb": 41.7,
+        "duration": 2698.16,
+        "tg_file_id": "CQACAgQAAxkDAAIJQWswQ5ovuFqcHaUUAAEp0e2iBAjsnQACzCMAAsh1gVGypV1ebJFPmD0E",
+        "kind": "audio"
+      },
+      {
+        "part_num": "2",
+        "total_parts": 2,
+        "title": "Lecture 4 — Part 2 of 2",
+        "size_mb": 41.7,
+        "duration": 2698.14,
+        "tg_file_id": "CQACAgQAAxkDAAIJQmswQ5_-KkikzqZBttrP3ci8_TFiAALNIwACyHWBUSMRtz0EV6YNPQQ",
+        "kind": "audio"
+      }
+    ]
   }
 }
