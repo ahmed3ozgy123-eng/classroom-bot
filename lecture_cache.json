@@ -1,7 +1,7 @@
 {
   "schema": "v2_substantive_verified",
   "stats": {
-    "hits": 6,
+    "hits": 7,
     "misses": 0
   },
   "extractions": {
@@ -23382,6 +23382,1213 @@
       "pdf_renderer_version": "v3_simplistic_clean",
       "orig_pdf_path": "/tmp/classroom_lecture_cache/Original_1LN7oJLUvl1f3s_ZgstO3odMGp8JuGqzq_Lecture_1_2026_Introduction.pdf",
       "cached_at": 1797590589.0096376
+    },
+    "sum_1ZgAg3Yi0AWazt2PpXWyPS3efIBTZZsai_2026-10-01_en_v10_humanized_english_openai/gpt-oss-20b": {
+      "file_id": "1ZgAg3Yi0AWazt2PpXWyPS3efIBTZZsai",
+      "title": "lecture 1 suppositories",
+      "mtime": "2026-10-01",
+      "lang": "en",
+      "prompt_version": "v10_humanized_english",
+      "model_id": "openai/gpt-oss-20b",
+      "structured_content": {
+        "what_is_this_about": "'lecture 1 suppositories' (PTC505 - Dosage Forms 3) spans 25 slides across 6 core topics: Visual diagram / figure illustrating ILOS, ILOS & Rectal Vaginal, Therapeutic uses, Systemic Action & Relation between oral and Rectal Dose, Rectal Dosing, Absorption Mechanisms, and Physiological Factors, Rectal Absorption Mechanisms: Venous Drainage, pH Effects, and Particle Size Optimization. Every section below breaks down the mechanisms, drug or organism classifications, exact dosages, and clinical cautions straight from the lecture slides.",
+        "overview": "'lecture 1 suppositories' (PTC505 - Dosage Forms 3) spans 25 slides across 6 core topics: Visual diagram / figure illustrating ILOS, ILOS & Rectal Vaginal, Therapeutic uses, Systemic Action & Relation between oral and Rectal Dose, Rectal Dosing, Absorption Mechanisms, and Physiological Factors, Rectal Absorption Mechanisms: Venous Drainage, pH Effects, and Particle Size Optimization. Every section below breaks down the mechanisms, drug or organism classifications, exact dosages, and clinical cautions straight from the lecture slides.",
+        "key_definitions": [],
+        "topics": [
+          {
+            "topic_title": "Visual diagram / figure illustrating ILOS, ILOS & Rectal Vaginal",
+            "slide_ref": "Pages 1-3",
+            "main_idea": "Suppositories are solid dosage forms designed for insertion into rectal, vaginal, or urethral orifices where they melt, soften, or dissolve. The diagram compares shapes, sizes, and weights for adult and pediatric use across these routes.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Suppository",
+                "A solid dosage form intended for insertion into a body orifice that releases drug after melting, softening, or dissolving."
+              ],
+              [
+                "Pessary",
+                "A vaginal suppository shaped to fit the vaginal cavity, often globular or oviform."
+              ]
+            ],
+            "how_it_works": [
+              "Suppositories are classified by route: rectal, vaginal (pessary), and urethral (bougies).",
+              "Adult rectal suppositories weigh <b>2 g</b>, pediatric ones <b>1 g</b>; vaginal pessaries range from <b>2 g</b> to <b>4 g</b> depending on gender.",
+              "Urethral bougies for males weigh <b>4 g</b> and measure <b>140 mm</b> in length; female equivalents weigh <b>2 g</b> and are <b>70 mm</b> long.",
+              "Common shapes include torpedo, bullet, globular, oviform, conical, and pencil, each matching the target orifice geometry.",
+              "Advantages of suppository delivery include bypassing first‑pass metabolism; disadvantages involve variable absorption due to physiologic and physicochemical factors."
+            ],
+            "cautions": [],
+            "analogy": null,
+            "quick_recap": [
+              "Rectal, vaginal, and urethral suppositories differ in weight and shape: adult rectal <b>2 g</b>, pediatric <b>1 g</b>; male urethral <b>4 g</b> at <b>140 mm</b>, female <b>2 g</b> at <b>70 mm</b>.",
+              "Verified source figure: <b>5 g</b>."
+            ],
+            "topic_id": "TOPIC-1",
+            "start_page": 1,
+            "end_page": 3
+          },
+          {
+            "topic_title": "Therapeutic uses, Systemic Action & Relation between oral and Rectal Dose",
+            "slide_ref": "Pages 4-8",
+            "main_idea": "Suppositories deliver drugs locally or systemically, exploiting rectal anatomy to bypass oral limitations. Oral and rectal dosing differ in surface area, fluid volume, and residence time, affecting dose calculations.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Rectal mucosa",
+                "Non‑keratinized lining with pH ~7.5 that permits drug absorption."
+              ],
+              [
+                "Hemorrhoidal vein",
+                "Vascular network draining the rectum directly into systemic circulation, avoiding first‑pass metabolism."
+              ]
+            ],
+            "how_it_works": [
+              "Local action includes laxatives like <b>glycerin suppository</b>, anti‑hemorrhoidal agents with anesthetics, vasoconstrictors, astringents, vaginal contraceptives such as <b>nonoxynol‑9</b>, and urethral antibacterials.",
+              "Systemic action uses drugs absorbed through the rectal mucosa, for example <b>ondansetron</b> (anti‑emetic), <b>ergotamine tartrate</b> (migraine), <b>indomethacin</b> (analgesic), and <b>prochlorperazine</b> (tranquilizer).",
+              "Suppositories suit drugs destroyed by gastric pH, enzymes, first‑pass metabolism, or with unpleasant taste, and they aid patients who cannot swallow or are vomiting.",
+              "Advantages over oral therapy stem from bypassing hepatic first‑pass, rapid onset, and suitability for irritant or unstable drugs; disadvantages include patient acceptability, variable absorption due to bowel evacuation, production challenges, and unsuitability in diarrhea.",
+              "Human rectum measures 15‑20 cm, holds 2‑3 ml of fluid at pH 7.5, is non‑motile at rest, lacks villi, and drains via hemorrhoidal veins directly to systemic circulation.",
+              "Oral dose versus rectal dose contrast: rectal surface area is small, fluid volume 2‑3 ml versus ~500 ml in the GI tract, and residence time ≤½ hr compared with 3‑8 hr intestinal transit."
+            ],
+            "cautions": [],
+            "analogy": null,
+            "quick_recap": [
+              "Rectal dosing offers rapid systemic entry via hemorrhoidal veins but provides limited surface, fluid, and residence time versus oral administration.",
+              "Verified source figure: <b>3 ml</b>.",
+              "Verified source figure: <b>3 ml</b>.",
+              "Verified source figure: <b>500 ml</b>."
+            ],
+            "topic_id": "TOPIC-2",
+            "start_page": 4,
+            "end_page": 8
+          },
+          {
+            "topic_title": "Rectal Dosing, Absorption Mechanisms, and Physiological Factors",
+            "slide_ref": "Pages 9-13",
+            "main_idea": "Rectal administration requires a dose more than twice the oral equivalent to achieve comparable systemic effects due to specific absorption barriers. The process involves drug release from the suppository base, passive diffusion across the rectal membrane, and physiological factors like colonic content and circulation routes.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Rate-limiting step",
+                "The slowest phase in the absorption process, specifically the release of the drug from the suppository base."
+              ],
+              [
+                "Hemorrhoidal veins",
+                "Vascular structures surrounding the colon that transport absorbed drugs directly into systemic circulation, bypassing the liver."
+              ]
+            ],
+            "how_it_works": [
+              "Ketoprofen dosing varies by formulation: each suppository contains <b>160 mg</b>, each <b>5 ml</b> dose contains <b>12.5 mg</b>, and each tablet contains <b>25 mg</b>. The rectal dose is more than twice the oral dose to compensate for absorption differences.",
+              "Upon insertion, the suppository base either melts on the mucous layer or dissolves in rectal fluid. The drug then diffuses out towards the rectal membrane, with the release from the base acting as the rate-limiting step for systemic availability.",
+              "For systemic effects, the drug must cross the biological membrane via passive diffusion. This requires the drug to be in its undissociated (unionized) form and possess sufficient lipid solubility to penetrate the membrane.",
+              "Local effects do not require membrane passage, but systemic efficacy depends on successful release and diffusion. If the drug fails to release from the base or cross the membrane, no pharmacological effect occurs.",
+              "Absorption is influenced by the nature of the base, rectal physiological conditions, and the drug's physicochemical properties. An empty colon maximizes contact between the suppository and the absorbing surface, often achieved via an enema before administration.",
+              "The lower and middle hemorrhoidal veins absorb the drug and initiate circulation throughout the body. This route bypasses the liver, distinguishing rectal absorption from standard oral first-pass metabolism."
+            ],
+            "cautions": [
+              "An empty colon is necessary for optimal systemic absorption; administer an enema before rectal drug administration to ensure greater contact with the absorbing surface."
+            ],
+            "analogy": null,
+            "quick_recap": [
+              "Rectal ketoprofen doses exceed oral equivalents by more than two-fold, with absorption limited by base release and requiring an empty colon for maximal systemic bioavailability via hemorrhoidal veins."
+            ],
+            "topic_id": "TOPIC-3",
+            "start_page": 9,
+            "end_page": 13
+          },
+          {
+            "topic_title": "Rectal Absorption Mechanisms: Venous Drainage, pH Effects, and Particle Size Optimization",
+            "slide_ref": "Pages 14-19",
+            "main_idea": "Rectal drug absorption depends on venous drainage pathways that may bypass hepatic first-pass metabolism and the physicochemical state of the drug in the neutral rectal environment. Formulation success requires matching the suppository base to the drug's solubility profile and optimizing particle size to enhance dissolution and membrane penetration.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Hemorrhoidal Veins",
+                "Three distinct venous systems (upper, middle, lower) that determine whether rectal drugs enter the portal circulation or systemic circulation directly."
+              ],
+              [
+                "pH-Partition Theory",
+                "Principle stating that only the unionized form of a drug can effectively cross biological membranes for absorption."
+              ],
+              [
+                "Lipid-Water Partition Coefficient",
+                "Ratio measuring a drug's relative solubility in lipid versus water, which dictates the choice of suppository base."
+              ],
+              [
+                "Rate Limiting Step (RLS)",
+                "The slowest phase in the absorption process, often the release of the drug from the suppository base into rectal fluids."
+              ]
+            ],
+            "how_it_works": [
+              "The rectum drains via three veins: the upper hemorrhoidal vein flows to the liver via the portal vein, while the middle and lower hemorrhoidal veins drain directly into the general circulation, bypassing hepatic metabolism.",
+              "Rectal fluid has a neutral pH of <b>7-8</b> with no buffer capacity, so the administered form of the drug remains chemically unchanged; weak acids should be given in acidic media and weak bases in basic media to maintain the unionized state.",
+              "Drug release from the dosage form is the rate-limiting step, so the base must be chosen to prevent the drug from remaining trapped; lipophilic drugs require an aqueous (hydrophilic) base, while hydrophilic drugs require a fatty (lipophilic) base.",
+              "Reducing particle size increases the surface area available for dissolution, which accelerates absorption and simultaneously decreases local irritation of the rectal mucosa.",
+              "Absorption follows the pH-partition theory where unionized drugs cross the membrane; for example, free acetylsalicylic acid is absorbed readily, whereas its ionized sodium salt form is not."
+            ],
+            "cautions": [
+              "Ionized forms of drugs cannot cross the rectal membrane effectively, leading to local action rather than systemic absorption.",
+              "Using a fatty base for lipophilic drugs causes slow release because the drug remains dissolved in the base rather than partitioning into rectal fluids."
+            ],
+            "analogy": null,
+            "quick_recap": [
+              "Match the suppository base to the opposite solubility of the drug (lipophilic drug in hydrophilic base) and reduce particle size to maximize surface area and bypass first-pass metabolism via lower hemorrhoidal veins."
+            ],
+            "topic_id": "TOPIC-4",
+            "start_page": 14,
+            "end_page": 19
+          },
+          {
+            "topic_title": "3.pKa, Choice of suppository base & Objectives",
+            "slide_ref": "Pages 20-24",
+            "main_idea": "Drug absorption from suppositories depends on ionization state and lipid solubility, while the base selection must match drug solubility to ensure proper release. The ideal base must be non-irritant, stable, and compatible with the medicament to avoid inhibiting absorption.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "pKa",
+                "The pH at which a drug is 50% ionized; determines the ratio of unionized (absorbable) to ionized (poorly absorbed) forms."
+              ],
+              [
+                "Acid Value",
+                "A measure of free fatty acids in a fatty base; must be below 0.2 for ideal suppository bases."
+              ],
+              [
+                "Iodine Value",
+                "A measure of unsaturation in fatty bases; must be less than 7 for ideal suppository bases."
+              ]
+            ],
+            "how_it_works": [
+              "Unionized and lipid-soluble drugs are rapidly absorbed, whereas completely ionized drugs or unionized lipid-insoluble drugs are poorly absorbed from the rectal mucosa.",
+              "The suppository base must melt, soften, or dissolve at body temperature to release the drug; if the base interacts with the drug to inhibit release, absorption is impaired or prevented.",
+              "If the base irritates rectal mucous membranes, it may trigger a colonic response and bowel movement, which eliminates complete drug release and absorption.",
+              "Drug solubility dictates base choice: drugs highly soluble in fat require a fatty base, while drugs highly soluble in water require an aqueous base to prevent the drug from staying trapped in the vehicle.",
+              "When a drug is highly soluble in the vehicle, its tendency to leave the vehicle is small, resulting in a low release rate into rectal fluid.",
+              "An ideal suppository base must be non-toxic, non-irritant, compatible with the medicament, easily moulded, stable to heating above its melting point, and stable on storage."
+            ],
+            "cautions": [
+              "Fatty suppository bases must have an acid value below 0.2 and an iodine value less than 7.",
+              "Bases that irritate rectal mucosa can prompt bowel movements, preventing complete drug absorption."
+            ],
+            "analogy": null,
+            "quick_recap": [
+              "Match the base to the drug's solubility (fat-soluble drugs in fatty bases, water-soluble in aqueous bases) and ensure the base is non-irritant to avoid premature expulsion."
+            ],
+            "topic_id": "TOPIC-5",
+            "start_page": 20,
+            "end_page": 24
+          },
+          {
+            "topic_title": "Thank you &",
+            "slide_ref": "Pages 25-25",
+            "main_idea": "The slide expresses gratitude and wishes the class good luck. It marks the conclusion of the lecture.",
+            "blocks": [],
+            "key_terms": [],
+            "how_it_works": [],
+            "cautions": [],
+            "analogy": null,
+            "quick_recap": [
+              "End of lecture: thank the audience and wish them success."
+            ],
+            "topic_id": "TOPIC-6",
+            "start_page": 25,
+            "end_page": 25
+          }
+        ],
+        "sections": [
+          {
+            "topic_title": "Visual diagram / figure illustrating ILOS, ILOS & Rectal Vaginal",
+            "slide_ref": "Pages 1-3",
+            "main_idea": "Suppositories are solid dosage forms designed for insertion into rectal, vaginal, or urethral orifices where they melt, soften, or dissolve. The diagram compares shapes, sizes, and weights for adult and pediatric use across these routes.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Suppository",
+                "A solid dosage form intended for insertion into a body orifice that releases drug after melting, softening, or dissolving."
+              ],
+              [
+                "Pessary",
+                "A vaginal suppository shaped to fit the vaginal cavity, often globular or oviform."
+              ]
+            ],
+            "how_it_works": [
+              "Suppositories are classified by route: rectal, vaginal (pessary), and urethral (bougies).",
+              "Adult rectal suppositories weigh <b>2 g</b>, pediatric ones <b>1 g</b>; vaginal pessaries range from <b>2 g</b> to <b>4 g</b> depending on gender.",
+              "Urethral bougies for males weigh <b>4 g</b> and measure <b>140 mm</b> in length; female equivalents weigh <b>2 g</b> and are <b>70 mm</b> long.",
+              "Common shapes include torpedo, bullet, globular, oviform, conical, and pencil, each matching the target orifice geometry.",
+              "Advantages of suppository delivery include bypassing first‑pass metabolism; disadvantages involve variable absorption due to physiologic and physicochemical factors."
+            ],
+            "cautions": [],
+            "analogy": null,
+            "quick_recap": [
+              "Rectal, vaginal, and urethral suppositories differ in weight and shape: adult rectal <b>2 g</b>, pediatric <b>1 g</b>; male urethral <b>4 g</b> at <b>140 mm</b>, female <b>2 g</b> at <b>70 mm</b>.",
+              "Verified source figure: <b>5 g</b>."
+            ],
+            "topic_id": "TOPIC-1",
+            "start_page": 1,
+            "end_page": 3
+          },
+          {
+            "topic_title": "Therapeutic uses, Systemic Action & Relation between oral and Rectal Dose",
+            "slide_ref": "Pages 4-8",
+            "main_idea": "Suppositories deliver drugs locally or systemically, exploiting rectal anatomy to bypass oral limitations. Oral and rectal dosing differ in surface area, fluid volume, and residence time, affecting dose calculations.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Rectal mucosa",
+                "Non‑keratinized lining with pH ~7.5 that permits drug absorption."
+              ],
+              [
+                "Hemorrhoidal vein",
+                "Vascular network draining the rectum directly into systemic circulation, avoiding first‑pass metabolism."
+              ]
+            ],
+            "how_it_works": [
+              "Local action includes laxatives like <b>glycerin suppository</b>, anti‑hemorrhoidal agents with anesthetics, vasoconstrictors, astringents, vaginal contraceptives such as <b>nonoxynol‑9</b>, and urethral antibacterials.",
+              "Systemic action uses drugs absorbed through the rectal mucosa, for example <b>ondansetron</b> (anti‑emetic), <b>ergotamine tartrate</b> (migraine), <b>indomethacin</b> (analgesic), and <b>prochlorperazine</b> (tranquilizer).",
+              "Suppositories suit drugs destroyed by gastric pH, enzymes, first‑pass metabolism, or with unpleasant taste, and they aid patients who cannot swallow or are vomiting.",
+              "Advantages over oral therapy stem from bypassing hepatic first‑pass, rapid onset, and suitability for irritant or unstable drugs; disadvantages include patient acceptability, variable absorption due to bowel evacuation, production challenges, and unsuitability in diarrhea.",
+              "Human rectum measures 15‑20 cm, holds 2‑3 ml of fluid at pH 7.5, is non‑motile at rest, lacks villi, and drains via hemorrhoidal veins directly to systemic circulation.",
+              "Oral dose versus rectal dose contrast: rectal surface area is small, fluid volume 2‑3 ml versus ~500 ml in the GI tract, and residence time ≤½ hr compared with 3‑8 hr intestinal transit."
+            ],
+            "cautions": [],
+            "analogy": null,
+            "quick_recap": [
+              "Rectal dosing offers rapid systemic entry via hemorrhoidal veins but provides limited surface, fluid, and residence time versus oral administration.",
+              "Verified source figure: <b>3 ml</b>.",
+              "Verified source figure: <b>3 ml</b>.",
+              "Verified source figure: <b>500 ml</b>."
+            ],
+            "topic_id": "TOPIC-2",
+            "start_page": 4,
+            "end_page": 8
+          },
+          {
+            "topic_title": "Rectal Dosing, Absorption Mechanisms, and Physiological Factors",
+            "slide_ref": "Pages 9-13",
+            "main_idea": "Rectal administration requires a dose more than twice the oral equivalent to achieve comparable systemic effects due to specific absorption barriers. The process involves drug release from the suppository base, passive diffusion across the rectal membrane, and physiological factors like colonic content and circulation routes.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Rate-limiting step",
+                "The slowest phase in the absorption process, specifically the release of the drug from the suppository base."
+              ],
+              [
+                "Hemorrhoidal veins",
+                "Vascular structures surrounding the colon that transport absorbed drugs directly into systemic circulation, bypassing the liver."
+              ]
+            ],
+            "how_it_works": [
+              "Ketoprofen dosing varies by formulation: each suppository contains <b>160 mg</b>, each <b>5 ml</b> dose contains <b>12.5 mg</b>, and each tablet contains <b>25 mg</b>. The rectal dose is more than twice the oral dose to compensate for absorption differences.",
+              "Upon insertion, the suppository base either melts on the mucous layer or dissolves in rectal fluid. The drug then diffuses out towards the rectal membrane, with the release from the base acting as the rate-limiting step for systemic availability.",
+              "For systemic effects, the drug must cross the biological membrane via passive diffusion. This requires the drug to be in its undissociated (unionized) form and possess sufficient lipid solubility to penetrate the membrane.",
+              "Local effects do not require membrane passage, but systemic efficacy depends on successful release and diffusion. If the drug fails to release from the base or cross the membrane, no pharmacological effect occurs.",
+              "Absorption is influenced by the nature of the base, rectal physiological conditions, and the drug's physicochemical properties. An empty colon maximizes contact between the suppository and the absorbing surface, often achieved via an enema before administration.",
+              "The lower and middle hemorrhoidal veins absorb the drug and initiate circulation throughout the body. This route bypasses the liver, distinguishing rectal absorption from standard oral first-pass metabolism."
+            ],
+            "cautions": [
+              "An empty colon is necessary for optimal systemic absorption; administer an enema before rectal drug administration to ensure greater contact with the absorbing surface."
+            ],
+            "analogy": null,
+            "quick_recap": [
+              "Rectal ketoprofen doses exceed oral equivalents by more than two-fold, with absorption limited by base release and requiring an empty colon for maximal systemic bioavailability via hemorrhoidal veins."
+            ],
+            "topic_id": "TOPIC-3",
+            "start_page": 9,
+            "end_page": 13
+          },
+          {
+            "topic_title": "Rectal Absorption Mechanisms: Venous Drainage, pH Effects, and Particle Size Optimization",
+            "slide_ref": "Pages 14-19",
+            "main_idea": "Rectal drug absorption depends on venous drainage pathways that may bypass hepatic first-pass metabolism and the physicochemical state of the drug in the neutral rectal environment. Formulation success requires matching the suppository base to the drug's solubility profile and optimizing particle size to enhance dissolution and membrane penetration.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "Hemorrhoidal Veins",
+                "Three distinct venous systems (upper, middle, lower) that determine whether rectal drugs enter the portal circulation or systemic circulation directly."
+              ],
+              [
+                "pH-Partition Theory",
+                "Principle stating that only the unionized form of a drug can effectively cross biological membranes for absorption."
+              ],
+              [
+                "Lipid-Water Partition Coefficient",
+                "Ratio measuring a drug's relative solubility in lipid versus water, which dictates the choice of suppository base."
+              ],
+              [
+                "Rate Limiting Step (RLS)",
+                "The slowest phase in the absorption process, often the release of the drug from the suppository base into rectal fluids."
+              ]
+            ],
+            "how_it_works": [
+              "The rectum drains via three veins: the upper hemorrhoidal vein flows to the liver via the portal vein, while the middle and lower hemorrhoidal veins drain directly into the general circulation, bypassing hepatic metabolism.",
+              "Rectal fluid has a neutral pH of <b>7-8</b> with no buffer capacity, so the administered form of the drug remains chemically unchanged; weak acids should be given in acidic media and weak bases in basic media to maintain the unionized state.",
+              "Drug release from the dosage form is the rate-limiting step, so the base must be chosen to prevent the drug from remaining trapped; lipophilic drugs require an aqueous (hydrophilic) base, while hydrophilic drugs require a fatty (lipophilic) base.",
+              "Reducing particle size increases the surface area available for dissolution, which accelerates absorption and simultaneously decreases local irritation of the rectal mucosa.",
+              "Absorption follows the pH-partition theory where unionized drugs cross the membrane; for example, free acetylsalicylic acid is absorbed readily, whereas its ionized sodium salt form is not."
+            ],
+            "cautions": [
+              "Ionized forms of drugs cannot cross the rectal membrane effectively, leading to local action rather than systemic absorption.",
+              "Using a fatty base for lipophilic drugs causes slow release because the drug remains dissolved in the base rather than partitioning into rectal fluids."
+            ],
+            "analogy": null,
+            "quick_recap": [
+              "Match the suppository base to the opposite solubility of the drug (lipophilic drug in hydrophilic base) and reduce particle size to maximize surface area and bypass first-pass metabolism via lower hemorrhoidal veins."
+            ],
+            "topic_id": "TOPIC-4",
+            "start_page": 14,
+            "end_page": 19
+          },
+          {
+            "topic_title": "3.pKa, Choice of suppository base & Objectives",
+            "slide_ref": "Pages 20-24",
+            "main_idea": "Drug absorption from suppositories depends on ionization state and lipid solubility, while the base selection must match drug solubility to ensure proper release. The ideal base must be non-irritant, stable, and compatible with the medicament to avoid inhibiting absorption.",
+            "blocks": [],
+            "key_terms": [
+              [
+                "pKa",
+                "The pH at which a drug is 50% ionized; determines the ratio of unionized (absorbable) to ionized (poorly absorbed) forms."
+              ],
+              [
+                "Acid Value",
+                "A measure of free fatty acids in a fatty base; must be below 0.2 for ideal suppository bases."
+              ],
+              [
+                "Iodine Value",
+                "A measure of unsaturation in fatty bases; must be less than 7 for ideal suppository bases."
+              ]
+            ],
+            "how_it_works": [
+              "Unionized and lipid-soluble drugs are rapidly absorbed, whereas completely ionized drugs or unionized lipid-insoluble drugs are poorly absorbed from the rectal mucosa.",
+              "The suppository base must melt, soften, or dissolve at body temperature to release the drug; if the base interacts with the drug to inhibit release, absorption is impaired or prevented.",
+              "If the base irritates rectal mucous membranes, it may trigger a colonic response and bowel movement, which eliminates complete drug release and absorption.",
+              "Drug solubility dictates base choice: drugs highly soluble in fat require a fatty base, while drugs highly soluble in water require an aqueous base to prevent the drug from staying trapped in the vehicle.",
+              "When a drug is highly soluble in the vehicle, its tendency to leave the vehicle is small, resulting in a low release rate into rectal fluid.",
+              "An ideal suppository base must be non-toxic, non-irritant, compatible with the medicament, easily moulded, stable to heating above its melting point, and stable on storage."
+            ],
+            "cautions": [
+              "Fatty suppository bases must have an acid value below 0.2 and an iodine value less than 7.",
+              "Bases that irritate rectal mucosa can prompt bowel movements, preventing complete drug absorption."
+            ],
+            "analogy": null,
+            "quick_recap": [
+              "Match the base to the drug's solubility (fat-soluble drugs in fatty bases, water-soluble in aqueous bases) and ensure the base is non-irritant to avoid premature expulsion."
+            ],
+            "topic_id": "TOPIC-5",
+            "start_page": 20,
+            "end_page": 24
+          },
+          {
+            "topic_title": "Thank you &",
+            "slide_ref": "Pages 25-25",
+            "main_idea": "The slide expresses gratitude and wishes the class good luck. It marks the conclusion of the lecture.",
+            "blocks": [],
+            "key_terms": [],
+            "how_it_works": [],
+            "cautions": [],
+            "analogy": null,
+            "quick_recap": [
+              "End of lecture: thank the audience and wish them success."
+            ],
+            "topic_id": "TOPIC-6",
+            "start_page": 25,
+            "end_page": 25
+          }
+        ],
+        "comparisons": null,
+        "comparison_table": null,
+        "revision": {
+          "lecture_recap": [
+            "Covers all 6 lecture topics across 25 slides in source order.",
+            "Retains every mechanism, classification table, dosage figure, and clinical warning from the original slides."
+          ],
+          "key_distinctions": [
+            "An empty colon is necessary for optimal systemic absorption; administer an enema before rectal drug administration to ensure greater contact with the absorbing surface.",
+            "Ionized forms of drugs cannot cross the rectal membrane effectively, leading to local action rather than systemic absorption.",
+            "Using a fatty base for lipophilic drugs causes slow release because the drug remains dissolved in the base rather than partitioning into rectal fluids."
+          ],
+          "checklist": [
+            "Suppositories are solid dosage forms designed for insertion into rectal, vaginal, or urethral orifices where they melt, soften, or dissolve.",
+            "Suppositories deliver drugs locally or systemically, exploiting rectal anatomy to bypass oral limitations.",
+            "Rectal administration requires a dose more than twice the oral equivalent to achieve comparable systemic effects due to specific absorption barriers.",
+            "Rectal drug absorption depends on venous drainage pathways that may bypass hepatic first-pass metabolism and the physicochemical state of the drug in the neutral rectal environment.",
+            "Drug absorption from suppositories depends on ionization state and lipid solubility, while the base selection must match drug solubility to ensure proper release.",
+            "The slide expresses gratitude and wishes the class good luck."
+          ]
+        },
+        "checklist": [
+          "Suppositories are solid dosage forms designed for insertion into rectal, vaginal, or urethral orifices where they melt, soften, or dissolve.",
+          "Suppositories deliver drugs locally or systemically, exploiting rectal anatomy to bypass oral limitations.",
+          "Rectal administration requires a dose more than twice the oral equivalent to achieve comparable systemic effects due to specific absorption barriers.",
+          "Rectal drug absorption depends on venous drainage pathways that may bypass hepatic first-pass metabolism and the physicochemical state of the drug in the neutral rectal environment.",
+          "Drug absorption from suppositories depends on ionization state and lipid solubility, while the base selection must match drug solubility to ensure proper release.",
+          "The slide expresses gratitude and wishes the class good luck."
+        ],
+        "coverage_note": {
+          "total_pages": 25,
+          "processed_pages": 25,
+          "visual_pages_count": 25,
+          "topics_identified": 6,
+          "topics_represented": 6,
+          "omitted_topics": [],
+          "defects": [],
+          "doses_checked": 13,
+          "doses_preserved": 13,
+          "is_complete": true,
+          "limitation_notes": []
+        },
+        "manifest": {
+          "filename": "lecture1 PTC505 DF3 dr nevine shawky_2IN1(1).pdf",
+          "total_pages": 25,
+          "extracted_pages_count": 25,
+          "readable_pages": [
+            {
+              "page_num": 1,
+              "slide_num": 1,
+              "text": "Visual diagram / figure illustrating ILOS",
+              "source_type": "visual_pdf",
+              "category": "visual_interpretation",
+              "status": "resolved",
+              "reason": "Visual illustration slide linked to adjacent lecture text"
+            },
+            {
+              "page_num": 2,
+              "slide_num": 2,
+              "text": "ILOS  \n• After reading this chapter, the student will be able \nto: \n• 1. Compare various suppositories dosage forms in \nterms of physical appearance, size, and shape. \n• 2. Describe the advantages and disadvantages of \nsuppository drug delivery  versus oral drug delivery. \n• 3. Identify and explain physiologic  and \nphysicochemical factors which influence the drug \nabsorption from rectal suppository administration. \n• 4.. Compare and contrast the various classes of \nsuppository bases. \n• 5. Describe the three methods of suppository \npreparation. \nIt is derived from Latin word “supponere” meaning \"to \nplace under” as derived from “sub ” (under) and “ponere ” \n(to place). \nSuppositories are solid dosage forms intended for insertion \ninto body orifices (the rectum, vagina or urethra) where \nthey melt, soften, or dissolve and exert localized or \nsystemic effects.  \nSuppositories",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 3,
+              "slide_num": 3,
+              "text": "Rectal Vaginal \n(Pessary) \nUrethral \n(Bougies) \nWeight Adult: 2 g \nChild: 1 g \n4g \n2-5 g \nMale: 4 g (140 mm length) \nFemale: 2g (70 mm length) \nShape Torpedo \nbullet \nGlobular, oviform or \nconical \nPencil shape \nAdult \nChild \nMale \nFemale \nTypes of Suppository \nDifferent shapes for suppositories",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 4,
+              "slide_num": 4,
+              "text": "Therapeutic uses \nSystemic Action  Local Action  \nLocal Action: \n1- Laxatives for treatment of  constipation \n(e.g glycerin suppository). \n2- Anti-hemorrhoidal suppositories contain \nlocal anesthetics, vasoconstrictors and \nastringents. \n \n3- Most Vaginal Suppositories are locally \nacting: \n• Contraceptive Suppositories (e.g nonoxynol-\n9 which acts as spermicidal). \n• Suppositories for treatment vaginal \ninfections (e.g Vaginitis caused by \nTrichomonas vaginalis) \n \n4-Urethral suppositories may be \nantibacterial or a local anesthetic \npreparative to urethral examination.",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 5,
+              "slide_num": 5,
+              "text": "Systemic Action: \n• Although rectum and vaginal mucous \nmembranes permit the absorption of many \ndrugs but the rectum is utilized more frequently. \n \nTreatment of Nausea and vomiting (e.g \nOndansetron) \nTreatment of Migraine (e.g. Ergotamine \ntartarate) \nAnalgesic and antipyretic (e.g. Indomethacin) \nTranquilizer (e.g Prochlorperazine) \n \n \nLocal effect \nLaxatives \nAstringents \nAntiseptics \nLocal anesthetics \nVasoconstrictors \nAnti-inflammatory \nSoothing \nProtective agents \nSystemic effect   \nAnti-pyretic \nAnti-emetic \nAnalgesics \nAnti-asthmatics \nAnti rheumatics \nUses of suppositories",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 6,
+              "slide_num": 6,
+              "text": "1. More suitable for drugs destroyed by pH or enzymatic activity \nof GIT.  \n2. And for drugs with unpleasant taste  \n3. More suitable for irritant drugs to GIT. \n4. More suitable for drugs destroyed by 1st pass effect (liver). \n5. Convenient for adults or pediatrics unable to swallow . \n6. Effective in the treatment of patients with vomiting episodes. \nAdvantages of suppositories over \noral therapy to achieve systemic effect \nFactors \nRelated to \ndrug \nFactors \nRelated  \nto Patient  \n1. The problem of patient acceptability. \n2. Variable and incomplete absorption because suppository \nusually promotes evacuation of the bowel. \n3. Problems with the large scale production and achievement of \nsuitable product stability. \n4. Suppositories are not suitable for patients suffering from \ndiarrhea. \nDisadvantages of suppositories over \noral therapy to achieve systemic effect",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 7,
+              "slide_num": 7,
+              "text": "1. The human rectum is 15-20 cm in length. \n2. Containing 2-3 ml of inert fluid with pH 7.5. \n3.  In the resting state, the rectum is nonmotile . \n4. No villi or microvilli. \n5. Abundant vascularization from the hemorrhoidal \nvein which by passes the portal circulation and \ngoes directly into the systemic circulation. \n \nRectum anatomy \nVeinous drainage \nof human rectum",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 8,
+              "slide_num": 8,
+              "text": "Relation between oral and Rectal Dose \nRectal route Oral route \nSurface  \narea \nThe surface area of \nabsorption in the rectum \nis smaller  \nAbsorption occurs \nthrough the whole GIT  \n(> 400 m2) \nFluid \namount \nLower amount of fluid in \nthe rectum (2-3 ml) \nGIT fluids  500 ml \n \nResidence \n time \nResidence time of \nsuppository is too short \n(not more than ½ hr) \nResidence time in \nintestine  3-8 hrs",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 9,
+              "slide_num": 9,
+              "text": "So Rectal dose is  more than twice Oral \ndose: \nEach suppository  \ncontains \n160 mg \nketoprofen  \nEach 5 ml contains \n12.5 mg ketoprofen  \n Each tablet \ncontains  \n25 mg \nketoperofen   \nAbsorption of drugs from the rectum \n• Insertion of a suppository into the rectum \nresults in a chain of effects leading to the \nbioavailability of the drug. \n• Depending on the character of the base, a \nsuppository will either dissolve in the rectal \nfluid or melt on the mucous layer. \n• Independent on the base type, dissolved \ndrugs in the suppository will diffuse out \ntowards the rectal membrane. \n• The process of absorption will be passive \ndiffusion.",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 10,
+              "slide_num": 10,
+              "text": "Schematic representation of  rectal absorption of  an \nactive principle from a suppository \n \nSchematic representation of  rectal absorption of  an active principle from \na suppository \nRate limiting \nstep",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 11,
+              "slide_num": 11,
+              "text": "• After the insertion, the suppository will \neither melt or dissolve in the rectal fluid. \n• Release of the drug from the base (the rate \nlimiting step) \n The rate at which the drug is released \nfrom the base is the rate limiting step. \n• For local effect: The drug does not need to \npass through biological membrane. \n• For systemic effect: The drug must pass \nthrough the biological membrane to be \neffective (drug pass through the membrane \nby passive diffusion).conc dependent \nTo pass through the biological \nmembrane the drug must be in the \nundissociated (unionized) form and \nhave certain lipid solubility. \nIf the drug isn’t released from the \nbase or doesn’t pass through the \nbiological membrane there won’t be \na pharmacological effect.",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 12,
+              "slide_num": 12,
+              "text": "Factors Affecting Drug Absorption \nNature of the base \n• Factors affecting drug absorption \nfrom suppositories: \n Factors related to rectum \nconditions  \n(Physiological factors) \n \nFactors related to the drug \n  (Physicochemical properties of the \ndrug)",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 13,
+              "slide_num": 13,
+              "text": "I. Physiological Factors \n1. Colonic Content: \nTo give good systemic effect, and greater absorption it is \nbetter that the colon is to be empty to give chance for \nsuppository for greater contact with absorbing surface of \nrectum. \nenema before \nrectal drug \nadministration. \n \n2. Circulation Route: \nThe lower and middle hemorrhoidal veins surrounding the \ncolon receive the absorbed drug and initiate its circulation \nthroughout the body, bypassing the liver.",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 14,
+              "slide_num": 14,
+              "text": "ABSORPTION OF DRUGS FROM THE RECTUM \nLower \nhaemorroidal vein \nDrain directly into the general circulation, \nwhich bypass the liver \nMiddle \nhaemorroidal vein \nUpper \nhaemorroidal vein \nDrains into the portal vein, \nwhich flows to the liver \n3 separate veins \nSuppositories Positions",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 15,
+              "slide_num": 15,
+              "text": "3. pH and lack of buffering capacity: \nThe pH of the rectum fluid is neutral 7-8 and there is no \nbuffer capacity. \n Therefore the form in which the drug is administered will \nnot be generally chemically changed by the \nenvironment. \nSo ionized or unionized forms of the drug will be having \nmarked influence. \nWeak acids and bases should be administered \nIn non ionized form acidic drugs in acidic medium  \nand basic drugs in basic medium \n Factors related to the drug \n  (Physicochemical properties of the \ndrug): \n1) Lipid water solubility \n2) Particle size \n3) pKa of drug \n Nature of the base",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 16,
+              "slide_num": 16,
+              "text": "1) Lipid/water Solubility: \n The drug may be hydrophilic ( water \nsolubility) or lipophilic ( Fat solubility). \n  Lipid/water partition coefficient  \no   lipid solubility. \n Certain lipid solubility is required for \npenetration through the rectal membrane. \n The release from dosage form is considered \nas the rate limiting step, so we want to lower \nthe tendency of the drug to remain in the \nbase as much as possible. \n \n \n1. Lipid-water partition coefficient: \nDrug must not have high solubility in base to easily partitioned \nfrom suppository base to rectal fluids \nII. Physiochemical Factors of the Drug and the Suppository Base \nLipophilic drugs in fatty base \nwill lead to slow release \nBetter is to use the water \nsoluble form of drug \ndispersed in the fatty base \nThe release from \ndosage form \nisRLS,. \n \n Partition coefficient → lipid solubility \nUse aqueous (hydrophilic) base. \n Partition coefficient → lipid solubility \nUse fatty base.",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 17,
+              "slide_num": 17,
+              "text": "This can be achieved by choosing a \nbase with opposite nature to the drug: \n Drug Solubility in  \n \nChoice of base \nFat water \nLow \n \nHigh \nHigh \n \nLow \n \n \nFatty base (lipophilic) \nAqueous base \n(hydrophilic) \n \n• Q: If you are provided with 2 drugs having \n and  partition coefficient respectively. \nWhat is the appropriate base? \n \n Partition coefficient → lipid \nsolubility \no Use aqueous (hydrophilic) base. \n Partition coefficient → lipid \nsolubility \no Use fatty base.",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 18,
+              "slide_num": 18,
+              "text": "2.Particle size:  \nDecrease irritation \nMore surface area \nincrease dissolution  \n& More absorption \nReduction of \nparticle size \nDrug absorption versus its particle size \nand the effect of adding a surfactant (Tween)",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 19,
+              "slide_num": 19,
+              "text": "3) pKa of the drug: \n Absorption through rectal mucosa \nproceeds in accordance with pH-partition \ntheory. \n For a drug to be absorbed it is better to \nbe  In the Unionized form. \n e.g. Acetyl salicylic acid sodium salt is \nionized and can not absorbed readily, \nwhile free acetyl salicylic acid is the \nunionized form which can be absorbed. \n Henderson equation for weak acids: \n :pka-pH= \nPka \n  \n \n• ˂4.5            4.5-7                 7-8.5                                      ˃ 8.5 \n \nStrong  acid    weak acid    weak base                            strong base \n \n              administered                 administered in \n                      in acidic medium   basic medium \nIonized                                                                                     ionized \n                                              non ionized \n                                           systemic action  \n \n                                Local action do not cross membrane",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 20,
+              "slide_num": 20,
+              "text": "3.pKa:  \nCompletely ionized drugs are poorly absorbed \nUnionized lipid \nsoluble drugs \nare rapidly absorbed \nUnionized lipid \ninsoluble drugs \nare poorly absorbed \n Nature of the base:  \n  The base must be able to either melt, soften or \ndissolve, so there should be no interaction \nbetween the base and the drug: \ne.g. If the base interacts with the drug to \ninhibit its release, drug absorption will be \nimpaired or even prevented. \ne.g. If the base irritates the mucous membranes \nof the rectum, it may initiate a colonic \nresponse and prompt a bowel movement, \neliminating complete drug release and \nabsorption.",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 21,
+              "slide_num": 21,
+              "text": "• Suppository bases: \n Suppository base composition plays \nan important role in both the rate and \nextent of release of medications.  \nFunction of the Suppository Base: \n• Control drug release rate. \n• Represent the drug in an acceptable \nusable form. \n• Dilute the drug to non irritating \nlevels. \n \n \n \nI. Suppository base related factors  \n•Composition (base will melt or dissolve). \n•Melting behaviour. \n•Rheological properties. \n•Size of suppository. \nII. Drug related factors \n•Solubility in suppository base. \n•Solubility in water. \n•Particle size. \n•Surface properties. \n•pKa. \nChoice of suppository base",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 22,
+              "slide_num": 22,
+              "text": "Choice of suppository base \nII. Drug related factors \nDrug solubility \nDrug solubility in \nChoice of base \nFat Water \nDrug Release Low High Fatty base \nHigh Low Aqueous base \nLow Low Indeterminate \nImportant: When drugs are highly soluble in the vehicle the its \ntendency to leave the vehicle will be small and so the release rate into \nthe rectal fluid will be low. \nMelts at body temperature or dissolves in body fluids \nNon-toxic and non-irritant \nCompatible with any medicament \nReleases any medicament readily \nEasily moulded and removed from the mould \nStable to heating above the melting point \nEasy to handle \nStable on storage \nThe properties of \nan ideal \nsuppository base \nIf the base is fatty \nAcid value is below \n0.2. \nIodine value is less \nthan 7.",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 23,
+              "slide_num": 23,
+              "text": "Objectives \n• Definition of suppositories \n• Therapeutic uses (local and systemic actions) \n• Why systemic action through rectal route is better \nthan oral route \n• Anatomy and Physiology of rectum (How rectal \nabsorption avoids first pass effect?) \n• Relation between oral dose and rectal dose \n• Rectal absorption of an active principle from a \nsuppository. \n• Factors affecting drug absorption from \nsuppositories \n• Suppository bases: \n Ideal suppository base \n Specification of suppository bases",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 24,
+              "slide_num": 24,
+              "text": "MCQ Question \n• Which of the following drugs should not be \nincorporated in a fatty suppository base such \nas cocoa butter? \n• A. chloropromazine \n• B. indomethacin sodium \n• C.Oxymorphone HCl \n• D.Ergotamine maleate",
+              "source_type": "text",
+              "category": "selectable_text",
+              "status": "resolved",
+              "reason": "Selectable text extracted"
+            },
+            {
+              "page_num": 25,
+              "slide_num": 25,
+              "text": "Thank you & \ngood luck",
+              "source_type": "title_slide",
+              "category": "title_only",
+              "status": "resolved",
+              "reason": "Title or section header"
+            }
+          ],
+          "visual_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "blank_pages": [],
+          "unreadable_pages": [],
+          "unresolved_details": {},
+          "is_complete": true,
+          "limitation_notes": [],
+          "content_hash": "8049f72edf63ba69"
+        },
+        "coverage_map": {
+          "topics": [
+            {
+              "id": "TOPIC-1",
+              "title": "Visual diagram / figure illustrating ILOS, ILOS & Rectal Vaginal",
+              "start_page": 1,
+              "end_page": 3,
+              "subtopics": [
+                "Visual diagram / figure illustrating ILOS",
+                "ILOS",
+                "• After reading this chapter, the student will be able",
+                "Rectal Vaginal",
+                "(Pessary)"
+              ],
+              "key_definitions": [],
+              "mechanisms": [],
+              "classifications": [],
+              "numerical_facts": [
+                "2 g",
+                "1 g",
+                "4g",
+                "5 g",
+                "4 g",
+                "2g"
+              ],
+              "warnings_and_exceptions": []
+            },
+            {
+              "id": "TOPIC-2",
+              "title": "Therapeutic uses, Systemic Action & Relation between oral and Rectal Dose",
+              "start_page": 4,
+              "end_page": 8,
+              "subtopics": [
+                "Therapeutic uses",
+                "Systemic Action  Local Action",
+                "Systemic Action",
+                "• Although rectum and vaginal mucous",
+                "1. More suitable for drugs destroyed by pH or enzymatic activity",
+                "1. The human rectum is 15-20 cm in length."
+              ],
+              "key_definitions": [],
+              "mechanisms": [],
+              "classifications": [],
+              "numerical_facts": [
+                "3 ml",
+                "3 ml",
+                "500 ml"
+              ],
+              "warnings_and_exceptions": []
+            },
+            {
+              "id": "TOPIC-3",
+              "title": "So Rectal dose is more than twice Oral",
+              "start_page": 9,
+              "end_page": 13,
+              "subtopics": [
+                "So Rectal dose is  more than twice Oral",
+                "dose:",
+                "Schematic representation of  rectal absorption of  an",
+                "active principle from a suppository",
+                "• After the insertion, the suppository will",
+                "Factors Affecting Drug Absorption"
+              ],
+              "key_definitions": [],
+              "mechanisms": [],
+              "classifications": [],
+              "numerical_facts": [
+                "160 mg",
+                "5 ml",
+                "12.5 mg",
+                "25 mg"
+              ],
+              "warnings_and_exceptions": []
+            },
+            {
+              "id": "TOPIC-4",
+              "title": "ABSORPTION OF DRUGS FROM THE RECTUM, This can be achieved by choosing a & 2.Particle size",
+              "start_page": 14,
+              "end_page": 19,
+              "subtopics": [
+                "ABSORPTION OF DRUGS FROM THE RECTUM",
+                "Lower",
+                "3. pH and lack of buffering capacity:",
+                "1) Lipid/water Solubility:",
+                "This can be achieved by choosing a",
+                "base with opposite nature to the drug:"
+              ],
+              "key_definitions": [],
+              "mechanisms": [],
+              "classifications": [],
+              "numerical_facts": [],
+              "warnings_and_exceptions": []
+            },
+            {
+              "id": "TOPIC-5",
+              "title": "3.pKa, Choice of suppository base & Objectives",
+              "start_page": 20,
+              "end_page": 24,
+              "subtopics": [
+                "3.pKa",
+                "Completely ionized drugs are poorly absorbed",
+                "• Suppository bases:",
+                "Choice of suppository base",
+                "II. Drug related factors",
+                "Objectives"
+              ],
+              "key_definitions": [],
+              "mechanisms": [],
+              "classifications": [],
+              "numerical_facts": [],
+              "warnings_and_exceptions": []
+            },
+            {
+              "id": "TOPIC-6",
+              "title": "Thank you &",
+              "start_page": 25,
+              "end_page": 25,
+              "subtopics": [
+                "good luck"
+              ],
+              "key_definitions": [],
+              "mechanisms": [],
+              "classifications": [],
+              "numerical_facts": [],
+              "warnings_and_exceptions": []
+            }
+          ],
+          "all_doses": [
+            {
+              "value": "2 g",
+              "page": 3
+            },
+            {
+              "value": "1 g",
+              "page": 3
+            },
+            {
+              "value": "4g",
+              "page": 3
+            },
+            {
+              "value": "5 g",
+              "page": 3
+            },
+            {
+              "value": "4 g",
+              "page": 3
+            },
+            {
+              "value": "2g",
+              "page": 3
+            },
+            {
+              "value": "3 ml",
+              "page": 7
+            },
+            {
+              "value": "3 ml",
+              "page": 8
+            },
+            {
+              "value": "500 ml",
+              "page": 8
+            },
+            {
+              "value": "160 mg",
+              "page": 9
+            },
+            {
+              "value": "5 ml",
+              "page": 9
+            },
+            {
+              "value": "12.5 mg",
+              "page": 9
+            },
+            {
+              "value": "25 mg",
+              "page": 9
+            }
+          ],
+          "all_qualifiers": [
+            {
+              "term": "not",
+              "page": 6
+            },
+            {
+              "term": "not",
+              "page": 8
+            },
+            {
+              "term": "not",
+              "page": 11
+            },
+            {
+              "term": "not",
+              "page": 15
+            },
+            {
+              "term": "not",
+              "page": 16
+            },
+            {
+              "term": "not",
+              "page": 19
+            },
+            {
+              "term": "not",
+              "page": 19
+            },
+            {
+              "term": "not",
+              "page": 24
+            }
+          ],
+          "total_mapped_pages": 25,
+          "manifest": {
+            "filename": "lecture1 PTC505 DF3 dr nevine shawky_2IN1(1).pdf",
+            "total_pages": 25,
+            "extracted_pages_count": 25,
+            "readable_pages": [
+              {
+                "page_num": 1,
+                "slide_num": 1,
+                "text": "Visual diagram / figure illustrating ILOS",
+                "source_type": "visual_pdf",
+                "category": "visual_interpretation",
+                "status": "resolved",
+                "reason": "Visual illustration slide linked to adjacent lecture text"
+              },
+              {
+                "page_num": 2,
+                "slide_num": 2,
+                "text": "ILOS  \n• After reading this chapter, the student will be able \nto: \n• 1. Compare various suppositories dosage forms in \nterms of physical appearance, size, and shape. \n• 2. Describe the advantages and disadvantages of \nsuppository drug delivery  versus oral drug delivery. \n• 3. Identify and explain physiologic  and \nphysicochemical factors which influence the drug \nabsorption from rectal suppository administration. \n• 4.. Compare and contrast the various classes of \nsuppository bases. \n• 5. Describe the three methods of suppository \npreparation. \nIt is derived from Latin word “supponere” meaning \"to \nplace under” as derived from “sub ” (under) and “ponere ” \n(to place). \nSuppositories are solid dosage forms intended for insertion \ninto body orifices (the rectum, vagina or urethra) where \nthey melt, soften, or dissolve and exert localized or \nsystemic effects.  \nSuppositories",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 3,
+                "slide_num": 3,
+                "text": "Rectal Vaginal \n(Pessary) \nUrethral \n(Bougies) \nWeight Adult: 2 g \nChild: 1 g \n4g \n2-5 g \nMale: 4 g (140 mm length) \nFemale: 2g (70 mm length) \nShape Torpedo \nbullet \nGlobular, oviform or \nconical \nPencil shape \nAdult \nChild \nMale \nFemale \nTypes of Suppository \nDifferent shapes for suppositories",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 4,
+                "slide_num": 4,
+                "text": "Therapeutic uses \nSystemic Action  Local Action  \nLocal Action: \n1- Laxatives for treatment of  constipation \n(e.g glycerin suppository). \n2- Anti-hemorrhoidal suppositories contain \nlocal anesthetics, vasoconstrictors and \nastringents. \n \n3- Most Vaginal Suppositories are locally \nacting: \n• Contraceptive Suppositories (e.g nonoxynol-\n9 which acts as spermicidal). \n• Suppositories for treatment vaginal \ninfections (e.g Vaginitis caused by \nTrichomonas vaginalis) \n \n4-Urethral suppositories may be \nantibacterial or a local anesthetic \npreparative to urethral examination.",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 5,
+                "slide_num": 5,
+                "text": "Systemic Action: \n• Although rectum and vaginal mucous \nmembranes permit the absorption of many \ndrugs but the rectum is utilized more frequently. \n \nTreatment of Nausea and vomiting (e.g \nOndansetron) \nTreatment of Migraine (e.g. Ergotamine \ntartarate) \nAnalgesic and antipyretic (e.g. Indomethacin) \nTranquilizer (e.g Prochlorperazine) \n \n \nLocal effect \nLaxatives \nAstringents \nAntiseptics \nLocal anesthetics \nVasoconstrictors \nAnti-inflammatory \nSoothing \nProtective agents \nSystemic effect   \nAnti-pyretic \nAnti-emetic \nAnalgesics \nAnti-asthmatics \nAnti rheumatics \nUses of suppositories",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 6,
+                "slide_num": 6,
+                "text": "1. More suitable for drugs destroyed by pH or enzymatic activity \nof GIT.  \n2. And for drugs with unpleasant taste  \n3. More suitable for irritant drugs to GIT. \n4. More suitable for drugs destroyed by 1st pass effect (liver). \n5. Convenient for adults or pediatrics unable to swallow . \n6. Effective in the treatment of patients with vomiting episodes. \nAdvantages of suppositories over \noral therapy to achieve systemic effect \nFactors \nRelated to \ndrug \nFactors \nRelated  \nto Patient  \n1. The problem of patient acceptability. \n2. Variable and incomplete absorption because suppository \nusually promotes evacuation of the bowel. \n3. Problems with the large scale production and achievement of \nsuitable product stability. \n4. Suppositories are not suitable for patients suffering from \ndiarrhea. \nDisadvantages of suppositories over \noral therapy to achieve systemic effect",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 7,
+                "slide_num": 7,
+                "text": "1. The human rectum is 15-20 cm in length. \n2. Containing 2-3 ml of inert fluid with pH 7.5. \n3.  In the resting state, the rectum is nonmotile . \n4. No villi or microvilli. \n5. Abundant vascularization from the hemorrhoidal \nvein which by passes the portal circulation and \ngoes directly into the systemic circulation. \n \nRectum anatomy \nVeinous drainage \nof human rectum",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 8,
+                "slide_num": 8,
+                "text": "Relation between oral and Rectal Dose \nRectal route Oral route \nSurface  \narea \nThe surface area of \nabsorption in the rectum \nis smaller  \nAbsorption occurs \nthrough the whole GIT  \n(> 400 m2) \nFluid \namount \nLower amount of fluid in \nthe rectum (2-3 ml) \nGIT fluids  500 ml \n \nResidence \n time \nResidence time of \nsuppository is too short \n(not more than ½ hr) \nResidence time in \nintestine  3-8 hrs",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 9,
+                "slide_num": 9,
+                "text": "So Rectal dose is  more than twice Oral \ndose: \nEach suppository  \ncontains \n160 mg \nketoprofen  \nEach 5 ml contains \n12.5 mg ketoprofen  \n Each tablet \ncontains  \n25 mg \nketoperofen   \nAbsorption of drugs from the rectum \n• Insertion of a suppository into the rectum \nresults in a chain of effects leading to the \nbioavailability of the drug. \n• Depending on the character of the base, a \nsuppository will either dissolve in the rectal \nfluid or melt on the mucous layer. \n• Independent on the base type, dissolved \ndrugs in the suppository will diffuse out \ntowards the rectal membrane. \n• The process of absorption will be passive \ndiffusion.",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 10,
+                "slide_num": 10,
+                "text": "Schematic representation of  rectal absorption of  an \nactive principle from a suppository \n \nSchematic representation of  rectal absorption of  an active principle from \na suppository \nRate limiting \nstep",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 11,
+                "slide_num": 11,
+                "text": "• After the insertion, the suppository will \neither melt or dissolve in the rectal fluid. \n• Release of the drug from the base (the rate \nlimiting step) \n The rate at which the drug is released \nfrom the base is the rate limiting step. \n• For local effect: The drug does not need to \npass through biological membrane. \n• For systemic effect: The drug must pass \nthrough the biological membrane to be \neffective (drug pass through the membrane \nby passive diffusion).conc dependent \nTo pass through the biological \nmembrane the drug must be in the \nundissociated (unionized) form and \nhave certain lipid solubility. \nIf the drug isn’t released from the \nbase or doesn’t pass through the \nbiological membrane there won’t be \na pharmacological effect.",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 12,
+                "slide_num": 12,
+                "text": "Factors Affecting Drug Absorption \nNature of the base \n• Factors affecting drug absorption \nfrom suppositories: \n Factors related to rectum \nconditions  \n(Physiological factors) \n \nFactors related to the drug \n  (Physicochemical properties of the \ndrug)",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 13,
+                "slide_num": 13,
+                "text": "I. Physiological Factors \n1. Colonic Content: \nTo give good systemic effect, and greater absorption it is \nbetter that the colon is to be empty to give chance for \nsuppository for greater contact with absorbing surface of \nrectum. \nenema before \nrectal drug \nadministration. \n \n2. Circulation Route: \nThe lower and middle hemorrhoidal veins surrounding the \ncolon receive the absorbed drug and initiate its circulation \nthroughout the body, bypassing the liver.",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 14,
+                "slide_num": 14,
+                "text": "ABSORPTION OF DRUGS FROM THE RECTUM \nLower \nhaemorroidal vein \nDrain directly into the general circulation, \nwhich bypass the liver \nMiddle \nhaemorroidal vein \nUpper \nhaemorroidal vein \nDrains into the portal vein, \nwhich flows to the liver \n3 separate veins \nSuppositories Positions",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 15,
+                "slide_num": 15,
+                "text": "3. pH and lack of buffering capacity: \nThe pH of the rectum fluid is neutral 7-8 and there is no \nbuffer capacity. \n Therefore the form in which the drug is administered will \nnot be generally chemically changed by the \nenvironment. \nSo ionized or unionized forms of the drug will be having \nmarked influence. \nWeak acids and bases should be administered \nIn non ionized form acidic drugs in acidic medium  \nand basic drugs in basic medium \n Factors related to the drug \n  (Physicochemical properties of the \ndrug): \n1) Lipid water solubility \n2) Particle size \n3) pKa of drug \n Nature of the base",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 16,
+                "slide_num": 16,
+                "text": "1) Lipid/water Solubility: \n The drug may be hydrophilic ( water \nsolubility) or lipophilic ( Fat solubility). \n  Lipid/water partition coefficient  \no   lipid solubility. \n Certain lipid solubility is required for \npenetration through the rectal membrane. \n The release from dosage form is considered \nas the rate limiting step, so we want to lower \nthe tendency of the drug to remain in the \nbase as much as possible. \n \n \n1. Lipid-water partition coefficient: \nDrug must not have high solubility in base to easily partitioned \nfrom suppository base to rectal fluids \nII. Physiochemical Factors of the Drug and the Suppository Base \nLipophilic drugs in fatty base \nwill lead to slow release \nBetter is to use the water \nsoluble form of drug \ndispersed in the fatty base \nThe release from \ndosage form \nisRLS,. \n \n Partition coefficient → lipid solubility \nUse aqueous (hydrophilic) base. \n Partition coefficient → lipid solubility \nUse fatty base.",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 17,
+                "slide_num": 17,
+                "text": "This can be achieved by choosing a \nbase with opposite nature to the drug: \n Drug Solubility in  \n \nChoice of base \nFat water \nLow \n \nHigh \nHigh \n \nLow \n \n \nFatty base (lipophilic) \nAqueous base \n(hydrophilic) \n \n• Q: If you are provided with 2 drugs having \n and  partition coefficient respectively. \nWhat is the appropriate base? \n \n Partition coefficient → lipid \nsolubility \no Use aqueous (hydrophilic) base. \n Partition coefficient → lipid \nsolubility \no Use fatty base.",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 18,
+                "slide_num": 18,
+                "text": "2.Particle size:  \nDecrease irritation \nMore surface area \nincrease dissolution  \n& More absorption \nReduction of \nparticle size \nDrug absorption versus its particle size \nand the effect of adding a surfactant (Tween)",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 19,
+                "slide_num": 19,
+                "text": "3) pKa of the drug: \n Absorption through rectal mucosa \nproceeds in accordance with pH-partition \ntheory. \n For a drug to be absorbed it is better to \nbe  In the Unionized form. \n e.g. Acetyl salicylic acid sodium salt is \nionized and can not absorbed readily, \nwhile free acetyl salicylic acid is the \nunionized form which can be absorbed. \n Henderson equation for weak acids: \n :pka-pH= \nPka \n  \n \n• ˂4.5            4.5-7                 7-8.5                                      ˃ 8.5 \n \nStrong  acid    weak acid    weak base                            strong base \n \n              administered                 administered in \n                      in acidic medium   basic medium \nIonized                                                                                     ionized \n                                              non ionized \n                                           systemic action  \n \n                                Local action do not cross membrane",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 20,
+                "slide_num": 20,
+                "text": "3.pKa:  \nCompletely ionized drugs are poorly absorbed \nUnionized lipid \nsoluble drugs \nare rapidly absorbed \nUnionized lipid \ninsoluble drugs \nare poorly absorbed \n Nature of the base:  \n  The base must be able to either melt, soften or \ndissolve, so there should be no interaction \nbetween the base and the drug: \ne.g. If the base interacts with the drug to \ninhibit its release, drug absorption will be \nimpaired or even prevented. \ne.g. If the base irritates the mucous membranes \nof the rectum, it may initiate a colonic \nresponse and prompt a bowel movement, \neliminating complete drug release and \nabsorption.",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 21,
+                "slide_num": 21,
+                "text": "• Suppository bases: \n Suppository base composition plays \nan important role in both the rate and \nextent of release of medications.  \nFunction of the Suppository Base: \n• Control drug release rate. \n• Represent the drug in an acceptable \nusable form. \n• Dilute the drug to non irritating \nlevels. \n \n \n \nI. Suppository base related factors  \n•Composition (base will melt or dissolve). \n•Melting behaviour. \n•Rheological properties. \n•Size of suppository. \nII. Drug related factors \n•Solubility in suppository base. \n•Solubility in water. \n•Particle size. \n•Surface properties. \n•pKa. \nChoice of suppository base",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 22,
+                "slide_num": 22,
+                "text": "Choice of suppository base \nII. Drug related factors \nDrug solubility \nDrug solubility in \nChoice of base \nFat Water \nDrug Release Low High Fatty base \nHigh Low Aqueous base \nLow Low Indeterminate \nImportant: When drugs are highly soluble in the vehicle the its \ntendency to leave the vehicle will be small and so the release rate into \nthe rectal fluid will be low. \nMelts at body temperature or dissolves in body fluids \nNon-toxic and non-irritant \nCompatible with any medicament \nReleases any medicament readily \nEasily moulded and removed from the mould \nStable to heating above the melting point \nEasy to handle \nStable on storage \nThe properties of \nan ideal \nsuppository base \nIf the base is fatty \nAcid value is below \n0.2. \nIodine value is less \nthan 7.",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 23,
+                "slide_num": 23,
+                "text": "Objectives \n• Definition of suppositories \n• Therapeutic uses (local and systemic actions) \n• Why systemic action through rectal route is better \nthan oral route \n• Anatomy and Physiology of rectum (How rectal \nabsorption avoids first pass effect?) \n• Relation between oral dose and rectal dose \n• Rectal absorption of an active principle from a \nsuppository. \n• Factors affecting drug absorption from \nsuppositories \n• Suppository bases: \n Ideal suppository base \n Specification of suppository bases",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 24,
+                "slide_num": 24,
+                "text": "MCQ Question \n• Which of the following drugs should not be \nincorporated in a fatty suppository base such \nas cocoa butter? \n• A. chloropromazine \n• B. indomethacin sodium \n• C.Oxymorphone HCl \n• D.Ergotamine maleate",
+                "source_type": "text",
+                "category": "selectable_text",
+                "status": "resolved",
+                "reason": "Selectable text extracted"
+              },
+              {
+                "page_num": 25,
+                "slide_num": 25,
+                "text": "Thank you & \ngood luck",
+                "source_type": "title_slide",
+                "category": "title_only",
+                "status": "resolved",
+                "reason": "Title or section header"
+              }
+            ],
+            "visual_pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25
+            ],
+            "blank_pages": [],
+            "unreadable_pages": [],
+            "unresolved_details": {},
+            "is_complete": true,
+            "limitation_notes": [],
+            "content_hash": "8049f72edf63ba69"
+          }
+        }
+      },
+      "overview": "📖 <b>lecture 1 suppositories</b>\n'lecture 1 suppositories' (PTC505 - Dosage Forms 3) spans 25 slides across 6 core topics: Visual diagram / figure illustrating ILOS, ILOS & Rectal Vaginal, Therapeutic uses, Systemic Action & Relation between oral and Rectal Dose, Rectal Dosing, Absorption Mechanisms, and Physiological Factors, Rectal Absorption Mechanisms: Venous Drainage, pH Effects, and Particle Size Optimization. Every section below breaks down the mechanisms, drug or organism classifications, exact dosages, and clinical cautions straight from the lecture slides.\n\n<b>Key Takeaways:</b>\n• Covers all 6 lecture topics across 25 slides in source order.\n• Retains every mechanism, classification table, dosage figure, and clinical warning from the original slides.",
+      "pdf_path": "/tmp/classroom_lecture_cache/Dosage Forms 3 — lecture 1 suppositories — Summary.pdf",
+      "pdf_renderer_version": "v3_simplistic_clean",
+      "orig_pdf_path": "/tmp/classroom_lecture_cache/Original_1ZgAg3Yi0AWazt2PpXWyPS3efIBTZZsai_lecture1_PTC505_DF3_dr_nevine_shawky_2IN1_1_.pdf",
+      "cached_at": 1798906044.9558704
     }
   },
   "questions": {
@@ -26082,6 +27289,291 @@
       "pdf_path": "/tmp/classroom_lecture_cache/Parasitology — Lecture#1 Introduction — Practice Questions.pdf",
       "pdf_renderer_version": "v2_unicode_glyph_safe",
       "cached_at": 1797590597.7959747
+    },
+    "q_1ZgAg3Yi0AWazt2PpXWyPS3efIBTZZsai_2026-10-01_en_30_v10_humanized_english_openai/gpt-oss-20b": {
+      "file_id": "1ZgAg3Yi0AWazt2PpXWyPS3efIBTZZsai",
+      "title": "lecture 1 suppositories",
+      "mtime": "2026-10-01",
+      "lang": "en",
+      "target_count": 30,
+      "prompt_version": "v10_humanized_english",
+      "model_id": "openai/gpt-oss-20b",
+      "questions_data": [
+        {
+          "number": 1,
+          "q": "Which therapeutic use of rectal suppositories is specifically mentioned for treating nausea and vomiting?",
+          "options": [
+            "A. Anti-emetic",
+            "B. Antiseptic",
+            "C. Anti-inflammatory",
+            "D. Analgesic"
+          ],
+          "answer": "A",
+          "correct_text": "Anti-emetic",
+          "explanation": "The lecture lists ondansetron, an anti-emetic, as a systemic action of rectal suppositories. The other options are not cited for this indication.",
+          "source_pages": [
+            4
+          ],
+          "topic_id": "TOPIC-2",
+          "supporting_evidence": "Treatment of Nausea and vomiting (e.g Ondansetron)"
+        },
+        {
+          "number": 2,
+          "q": "What is a primary advantage of rectal administration over oral therapy for drugs destroyed by first‑pass hepatic metabolism?",
+          "options": [
+            "A. Faster onset of action",
+            "B. Bypasses first‑pass effect",
+            "C. Avoids gastrointestinal irritation",
+            "D. Improves taste masking"
+          ],
+          "answer": "B",
+          "correct_text": "Bypasses first‑pass effect",
+          "explanation": "Rectal delivery circumvents hepatic first‑pass metabolism, allowing systemic absorption of drugs that would otherwise be degraded. The other options are not highlighted as advantages in the source.",
+          "source_pages": [
+            4
+          ],
+          "topic_id": "TOPIC-2",
+          "supporting_evidence": "More suitable for drugs destroyed by 1st pass effect (liver)."
+        },
+        {
+          "number": 3,
+          "q": "Which factor contributes to variable and incomplete absorption of rectal suppositories?",
+          "options": [
+            "A. Presence of villi",
+            "B. Evacuation of the bowel",
+            "C. High rectal motility",
+            "D. Large rectal length"
+          ],
+          "answer": "B",
+          "correct_text": "Evacuation of the bowel",
+          "explanation": "The text notes that suppositories often promote evacuation, leading to variable absorption. High motility and villi are not present; rectal length is a structural feature, not a cause of absorption variability.",
+          "source_pages": [
+            4
+          ],
+          "topic_id": "TOPIC-2",
+          "supporting_evidence": "Variable and incomplete absorption because suppository usually promotes evacuation of the bowel."
+        },
+        {
+          "number": 4,
+          "q": "Which local action is NOT listed for vaginal suppositories in the lecture?",
+          "options": [
+            "A. Antiviral",
+            "B. Antiseptic",
+            "C. Antifungal",
+            "D. Spermicidal"
+          ],
+          "answer": "A",
+          "correct_text": "Antiviral",
+          "explanation": "Vaginal suppositories are described as contraceptive (spermicidal) and for treating infections, but antiviral activity is not mentioned. Antiseptic, antifungal, and spermicidal actions are implied.",
+          "source_pages": [
+            4
+          ],
+          "topic_id": "TOPIC-2",
+          "supporting_evidence": "Contraceptive Suppositories (e.g nonoxynol‑9 which acts as spermicidal)."
+        },
+        {
+          "number": 5,
+          "q": "Which statement best describes the rectal mucosa relevant to systemic absorption?",
+          "options": [
+            "A. It has abundant vascularization from hemorrhoidal plexus",
+            "B. It contains villi that increase surface area",
+            "C. It has a pH of 3.5",
+            "D. It is highly motile at rest"
+          ],
+          "answer": "A",
+          "correct_text": "It has abundant vascularization from hemorrhoidal plexus",
+          "explanation": "The lecture states the rectum has abundant vascularization from the hemorrhoidal plexus, facilitating systemic absorption. Villi, motility, and pH values are incorrect.",
+          "source_pages": [
+            4
+          ],
+          "topic_id": "TOPIC-2",
+          "supporting_evidence": "Abundant vascularization from the hemorrhoidal"
+        },
+        {
+          "number": 6,
+          "q": "Which statement best explains why a rectal dose can be more than twice the oral dose for the same drug?",
+          "options": [
+            "A. The rectum has a higher blood flow than the stomach",
+            "B. Rectal suppositories dissolve faster than oral tablets",
+            "C. Rectal absorption bypasses first‑pass hepatic metabolism",
+            "D. The rectum contains more enzymes that activate the drug"
+          ],
+          "answer": "C",
+          "correct_text": "Rectal absorption bypasses first‑pass hepatic metabolism",
+          "explanation": "Rectal administration delivers the drug directly into systemic circulation via hemorrhoidal veins, avoiding liver metabolism. The other options do not account for the dose difference.",
+          "source_pages": [
+            9
+          ],
+          "topic_id": "TOPIC-3",
+          "supporting_evidence": "The lower and middle hemorrhoidal veins surrounding the colon receive the absorbed drug and initiate its circulation throughout the body, bypassing the liver."
+        },
+        {
+          "number": 7,
+          "q": "What is the rate‑limiting step in the absorption of a drug from a rectal suppository?",
+          "options": [
+            "A. Conversion to the unionized form",
+            "B. Dissolution or melting of the base",
+            "C. Diffusion through the rectal mucosa",
+            "D. Passage through the bloodstream"
+          ],
+          "answer": "B",
+          "correct_text": "Dissolution or melting of the base",
+          "explanation": "The text states the drug release from the base is the rate‑limiting step. Diffusion and membrane passage follow this release.",
+          "source_pages": [
+            9
+          ],
+          "topic_id": "TOPIC-3",
+          "supporting_evidence": "The rate at which the drug is released from the base is the rate limiting step."
+        },
+        {
+          "number": 8,
+          "q": "Which factor is NOT mentioned as influencing rectal drug absorption?",
+          "options": [
+            "A. Patient's age",
+            "B. Colonic content",
+            "C. Drug physicochemical properties",
+            "D. Nature of the base"
+          ],
+          "answer": "A",
+          "correct_text": "Patient's age",
+          "explanation": "The lecture lists base nature, colonic content, and drug properties. Age is not cited.",
+          "source_pages": [
+            9
+          ],
+          "topic_id": "TOPIC-3",
+          "supporting_evidence": "Factors related to the drug (Physicochemical properties of the drug)"
+        },
+        {
+          "number": 9,
+          "q": "For a drug to cross the rectal mucosa by passive diffusion, it must be in which form?",
+          "options": [
+            "A. Glycosylated",
+            "B. Unionized",
+            "C. Ionized",
+            "D. Esterified"
+          ],
+          "answer": "B",
+          "correct_text": "Unionized",
+          "explanation": "Passive diffusion requires the drug to be in the undissociated (unionized) form and lipid soluble. Ionized forms cannot diffuse efficiently.",
+          "source_pages": [
+            9
+          ],
+          "topic_id": "TOPIC-3",
+          "supporting_evidence": "To pass through the biological membrane the drug must be in the undissociated (unionized) form and have certain lipid solubility."
+        },
+        {
+          "number": 10,
+          "q": "Which preparation step ensures a greater systemic effect of a rectal suppository?",
+          "options": [
+            "A. Increasing the drug dose to 320 mg",
+            "B. Using a highly soluble base",
+            "C. Adding a preservative to the formulation",
+            "D. Administering an enema before the suppository"
+          ],
+          "answer": "D",
+          "correct_text": "Administering an enema before the suppository",
+          "explanation": "An empty colon allows better contact with the rectal surface, enhancing absorption. The other options do not directly improve systemic uptake.",
+          "source_pages": [
+            9
+          ],
+          "topic_id": "TOPIC-3",
+          "supporting_evidence": "To give good systemic effect, and greater absorption it is better that the colon is to be empty to give chance for suppository for greater contact with absorbing surface of rectum."
+        },
+        {
+          "number": 11,
+          "q": "Which exact phrase concludes the lecture on page 25?",
+          "options": [
+            "A. Thank you, goodbye",
+            "B. Thanks & see you soon",
+            "C. Thank you & good luck",
+            "D. Thank you and best wishes"
+          ],
+          "answer": "C",
+          "correct_text": "Thank you & good luck",
+          "explanation": "The source text on page 25 ends with the words \"Thank you & good luck\". Option C matches this verbatim. Options D, B, and A alter wording or punctuation, so they do not reflect the source.",
+          "source_pages": [
+            25
+          ],
+          "topic_id": "TOPIC-6",
+          "supporting_evidence": "Thank you & \ngood luck"
+        },
+        {
+          "number": 12,
+          "q": "What symbol separates the two words in the concluding statement on page 25?",
+          "options": [
+            "A. Slash",
+            "B. Hyphen",
+            "C. Ampersand",
+            "D. Colon"
+          ],
+          "answer": "C",
+          "correct_text": "Ampersand",
+          "explanation": "The line reads \"Thank you & good luck\"; the character between the words is an ampersand. The other symbols are not present in the text.",
+          "source_pages": [
+            25
+          ],
+          "topic_id": "TOPIC-6",
+          "supporting_evidence": "Thank you &"
+        },
+        {
+          "number": 13,
+          "q": "Which of the following best describes the tone of the final line on page 25?",
+          "options": [
+            "A. Apologetic",
+            "B. Neutral",
+            "C. Critical",
+            "D. Encouraging"
+          ],
+          "answer": "D",
+          "correct_text": "Encouraging",
+          "explanation": "The phrase \"Thank you & good luck\" conveys encouragement to the audience. It does not criticize, remain neutral, or apologize, so the other options are incorrect.",
+          "source_pages": [
+            25
+          ],
+          "topic_id": "TOPIC-6",
+          "supporting_evidence": "Thank you & \ngood luck"
+        },
+        {
+          "number": 14,
+          "q": "In the lecture's closing, which word follows the ampersand?",
+          "options": [
+            "A. welcome",
+            "B. farewell",
+            "C. good",
+            "D. thanks"
+          ],
+          "answer": "C",
+          "correct_text": "good",
+          "explanation": "The text after the ampersand reads \"good luck\"; the first word after the symbol is \"good\". The other choices do not appear after the ampersand.",
+          "source_pages": [
+            25
+          ],
+          "topic_id": "TOPIC-6",
+          "supporting_evidence": "Thank you & \ngood luck"
+        },
+        {
+          "number": 15,
+          "q": "Which two words complete the lecturer's final wish on page 25?",
+          "options": [
+            "A. take care",
+            "B. see you",
+            "C. best regards",
+            "D. good luck"
+          ],
+          "answer": "D",
+          "correct_text": "good luck",
+          "explanation": "The concluding line ends with \"good luck\". The other pairs are not present in the source material.",
+          "source_pages": [
+            25
+          ],
+          "topic_id": "TOPIC-6",
+          "supporting_evidence": "good luck"
+        }
+      ],
+      "count": 15,
+      "pdf_path": "/tmp/classroom_lecture_cache/Dosage Forms 3 — lecture 1 suppositories — Practice Questions.pdf",
+      "pdf_renderer_version": "v2_unicode_glyph_safe",
+      "cached_at": 1798906052.9888332
     }
   },
   "olive_seeds": {}
